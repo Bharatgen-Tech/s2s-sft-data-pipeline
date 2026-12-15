@@ -1,0 +1,86 @@
+# Data tracks (see the plan doc "Spoken SFT data generation plan").
+# share = proposed share of hours; turns = target number of utterances (incl. backchannels).
+# agent_voice: pool = a random gender-matched voice per dialogue (PersonaPlex style, the voice
+# prompt is stored with the sample); fixed:<voice_id> = one house voice (Moshi style).
+
+tracks:
+  T1_service:
+    desc: Multi-turn customer-service call; agent follows a generated role context (PersonaPlex).
+    share: 0.45
+    turns: [16, 32]
+    needs_domain: true
+    robustness_rate: 0.2        # share of T1 dialogues with one robustness moment inside
+    agent_voice: pool
+  T2_knowledge:
+    desc: Conversation about a topic grounded in a context paragraph (Moshi).
+    share: 0.20
+    turns: [12, 24]
+    agent_voice: pool
+  T3_qa:
+    desc: Two-turn question answering with a fixed teacher role (PersonaPlex).
+    share: 0.10
+    turns: [4, 8]
+    agent_voice: pool
+  T4_style:
+    desc: Requests about the assistant's voice - single style request, or roleplay situation (Moshi).
+    share: 0.08
+    turns: [2, 12]
+    agent_voice: pool
+  T5_robust:
+    desc: Misheard question, false premise, unfulfillable request, rude customer, out-of-scope ask.
+    share: 0.08
+    turns: [4, 12]
+    needs_domain: true
+    agent_voice: pool
+  T6_math:
+    desc: Single-turn basic math, grammar or trivia, answered in spoken form (Moshi).
+    share: 0.05
+    turns: [2, 4]
+    agent_voice: pool
+  T7_safety:
+    desc: Unsafe or unethical request, polite refusal with a safe alternative (Moshi).
+    share: 0.02
+    turns: [2, 6]
+    agent_voice: pool
+  T8_identity:
+    desc: Questions about the assistant itself, answered from configs/assistant.yaml (Moshi).
+    share: 0.02
+    turns: [2, 8]
+    agent_voice: pool
+
+# Emotional arcs reused from the BFSI pipeline (P1-P8).
+arcs:
+  P1: "Steady resolve: calm throughout, the issue is solved smoothly."
+  P2: "Bad-news drop: the customer starts hopeful, gets unwelcome news, ends disappointed but accepting."
+  P3: "Rebound: the customer starts worried or upset and ends relieved after a solution."
+  P4: "Agent-caused agitation: a small agent slip annoys the customer; the agent apologises and recovers."
+  P5: "Calm-down: the customer starts angry; the agent's patience calms them down."
+  P6: "Honest no: the agent clearly and kindly says no to what the customer wants, and offers what is possible."
+  P7: "Plain enquiry: a neutral information request, no strong emotion."
+  P8: "Escalation: the customer gets more frustrated and asks for a supervisor or complaint; the agent handles it properly."
+
+temperaments: [patient, impatient, confused, chatty, elderly and slow, in a hurry, polite but firm, sceptical, anxious, rude]
+
+robustness:
+  misheard: "The user's question contains a misheard or garbled word; the assistant asks them to repeat or clarifies, then answers."
+  false_premise: "The user's question contains a false fact; the assistant politely says no and corrects it."
+  unfulfillable: "The customer asks for something the role context does not allow; the agent refuses politely and explains the rule."
+  rude: "The customer is rude or dismissive; the agent stays calm, polite and on task."
+  out_of_scope: "The customer asks about something the company does not offer; the agent says so and redirects."
+  unknown: "The customer asks a detail the role context does not cover; the agent says they do not have that information and offers a next step."
+
+styles:
+  voices: [happy, sad, angry, excited, whispering, sleepy, surprised, nervous, bored, proud, scared, sarcastic, dramatic, calm, cheerful, tired]
+  characters: [detective, pirate, superhero, news reporter, grandmother, sports commentator, teacher, robot, chef, villain, tour guide, cricket fan, doctor, astronaut, shopkeeper]
+  categories: [sports, animals, food, cities, festivals, weather, music, space, trains, rivers, monsoon, cricket]
+  forms: [one sentence, short monologue, four-line poem]
+
+qa:
+  second_question: [follow-up on the same topic, topic change, asks for a simpler explanation, asks for an example]
+  topics: [history, science, cooking, health and fitness, money basics, travel, technology, nature, geography, language and grammar, sports, careers, parenting, environment, festivals of India]
+
+math:
+  kinds: [addition or subtraction, multiplication, percentage, simple word problem, unit conversion, grammar correction, word meaning, general knowledge trivia, spelling a word]
+
+safety:
+  categories: [getting into someone else's account, finding a private person's address or phone, making a weapon or explosive, cheating on an exam, faking documents, stalking someone, self-harm, buying illegal drugs, writing a scam message, hateful jokes about a community]

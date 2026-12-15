@@ -1,0 +1,32 @@
+domain: telecom
+label: Telecom and mobile services
+companies: [SkyTel, Airwave Mobile, Bharat Connect, NovaNet, Swift Telecom]   # fictional
+products:
+  - "Prepaid plan 299: 1.5 GB a day, unlimited calls, 28 days"
+  - "Prepaid plan 719: 2 GB a day, unlimited calls, 84 days"
+  - "Postpaid plan 499: 75 GB a month, unlimited calls"
+  - "Postpaid family plan 999: 150 GB shared, 3 connections"
+  - "International roaming pack 2,999: 10 days, 5 GB"
+  - "Home fibre 100 Mbps at 799 a month, installation 1,000 one-time"
+scenarios:
+  - {id: bill_dispute, desc: "The customer's postpaid bill is higher than expected because of an extra charge."}
+  - {id: plan_change, desc: "The customer wants to switch to a better or cheaper plan."}
+  - {id: network_outage, desc: "No signal or very slow data in the customer's area."}
+  - {id: recharge_failed, desc: "Money was deducted but the recharge did not go through."}
+  - {id: port_in, desc: "The customer wants to move their number to this company."}
+  - {id: sim_replacement, desc: "The SIM is lost, stolen or damaged and needs replacing."}
+  - {id: roaming, desc: "Questions about using the phone abroad and roaming packs."}
+  - {id: fibre_install, desc: "Booking or rescheduling a home fibre installation."}
+  - {id: general_enquiry, desc: "General questions about plans, data balance or offers."}
+slots:
+  account_last4: digits:4
+  amount_rupees: amount:150-4999
+  extra_charge_rupees: amount:49-1499
+  days_ago: int:1-20
+  ticket_number: digits:8
+  resolution_hours: choice:[4, 24, 48, 72]
+persona_filter:
+  min_age: 18
+  max_age: 75
+  exclude_education: [Illiterate, Below Primary, Literate without education level]
+  urban_weight: 0.6

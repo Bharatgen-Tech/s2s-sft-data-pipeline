@@ -1,0 +1,31 @@
+domain: ecommerce
+label: Online shopping and delivery
+companies: [ShopKart, Bazaar Now, CartMitra, QuickBasket, DesiMart Online]   # fictional
+products:
+  - "Standard delivery: free above 499, otherwise 40"
+  - "Express delivery: 99, next day in metro cities"
+  - "Returns: 7 days for clothing and electronics, 10 days for home items, not for groceries"
+  - "Refunds: 3 to 5 working days to the original payment method, instant to wallet"
+  - "Membership Plus: 999 a year, free express delivery"
+  - "Cash on delivery: available below 10,000"
+scenarios:
+  - {id: order_status, desc: "The order is late and the customer wants to know where it is."}
+  - {id: wrong_item, desc: "The customer received the wrong or a damaged item."}
+  - {id: return_request, desc: "The customer wants to return a product."}
+  - {id: refund_delay, desc: "A refund has not arrived yet."}
+  - {id: cancel_order, desc: "The customer wants to cancel an order before delivery."}
+  - {id: payment_issue, desc: "Payment failed or was charged twice."}
+  - {id: membership, desc: "Questions about the Plus membership."}
+  - {id: address_change, desc: "Changing the delivery address or time."}
+  - {id: general_enquiry, desc: "General questions about delivery, offers or sizes."}
+slots:
+  order_last4: digits:4
+  amount_rupees: amount:199-45000
+  days_ago: int:1-12
+  refund_days: choice:[3, 5]
+  item: choice:[running shoes, a mixer grinder, a cotton kurta, wireless earphones, a pressure cooker, a school bag, a smartwatch, bedsheets]
+persona_filter:
+  min_age: 18
+  max_age: 70
+  exclude_education: [Illiterate, Below Primary, Literate without education level]
+  urban_weight: 0.7

@@ -1,0 +1,31 @@
+domain: banking
+label: Retail banking and cards
+companies: [Unity Bank, Sahyadri Bank, Prime Trust Bank, Vardhan Bank, Kaveri Bank]   # fictional
+products:
+  - "Savings account: 3% interest, minimum balance 5,000"
+  - "Fixed deposit: 7% for one year, 7.25% for three years"
+  - "Classic credit card: no annual fee, 45 days interest-free"
+  - "Gold credit card: annual fee 999, waived on spending 1 lakh a year"
+  - "Personal loan: from 10.5% a year, up to 5 years"
+  - "UPI and net banking: free, daily UPI limit 1 lakh"
+scenarios:
+  - {id: card_block, desc: "The customer's debit or credit card is lost or stolen and must be blocked."}
+  - {id: failed_transaction, desc: "A UPI or card payment failed but money was debited."}
+  - {id: unknown_charge, desc: "The customer sees a transaction they do not recognise."}
+  - {id: loan_enquiry, desc: "Questions about a personal loan, interest and EMI."}
+  - {id: kyc_update, desc: "The customer must update KYC, address or mobile number."}
+  - {id: fd_booking, desc: "Opening or breaking a fixed deposit."}
+  - {id: credit_limit, desc: "The customer wants a higher credit card limit."}
+  - {id: netbanking_locked, desc: "Net banking is locked after wrong password attempts."}
+  - {id: general_enquiry, desc: "General questions about accounts, fees or branches."}
+slots:
+  account_last4: digits:4
+  amount_rupees: amount:200-95000
+  days_ago: int:1-15
+  reference_number: digits:10
+  refund_days: choice:[3, 5, 7]
+persona_filter:
+  min_age: 21
+  max_age: 80
+  exclude_education: [Illiterate, Below Primary, Literate without education level]
+  urban_weight: 0.6
