@@ -1,0 +1,122 @@
+[
+{
+"code": "A1",
+"group": "Helpful",
+"act": "Clear answer from the policy",
+"effect": "Down, toward neutral or satisfied; a further benefit lifts relieved to happy",
+"typical_move": "confused to neutral; curious to satisfied; relieved to happy",
+"agent_tag": "calm"
+},
+{
+"code": "A2",
+"group": "Helpful",
+"act": "Good news",
+"effect": "Down one or two steps; good news beyond what was expected gives happy",
+"typical_move": "worried to relieved; anxious to relieved; curious to happy",
+"agent_tag": "reassuring"
+},
+{
+"code": "A3",
+"group": "Helpful",
+"act": "Steps or next action",
+"effect": "Down one step",
+"typical_move": "anxious to worried; worried to relieved",
+"agent_tag": "reassuring"
+},
+{
+"code": "A4",
+"group": "Helpful",
+"act": "Asks for a needed detail, once",
+"effect": "No change",
+"typical_move": "holds",
+"agent_tag": "calm"
+},
+{
+"code": "A5",
+"group": "Helpful",
+"act": "Empathy or acknowledgement",
+"effect": "Lowers high arousal one step; does not resolve alone",
+"typical_move": "angry to frustrated; frustrated to worried or disappointed; anxious to worried",
+"agent_tag": "empathetic"
+},
+{
+"code": "A6",
+"group": "Helpful",
+"act": "Restates the concern",
+"effect": "Lowers high arousal one step",
+"typical_move": "angry to frustrated; frustrated to disappointed",
+"agent_tag": "empathetic"
+},
+{
+"code": "A7",
+"group": "Helpful",
+"act": "Apology alone",
+"effect": "No change on its own; the customer comes down only with the correct answer (A1 or A3) that follows",
+"typical_move": "holds",
+"agent_tag": "empathetic"
+},
+{
+"code": "B1",
+"group": "Unwelcome",
+"act": "Limit, exclusion, waiting period",
+"effect": "Up one step; repeated to a customer who is already frustrated, gives angry",
+"typical_move": "neutral to anxious; satisfied to disappointed; worried to anxious; relieved to worried or anxious; frustrated to angry",
+"agent_tag": "empathetic"
+},
+{
+"code": "B2",
+"group": "Unwelcome",
+"act": "Cannot promise",
+"effect": "Up",
+"typical_move": "confused to disappointed; worried to frustrated",
+"agent_tag": "empathetic"
+},
+{
+"code": "B3",
+"group": "Unwelcome",
+"act": "Deduction or charge",
+"effect": "Up; can reverse relief",
+"typical_move": "relieved to frustrated; neutral to frustrated; frustrated to angry",
+"agent_tag": "empathetic"
+},
+{
+"code": "B4",
+"group": "Unwelcome",
+"act": "Not in the document",
+"effect": "Up slightly",
+"typical_move": "curious to confused; neutral to disappointed",
+"agent_tag": "empathetic"
+},
+{
+"code": "C1",
+"group": "Agent mistake",
+"act": "Misunderstands the question",
+"effect": "Up; after a first mistake gives frustrated",
+"typical_move": "neutral to confused; confused to frustrated",
+"agent_tag": "calm"
+},
+{
+"code": "C2",
+"group": "Agent mistake",
+"act": "Asks again for a detail already given",
+"effect": "Up",
+"typical_move": "neutral to confused; curious to confused",
+"agent_tag": "calm"
+},
+{
+"code": "C3",
+"group": "Agent mistake",
+"act": "Jargon not explained",
+"effect": "Up",
+"typical_move": "neutral to confused",
+"agent_tag": "calm"
+},
+{
+"code": "C4",
+"group": "Agent mistake",
+"act": "Long lookup",
+"effect": "Up",
+"typical_move": "worried to anxious; confused to frustrated",
+"agent_tag": "calm"
+}
+]

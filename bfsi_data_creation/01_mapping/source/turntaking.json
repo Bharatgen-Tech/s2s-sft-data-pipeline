@@ -1,0 +1,50 @@
+[
+{
+"behaviour": "Customer backchannel",
+"where": "Only in the gap after a complete phrase of the agent's answer, never over speech, never mid-sentence; as often as the customer's mood makes them murmur: about one per 10-20 s of agent explanation (one per 25-50 words), unevenly spaced, so a 15-word answer gets one about a third to half of the time; the mood only caps it: at most 2 when worried, calm or confused (3 over 60 words), 1 when frustrated or disappointed, none when angry. A quiet listener (disappointed, worried, anxious, confused) is never louder than usual, never during short turns or the lookup silence. About 2-3 per call",
+"form": "One word in the customer's mood, never repeated: calm 'mm-hmm', 'okay', 'right', 'I see'; worried 'hmm', 'oh', 'okay'; frustrated 'hmm', 'yes', 'right'; disappointed 'hmm', 'oh'. About one in five repeats the figure just said",
+"timing": "No set time: starts immediately after the offset of the phrase (after it, never at it); the speaker goes on immediately after the backchannel ends. Assembly: VAD-trim each TTS clip so offsets are voiced ends, not file ends (8 Dec 2026)"
+},
+{
+"behaviour": "Assistant backchannel",
+"where": "S05, S06, S11 only, in the gap after a complete phrase while the customer explains the problem",
+"form": "'mm-hmm', 'yes', 'okay', 'right', 'I see'",
+"timing": "As above"
+},
+{
+"behaviour": "Customer cuts in (planned)",
+"where": "P3: as the second fact lands; P4: to point out the agent's mistake; P8: pushing back, then angry",
+"form": "Opener by emotion: angry 'Wait,', 'Hold on,'; frustrated 'Sorry, but', 'One second,'; worried 'Oh, so', 'Wait, so'. The agent's turn stops a few words into a new sentence, after the main point is out",
+"timing": "Overlap 350-450 ms (Behavior-SD 2025)"
+},
+{
+"behaviour": "Customer cuts in (extra)",
+"where": "At most once per call, only when the customer is angry (90%) or frustrated (75%) after an agent answer; never in the last five turns, while giving ID digits, summing up or thanking",
+"form": "As above",
+"timing": "As above"
+},
+{
+"behaviour": "Assistant after a cut-in",
+"where": "The next agent turn",
+"form": "Lets the customer finish, answers what they said, does not restart the unfinished sentence",
+"timing": "Normal gap"
+},
+{
+"behaviour": "Assistant cuts in",
+"where": "Never",
+"form": "-",
+"timing": "-"
+},
+{
+"behaviour": "Gap between turns",
+"where": "Any",
+"form": "-",
+"timing": "100-300 ms (Stivers et al. 2009; Heldner and Edlund 2010); longer before an empathetic answer"
+},
+{
+"behaviour": "Lookup silence",
+"where": "First answer after the ID digits",
+"form": "'Give me a minute, let me check' - silence - 'Okay, I have your policy here' (no 'Okay' from the customer inside the agent's turn, 8 Dec 2026)",
+"timing": "2-4 s; in about one call in eight 5.5-7 s, drawing 'Hello? Are you still there?'; a second lookup after a wrong ID 1.25-2 s"
+}
+]

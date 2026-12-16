@@ -1,0 +1,442 @@
+{
+ "_how": "Each part = page + start anchor (+ optional end anchor, inclusive). The extractor copies the text between them from rag/policies_md/<md>.md and only removes Markdown formatting. No words are changed. Without 'end' the part runs to the end of the paragraph.",
+ "policies": [
+  {
+   "policy_id": "ICICI-AS",
+   "md": "icici-lombard__arogya-sanjeevani__wordings",
+   "name": "Arogya Sanjeevani Policy (ICICI Lombard)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording (table cell empty in conversion)",
+   "sections": {
+    "sum_insured": {
+     "clause": "3.49",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Sum Insured** means",
+       "end": "on Floater basis)"
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "4.1 (i), (ii)",
+     "parts": [
+      {
+       "page": 3,
+       "start": "The Company shall indemnify medical expenses incurred for Hospitalization",
+       "end": "maximum of Rs.10,000/- per day."
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "3.21; 4.1 Note 1",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Hospitalisation** means"
+      },
+      {
+       "page": 3,
+       "start": "Expenses of Hospitalization for a minimum period",
+       "end": "Day Care Treatment"
+      }
+     ]
+    },
+    "proportionate_deduction": {
+     "clause": "4.1 Note 2",
+     "parts": [
+      {
+       "page": 3,
+       "start": "In case of admission to a room/lCU/ICCU"
+      }
+     ]
+    },
+    "copayment": {
+     "clause": "9.3",
+     "parts": [
+      {
+       "page": 6,
+       "start": "Each and every claim under the Policy shall be subject to a Copayment",
+       "end": "after deduction of the copayment."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIA-MED",
+   "md": "national-insurance__national-mediclaim__wordings",
+   "name": "National Mediclaim Policy (National Insurance)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sum_insured_source": "p17: Slab Rs 1/2/3/4/5/6/7/8/9/10 L",
+   "sections": {
+    "sum_insured": {
+     "clause": "2.52",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Sum Insured** means",
+       "end": "wherever applicable."
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "Coverage table: Hospitalisation sub limits (clause 3.1 on p5 is a garbled table; check against PDF)",
+     "parts": [
+      {
+       "page": 17,
+       "start": "**A. Room Charges**",
+       "end": "_package_"
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "2.21",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Hospitalisation** means",
+       "end": "twenty four consecutive hours."
+      }
+     ]
+    },
+    "copayment": {
+     "clause": "6.17.7",
+     "parts": [
+      {
+       "page": 15,
+       "start": "The Insured may opt for Optional Co-payment",
+       "end": "12.5% discount in total premium."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NEW-MED",
+   "md": "new-india__new-india-mediclaim-policy__wordings",
+   "name": "New India Mediclaim Policy (The New India Assurance)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sum_insured_source": "brochure p3: any Sum Insured ranging from Rs. One Lakh to Fifteen Lakhs (whole lakhs used)",
+   "sections": {
+    "sum_insured": {
+     "clause": "Note (definitions)",
+     "parts": [
+      {
+       "page": 9,
+       "start": "Sum Insured means pre-defined limit",
+       "end": "Cumulative Bonus/Buffer."
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "3.1 (a), (b)",
+     "parts": [
+      {
+       "page": 10,
+       "start": "3.1 (a)**|Room rent",
+       "end": "Sum Insuredper day.|"
+      }
+     ]
+    },
+    "associated_medical_expenses": {
+     "clause": "3.1 (c)",
+     "parts": [
+      {
+       "page": 10,
+       "start": "3.1 (c)**|Associate Medical Expenses",
+       "end": "related to the<br>treatment.|"
+      }
+     ]
+    },
+    "proportionate_deduction": {
+     "clause": "3.2",
+     "parts": [
+      {
+       "page": 10,
+       "start": "Proportionate Deduction is applicable",
+       "end": "schedule of charges / tariff."
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "2.18",
+     "parts": [
+      {
+       "page": 4,
+       "start": "HOSPITALISATION** means"
+      }
+     ]
+    },
+    "copayment": {
+     "clause": "3.16",
+     "parts": [
+      {
+       "page": 13,
+       "start": "If the Insured person opts for voluntary co-pay",
+       "end": "for the Insured Person."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "IFFCO-FHP",
+   "md": "iffco-tokio__family-health-protector__wordings",
+   "name": "Family Health Protector (IFFCO-Tokio)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording (only worked examples)",
+   "sections": {
+    "sum_insured": {
+     "clause": "4 (definitions)",
+     "parts": [
+      {
+       "page": 10,
+       "start": "It means the monetary amount as opted"
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "What is Covered 1 (a), (b)",
+     "parts": [
+      {
+       "page": 13,
+       "start": "1. **Room Rent Expenses**",
+       "end": "whichever is less. \n\nPolicy Wording"
+      },
+      {
+       "page": 14,
+       "start": "II. In respect of other than class",
+       "end": "whichever is less;"
+      }
+     ]
+    },
+    "class_a_cities": {
+     "clause": "5 (definitions)",
+     "parts": [
+      {
+       "page": 10,
+       "start": "It means cities of Hyderabad"
+      }
+     ]
+    },
+    "proportionate_deduction": {
+     "clause": "What is Covered, Note 1 (i)",
+     "parts": [
+      {
+       "page": 14,
+       "start": "i. In case insured person(s) opt(s)",
+       "end": "shall also not apply for ICU charges."
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "18 (definitions)",
+     "parts": [
+      {
+       "page": 4,
+       "start": "It means admission in a Hospital for a minimum period of 24"
+      }
+     ]
+    },
+    "copayment": {
+     "clause": "3 (Co-Payment)",
+     "parts": [
+      {
+       "page": 30,
+       "start": "The following Co-pay options are available",
+       "end": "during the policy period."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-RA2",
+   "md": "niva-bupa__reassure-2-0__wordings",
+   "name": "ReAssure 2.0 (Niva Bupa)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording",
+   "sections": {
+    "sum_insured": {
+     "clause": "2.2.1; 4.2.1",
+     "parts": [
+      {
+       "page": 5,
+       "start": "Base Sum Insured** means",
+       "end": "charged for this policy."
+      },
+      {
+       "page": 5,
+       "start": "A limit or Sum Insured is our maximum liability",
+       "end": "mentioned in your Policy Schedule."
+      },
+      {
+       "page": 6,
+       "start": "We will pay the expenses incurred by you on treatment",
+       "end": "to protect your Sum Insured."
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "4.21",
+     "parts": [
+      {
+       "page": 14,
+       "start": "You can as per your lifestyle",
+       "end": "Base Sum Insured."
+      }
+     ]
+    },
+    "proportionate_deduction": {
+     "clause": "Claims, point d",
+     "parts": [
+      {
+       "page": 25,
+       "start": "d. If you opt for a Hospital room",
+       "end": "operation theatre charges."
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "2.1.17",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Hospitalization** means"
+      }
+     ]
+    },
+    "copayment": {
+     "clause": "4.19",
+     "parts": [
+      {
+       "page": 12,
+       "start": "Optional Benefit:",
+       "end": "Optional Benefit:"
+      },
+      {
+       "page": 14,
+       "start": "4.19. Co-Payment",
+       "end": "Daily Caswh benefits."
+      }
+     ]
+    },
+    "shared_accommodation": {
+     "clause": "Shared accommodation Cash Benefit",
+     "parts": [
+      {
+       "page": 12,
+       "start": "If you opt for a shared room",
+       "end": "hours of hospitalization."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "HDFC-OS",
+   "md": "hdfc-ergo__my-optima-secure__wordings",
+   "name": "my: Optima Secure (HDFC ERGO)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    3,
+    5,
+    10,
+    15,
+    20,
+    25,
+    50,
+    100
+   ],
+   "sum_insured_source": "p52: options range from Rs. 100,000 to Rs. 500,00,000 in multiples of Rs. 100,000 (round values used)",
+   "sections": {
+    "sum_insured": {
+     "clause": "Def. 8",
+     "parts": [
+      {
+       "page": 8,
+       "start": "Base / Basic Sum Insured means",
+       "end": "on per Policy Year basis."
+      }
+     ]
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "1.1 a, b",
+     "parts": [
+      {
+       "page": 11,
+       "start": "Room Rent, boarding, nursing expenses",
+       "end": "unless otherwise specified in the Policy Schedule."
+      },
+      {
+       "page": 11,
+       "start": "Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses. ICU limit",
+       "end": "unless otherwise specified in the Policy Schedule."
+      }
+     ]
+    },
+    "associated_medical_expenses": {
+     "clause": "Def. 5",
+     "parts": [
+      {
+       "page": 8,
+       "start": "Associated Medical Expenses means"
+      }
+     ]
+    },
+    "proportionate_deduction": {
+     "clause": "1.1 iii",
+     "parts": [
+      {
+       "page": 12,
+       "start": "Proportionate deduction on Room Rent",
+       "end": "admitted in ICU / ICCU. "
+      }
+     ]
+    },
+    "hospitalisation_definition": {
+     "clause": "Def. 19",
+     "parts": [
+      {
+       "page": 5,
+       "start": "Hospitalization means"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

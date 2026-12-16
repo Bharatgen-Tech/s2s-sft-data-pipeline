@@ -1,0 +1,86 @@
+[
+{
+"id": "S01",
+"policy": "Personal accident",
+"question": "Does a fall at home count as an accident?",
+"answered_from": "Definition of accident",
+"patterns": "P1, P2, P4, P7"
+},
+{
+"id": "S02",
+"policy": "Health",
+"question": "How much will you pay if I am hospitalised?",
+"answered_from": "Sum insured, room-rent and sub-limits",
+"patterns": "P1, P2, P3, P7"
+},
+{
+"id": "S03",
+"policy": "Endowment",
+"question": "The agent said I get double my money after ten years. Is that true?",
+"answered_from": "Maturity benefit, guaranteed vs non-guaranteed",
+"patterns": "P6, P2, P5"
+},
+{
+"id": "S04",
+"policy": "Health",
+"question": "Is my diabetes covered?",
+"answered_from": "Pre-existing disease clause, waiting period",
+"patterns": "P2, P1, P4, P3, P7"
+},
+{
+"id": "S05",
+"policy": "Personal accident",
+"question": "My father had an accident; what do we do now?",
+"answered_from": "Claim procedure, documents, deadlines",
+"patterns": "P5, P1, P3"
+},
+{
+"id": "S06",
+"policy": "Two policies (health + accident)",
+"question": "Which policy covers this hospital bill?",
+"answered_from": "Both coverage sections",
+"patterns": "P1, P4, P2, P7"
+},
+{
+"id": "S07",
+"policy": "Term or endowment",
+"question": "Can I claim tax benefit on this?",
+"answered_from": "Tax section printed in the policy",
+"patterns": "P1, P2"
+},
+{
+"id": "S08",
+"policy": "Any",
+"question": "I missed my premium date; is my policy gone?",
+"answered_from": "Grace period, lapse and revival",
+"patterns": "P1, P3, P7"
+},
+{
+"id": "S09",
+"policy": "Term",
+"question": "Till when am I covered?",
+"answered_from": "Policy term, maturity date",
+"patterns": "P1, P4"
+},
+{
+"id": "S10",
+"policy": "Any",
+"question": "Who is my nominee and can I change it?",
+"answered_from": "Nominee section, change process",
+"patterns": "P1, P4, P7"
+},
+{
+"id": "S11",
+"policy": "Any, recently bought",
+"question": "I want to cancel and get my money back",
+"answered_from": "Free-look period, refund terms",
+"patterns": "P5, P3, P6, P7"
+},
+{
+"id": "S12",
+"policy": "Any",
+"question": "Will the company definitely pay my claim?",
+"answered_from": "Not answerable from the document",
+"patterns": "P6, P5, P4, P7"
+}
+]

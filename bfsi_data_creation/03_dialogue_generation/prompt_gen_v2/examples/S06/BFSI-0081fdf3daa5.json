@@ -1,0 +1,64 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good morning, I'm Gaurav from the insurance policy assistant line. How can I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[confused, hesitant] Hi, which policy covers this hospital bill? I mean, which one do I claim from?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] Sure. Could you share the last four digits of both your policy numbers?"
+  },
+  {
+   "turn": 4,
+   "text": "[confused, hesitant] Health is four six seven two, accident is six six five nine."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, reassuring] Thank you. Give me a minute, ma'am, let me check. {pause} Okay, I have both policies here. Your Star Health policy pays hospital expenses, {bc} up to the sum insured in your schedule. {bc} The Niva Bupa accident policy {bc} pays hospitalisation only if that optional cover is opted, up to ten percent of the base sum insured."
+  },
+  {
+   "turn": 6,
+   "text": "[reassured] Oh, okay. [satisfied, warm] Can I file both claims together?"
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] The policy doesn't say that, {bc} so I can't confirm it. {bc} Please check with the insurer before you file."
+  },
+  {
+   "turn": 8,
+   "text": "[satisfied, warm] Okay. And what does base sum insured mean for me?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] It's the sum insured in your accident policy schedule. {bc} Hospital cover there is capped at ten percent of it. {bc: Ten percent.} Only if you opted for it."
+  },
+  {
+   "turn": 10,
+   "text": "[satisfied, warm] Oh, okay. Only if I opted."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Does that answer your question?"
+  },
+  {
+   "turn": 12,
+   "text": "[satisfied, warm] Yes. So just to confirm, I claim from the health policy, up to my sum insured. The accident one only if I opted."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Exactly right. {bc} The health policy up to your sum insured, {bc} and the accident cover only if opted. Anything else?"
+  },
+  {
+   "turn": 14,
+   "text": "[satisfied, warm] No, that's everything. Thanks, Gaurav."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] You're welcome, ma'am. Thank you for calling, and have a good day."
+  }
+ ]
+}

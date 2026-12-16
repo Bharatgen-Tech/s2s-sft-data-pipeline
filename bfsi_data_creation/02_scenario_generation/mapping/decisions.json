@@ -1,0 +1,122 @@
+[
+{
+"item": "Emotion set: 10 customer tags + 3 agent tags (suspicious dropped; impatient folded into frustrated; distressed folded into anxious)",
+"status": "Decided",
+"depends_on": "Priti"
+},
+{
+"item": "Separate 'angry' tag above frustrated",
+"status": "Decided 7 Dec 2026: added (frustrated = irritation, angry = hot anger)",
+"depends_on": "Priti"
+},
+{
+"item": "Pattern mix across the 110k dialogues (shares as in the Patterns tab)",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Policies: clauses come only from the policy corpus on Hugging Face",
+"status": "Decided",
+"depends_on": "Priti"
+},
+{
+"item": "Phone numbers in words, digit by digit",
+"status": "Decided",
+"depends_on": "-"
+},
+{
+"item": "Voices: Indian English only, no finer accent level",
+"status": "Decided",
+"depends_on": "-"
+},
+{
+"item": "Emotion paths: no call opens frustrated or angry; no jumps; an emotion holds for two customer turns before it comes down (anger is a single peak); heated calls run anxious, frustrated, angry, frustrated, frustrated, confused, then neutral or disappointed; checked at build time",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Angry and frustrated acoustics toned down: angry +2 to +4 dB, frustrated +1 to +2 dB",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Backchannels never overlap speech: only in the gap after a complete phrase, starting exactly where it ends; the speaker waits for them to finish. Frequency led by the customer's emotion (about 3-4 per call, none when angry); never repeated words; no 'Okay' during the lookup silence. The agent is no longer held to 15 words between sounds",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Interruptions are emotion led: the customer cuts in where the pattern plans it (P3, P4, P8) and at most once more when angry or frustrated; the assistant never cuts in",
+"status": "Decided 7 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "TTS tags: Fish Audio S3 named tags, one main tag per emotion and a bridge tag where the emotion changes (TTS tags tab)",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "When the customer is frustrated or angry, the agent's empathetic opening names it: \"I understand your frustration, sir\" (not just \"I understand\"). The customer never announces their own feeling",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Relief may sit marginally above neutral but is never surprise: no pitch jump at the start, no \"Wow\" or \"Really?\"",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Moves into relieved open with Fish's [sighing] and a written exhale (\"Haah,\"), then [relieved], instead of [hopeful], which has no acoustic study; relief is recognised best from a sigh (Kamiloglu et al. 2020, 2021). To be checked by ear on a few Fish S3 samples",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "[surprised] is not used as a bridge (highest-pitched emotion, often heard as happy, Pell et al. 2009); relieved to worried, neutral to worried, neutral to confused, curious and neutral to disappointed open with [uncertain]",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Disappointed deepened to the resignation values measured in real service calls (Laukka et al. 2011): -2 to -2.5 st, F0 range -20 to -25%, -3 to -4 dB, rate -20 to -25%, so the [resigned] bridge sits between frustrated or confused and disappointed",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Heated arc (P8 and the heated P5 of S03, S11, S12) rebuilt from the complaint-language research: repair question, polite insistence (\"But\" + the same fact), one controlled angry turn (the fact a third time + a rhetorical question), specific acknowledgement (\"I understand your frustration, sir, especially since you have paid every year\"), a venting plateau (\"I just feel I have been paying for no reason\"), a second acknowledgement, then what can be done; 23 turns",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Repeat the fact, not the adjective: customer turns never use \"absurd\", \"unacceptable\", \"ridiculous\", \"I demand\" and similar (checked in code); \"sir\"/\"ma'am\" kept through the angry turn",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "A polite request for a senior only in P8 (the escalated scripts), in the angry turn; the assistant acknowledges it without promising a callback or any process",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Frustrated and angry separated acoustically (frustration-vs-anger research): frustrated is slower (-5 to -10%), range not wider, creaky, never tense; angry is tense, range +15 to +20%, +3 to +4 dB, rate 0 to +10%; upset bridge slightly slower, not tense. Fish cues: frustrated [irritated, controlled], angry [angry, controlled]; never furious or shouting",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Backchannels start immediately after the offset of a complete phrase (after it, not at it; no set gap in ms) and the speaker goes on immediately after them, and come about once per 10-20 s of explanation, unevenly; assembly measures gaps from voiced frames",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Frustration comes down only through anxious, then worried,, in every pattern (P4 included): frustrated -> anxious -> worried -> disappointed or neutral; loudness falls at each step. Heated calls 29 turns, P4 25, S11-P3 31",
+"status": "Decided 8 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "The assistant's acknowledgements vary within a call (\"I hear you\", \"I can see why this is frustrating\", \"That's a real worry, I know\", \"Anyone would feel the same\" ...): no wording twice in one call and \"I understand\" at most once; set per call in the scripts and checked in the dialogues",
+"status": "Decided 9 Dec 2026",
+"depends_on": "Priti"
+},
+{
+"item": "Is gpt-oss-120b writing the dialogues as well as expected? (compared on 10 scripts with hand-written ones)",
+"status": "Open",
+"depends_on": "Priti"
+}
+]

@@ -1,0 +1,62 @@
+[
+{
+"type": "Mobile number",
+"written": "98450 12345",
+"spoken": "nine eight four five zero, one two three four five",
+"rule": "Digit by digit in words, two groups of five; zero always 'zero'"
+},
+{
+"type": "Repeated digits",
+"written": "98455 00012",
+"spoken": "nine eight four five five, zero zero zero one two",
+"rule": "Each digit in words; no 'double' or 'triple'"
+},
+{
+"type": "Policy number",
+"written": "PA-2026-004781",
+"spoken": "four seven eight one",
+"rule": "Agent asks for the last four digits of the policy number, health card number or customer ID; the customer says just the four digits"
+},
+{
+"type": "Amount",
+"written": "Rs 2,50,000",
+"spoken": "two lakh fifty thousand rupees",
+"rule": "Indian system: thousand, lakh, crore"
+},
+{
+"type": "Large amount",
+"written": "Rs 1,00,00,000",
+"spoken": "one crore rupees",
+"rule": "Indian system"
+},
+{
+"type": "Percentage",
+"written": "8.5%",
+"spoken": "eight point five percent",
+"rule": "'point' for decimals"
+},
+{
+"type": "Date",
+"written": "15/03/2027",
+"spoken": "fifteenth March, twenty twenty-seven",
+"rule": "Day, then month"
+},
+{
+"type": "Duration",
+"written": "30 days, 48 hrs",
+"spoken": "thirty days, forty-eight hours",
+"rule": "Units in full"
+},
+{
+"type": "Age",
+"written": "65 yrs",
+"spoken": "sixty-five years",
+"rule": "Units in full"
+},
+{
+"type": "Clause",
+"written": "Sec. 4.2",
+"spoken": "section four point two",
+"rule": "As printed in the policy"
+}
+]

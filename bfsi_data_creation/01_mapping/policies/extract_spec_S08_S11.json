@@ -1,0 +1,822 @@
+{
+ "_how": "Free-look item (iii) (only part of the cover commenced) is left out for length wherever present. S08 (grace_period, lapse_and_revival) and S11 (free_look_and_refund) sections, merged with other specs by policy_id. Same format as extract_spec_S02.json: each part = page + start anchor (+ optional inclusive end anchor), copied verbatim from rag/policies_md/<md>.md with only Markdown removed. Several parts in one section are joined in order (free look first, then cancellation-by-policyholder). For Health (and PA) policies lapse_and_revival uses the renewal / Break-in-Policy clause because there is no revival clause; this default is not yet confirmed by the project owner and is flagged in each policy's _notes.",
+ "policies": [
+  {
+   "policy_id": "ICICI-AS",
+   "md": "icici-lombard__arogya-sanjeevani__wordings",
+   "name": "Arogya Sanjeevani Policy (ICICI Lombard)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival. 10.20 free look: the md repeats the lead-in 'If the insured has not made any claim ... entitled to' twice (conversion duplicate); the duplicate is skipped. 10.11 refund table (p7) is a converted table, reads cleanly but check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "3.19; 10.17; 10.18",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Grace Period** means specified period"
+      },
+      {
+       "page": 8,
+       "start": "At the end of the Policy Period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period."
+      },
+      {
+       "page": 8,
+       "start": "Grace Period of 15 days would be given to pay the installment",
+       "end": "till the date of receipt of premium by Company."
+      }
+     ],
+     "clause_detail": "3.19; 10.17 (iv); 10.18 (i)-(ii)"
+    },
+    "lapse_and_revival": {
+     "clause": "3.7; 10.18",
+     "parts": [
+      {
+       "page": 1,
+       "start": "Break in Policy** means the period of gap"
+      },
+      {
+       "page": 8,
+       "start": "In case of installment premium due not received within the grace Period",
+       "end": "will get cancelled."
+      }
+     ],
+     "clause_detail": "3.7; 10.18 (v)"
+    },
+    "free_look_and_refund": {
+     "clause": "10.20; 10.11",
+     "parts": [
+      {
+       "page": 8,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "to return the same if not acceptable."
+      },
+      {
+       "page": 8,
+       "start": "lf the insured has not made any claim during the Free Look Period",
+       "end": "medical examination"
+      },
+      {
+       "page": 9,
+       "start": "of the insured person and the stamp duty charges",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 7,
+       "start": "The policyholder may cancel this Policy by giving 15days",
+       "end": "as detailed below."
+      },
+      {
+       "page": 7,
+       "start": "|Up to 30 days|",
+       "end": "6 to 12 In months|0.00%|"
+      },
+      {
+       "page": 8,
+       "start": "Notwithstanding anything contained herein or otherwise, no refunds"
+      }
+     ],
+     "clause_detail": "10.20; 10.11 (a)"
+    }
+   }
+  },
+  {
+   "policy_id": "NIA-MED",
+   "md": "national-insurance__national-mediclaim__wordings",
+   "name": "National Mediclaim Policy (National Insurance)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival.",
+   "sections": {
+    "grace_period": {
+     "clause": "2.19; 6.9",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Grace Period** means the specified period"
+      },
+      {
+       "page": 13,
+       "start": "At the end of the Policy Period, the Policy shall terminate",
+       "end": "Coverage is not available during the Grace Period."
+      }
+     ],
+     "clause_detail": "2.19; 6.9 (v)"
+    },
+    "lapse_and_revival": {
+     "clause": "2.8; 6.25",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Break in policy** means the period of gap"
+      },
+      {
+       "page": 15,
+       "start": "If Installment Premium is not paid within Grace Period",
+       "end": "coverage shall be available during the Grace Period."
+      }
+     ],
+     "clause_detail": "2.8; 6.25 (ii)"
+    },
+    "free_look_and_refund": {
+     "clause": "6.13; 6.6",
+     "parts": [
+      {
+       "page": 13,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 12,
+       "start": "The policyholder may cancel his/her policy at any time during the term",
+       "end": "no claim(s) made during the policy period."
+      }
+     ],
+     "clause_detail": "6.13; 6.6 (ii)"
+    }
+   }
+  },
+  {
+   "policy_id": "NEW-MED",
+   "md": "new-india__new-india-mediclaim-policy__wordings",
+   "name": "New India Mediclaim Policy (The New India Assurance)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival (only the Break in Policy definition; no instalment clause found). 5.1 short-period table (p21) is a converted table, reads cleanly; 'Exceedingsix' is a conversion run-together; check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "2.16; 5.11",
+     "parts": [
+      {
+       "page": 3,
+       "start": "GRACE PERIOD** means specified period"
+      },
+      {
+       "page": 24,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the Grace Period."
+      }
+     ],
+     "clause_detail": "2.16; 5.11 (iv)"
+    },
+    "lapse_and_revival": {
+     "clause": "2.48",
+     "parts": [
+      {
+       "page": 7,
+       "start": "BREAK IN POLICY** means the period of gap"
+      }
+     ]
+    },
+    "free_look_and_refund": {
+     "clause": "5.6; 5.1",
+     "parts": [
+      {
+       "page": 23,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 21,
+       "start": "The policyholder may cancel this policy by giving 15 days written notice",
+       "end": "Exceedingsix months|Full annual rate|"
+      },
+      {
+       "page": 21,
+       "start": "Notwithstanding anything contained herein or otherwise, no refunds"
+      }
+     ],
+     "clause_detail": "5.6; 5.1 (i)"
+    }
+   }
+  },
+  {
+   "policy_id": "IFFCO-FHP",
+   "md": "iffco-tokio__family-health-protector__wordings",
+   "name": "Family Health Protector (IFFCO-Tokio)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival (Break in Policy definition only). Def 16 item c) 'thirty days for renewal' is skipped because the md has it split by OCR marks ('thirt y da y s'); the 30-day renewal grace is still stated by 15 (iv). Check PDF for item c).",
+   "sections": {
+    "grace_period": {
+     "clause": "Def. 16; 15",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Grace period means the specified period",
+       "end": "thirty days for any other installment modes (wherever applicable)"
+      },
+      {
+       "page": 4,
+       "start": "Provided,",
+       "end": "after the expiry of the Policy."
+      },
+      {
+       "page": 37,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period."
+      }
+     ],
+     "clause_detail": "Def 16; 15 (iv)"
+    },
+    "lapse_and_revival": {
+     "clause": "Def. 6",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Break in policy means the period of gap"
+      }
+     ],
+     "clause_detail": "Def 6"
+    },
+    "free_look_and_refund": {
+     "clause": "12; 7",
+     "parts": [
+      {
+       "page": 37,
+       "start": "The Free Look Period shall be applicable at the inception",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 36,
+       "start": "You may cancel his/her policy at any time during the term",
+       "end": "risk coverage for such policy years has not commenced."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-RA2",
+   "md": "niva-bupa__reassure-2-0__wordings",
+   "name": "ReAssure 2.0 (Niva Bupa)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival. CHECK: 6.1.3 (c) (p19, table cell) says 'Coverage is available during the grace period' while Def 2.1.15 says coverage need not be available unless premium is paid in instalments - conflict to resolve against the PDF. p19 and p23 parts come from converted table cells (text reads cleanly). The free-look refund paragraph ('In the event the policyholder disagrees...') appears after a 'Simplified for you' heading in the md; check in the PDF whether it is clause text or the simplified box.",
+   "sections": {
+    "grace_period": {
+     "clause": "2.1.15; 6.1.3",
+     "parts": [
+      {
+       "page": 2,
+       "start": "Grace Period** means the specified period"
+      },
+      {
+       "page": 2,
+       "start": "Provided the insurers shall offer coverage during the grace period"
+      },
+      {
+       "page": 19,
+       "start": "b. At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is available during the grace period."
+      }
+     ],
+     "clause_detail": "2.1.15; 6.1.3 (b)-(c)"
+    },
+    "lapse_and_revival": {
+     "clause": "2.1.4; 6.1.17",
+     "parts": [
+      {
+       "page": 1,
+       "start": "Break in Policy means the period of gap"
+      },
+      {
+       "page": 23,
+       "start": "ln case of instalment premium due not received within the grace period",
+       "end": "the policy will get canceled."
+      }
+     ],
+     "clause_detail": "2.1.4; 6.1.17 (v)"
+    },
+    "free_look_and_refund": {
+     "clause": "6.1.1; 6.1.2",
+     "parts": [
+      {
+       "page": 18,
+       "start": "The Free Look Period shall be applicable on individual",
+       "end": "option to cancel his/her policy."
+      },
+      {
+       "page": 18,
+       "start": "In the event the policyholder disagrees to any of the policy terms",
+       "end": "stamp duty charges."
+      },
+      {
+       "page": 18,
+       "start": "The policy holder may cancel his/her policy at any time during the term",
+       "end": "risk coverage for such policy years are not commenced."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "HDFC-OS",
+   "md": "hdfc-ergo__my-optima-secure__wordings",
+   "name": "my: Optima Secure (HDFC ERGO)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival.",
+   "sections": {
+    "grace_period": {
+     "clause": "Def. 17; 1.9",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Grace Period means** the specified period"
+      },
+      {
+       "page": 4,
+       "start": "Provided the insurers shall offer coverage during the grace period"
+      },
+      {
+       "page": 35,
+       "start": "The company shall condone a delay in renewal up to the grace period",
+       "end": "as a break in policy."
+      }
+     ],
+     "clause_detail": "Def 17; 1.9 (b)"
+    },
+    "lapse_and_revival": {
+     "clause": "Def. 9; 1.13",
+     "parts": [
+      {
+       "page": 9,
+       "start": "Break in policy means** the period of gap"
+      },
+      {
+       "page": 37,
+       "start": "In case of instalment premium due not received within the Grace Period",
+       "end": "will get cancelled"
+      }
+     ],
+     "clause_detail": "Def 9; 1.13 (e)"
+    },
+    "free_look_and_refund": {
+     "clause": "1.8; 1.12",
+     "parts": [
+      {
+       "page": 35,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium</mark> for period of cover"
+      },
+      {
+       "page": 36,
+       "start": "The Policyholder may cancel this Policy by giving 7 days",
+       "end": "pro-rata premium for the unexpired Policy Period."
+      },
+      {
+       "page": 36,
+       "start": "Notwithstanding anything contained herein or otherwise, no refunds",
+       "end": "under the Policy."
+      }
+     ],
+     "clause_detail": "1.8; 1.12 (a), (d)"
+    }
+   }
+  },
+  {
+   "policy_id": "TATA-MP",
+   "md": "tata-aig__medicare-premier__wordings",
+   "name": "Medicare Premier (Tata AIG)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival (no Break in Policy definition or instalment clause in this wording, so lapse_and_revival is only renewal clause 10 (iv); the 30-day grace length is stated there, not in Def 12). 14 (iii) skipped: OCR letter-spacing ('c o v e r a g e h a s'). 7 (i) refund table on p19 is a garbled multi-tenure table and is NOT included, so the text ends 'as detailed below:' with no grid - check PDF for the refund % scale.",
+   "sections": {
+    "grace_period": {
+     "clause": "Def. 12",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Grace period means the specified period"
+      }
+     ],
+     "clause_detail": "Def 12"
+    },
+    "lapse_and_revival": {
+     "clause": "10",
+     "parts": [
+      {
+       "page": 20,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period."
+      }
+     ],
+     "clause_detail": "10 (iv)"
+    },
+    "free_look_and_refund": {
+     "clause": "14; 7",
+     "parts": [
+      {
+       "page": 20,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 18,
+       "start": "The policyholder may cancel this policy by giving 15 days written notice"
+      },
+      {
+       "page": 19,
+       "start": "detailed below:"
+      },
+      {
+       "page": 19,
+       "start": "Notwithstanding anything contained herein or otherwise, no refunds"
+      }
+     ],
+     "clause_detail": "14 (i)-(ii); 7 (i)"
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-FHO",
+   "md": "star-health__family-health-optima__wordings",
+   "name": "Family Health Optima Insurance Plan (Star Health)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival.",
+   "sections": {
+    "grace_period": {
+     "clause": "Grace Period; 9",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Grace period means the specified period"
+      },
+      {
+       "page": 37,
+       "start": "At the end of the Policy Period, the policy shall terminate",
+       "end": "shall be protected."
+      }
+     ],
+     "clause_detail": "Grace Period (definitions); 9 (i)-(ii)"
+    },
+    "lapse_and_revival": {
+     "clause": "Break in Policy; 12",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Break in policy means the period of gap"
+      },
+      {
+       "page": 38,
+       "start": "ln case of instalment premium due not received within the Grace Period",
+       "end": "will get cancelled."
+      }
+     ],
+     "clause_detail": "Break in policy (definitions); 12 (v)"
+    },
+    "free_look_and_refund": {
+     "clause": "14; 6",
+     "parts": [
+      {
+       "page": 38,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "for the period of cover and the"
+      },
+      {
+       "page": 39,
+       "start": "expenses, if any incurred by the Insurer",
+       "end": "stamp duty charges"
+      },
+      {
+       "page": 36,
+       "start": "The Policyholder may cancel his policy any time during the term",
+       "end": "risk coverage for such Policy Years has not commenced."
+      }
+     ],
+     "clause_detail": "14; 6 (i)"
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-HP",
+   "md": "star-health__health-premier__wordings",
+   "name": "Star Health Premier Insurance Policy (Star Health)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival. 9 (iii) has OCR spacing 'continuity o f benefits' in the md - check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "Grace Period; 9",
+     "parts": [
+      {
+       "page": 1,
+       "start": "\"Grace period\" means the specified period"
+      },
+      {
+       "page": 9,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period"
+      }
+     ],
+     "clause_detail": "Grace Period (definitions); 9 (iii)-(iv)"
+    },
+    "lapse_and_revival": {
+     "clause": "Break in Policy; 12",
+     "parts": [
+      {
+       "page": 1,
+       "start": "\"Break in policy\" means the period of gap"
+      },
+      {
+       "page": 9,
+       "start": "ln case of instalment premium due not received within the grace period",
+       "end": "will get cancelled."
+      }
+     ],
+     "clause_detail": "Break in policy (definitions); 12 (v)"
+    },
+    "free_look_and_refund": {
+     "clause": "14; 6",
+     "parts": [
+      {
+       "page": 9,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 9,
+       "start": "The Policyholder may cancel his policy any time during the term",
+       "end": "risk coverage for such policy years has not commenced."
+      }
+     ],
+     "clause_detail": "14; 6 (i)"
+    }
+   }
+  },
+  {
+   "policy_id": "MC-PHS",
+   "md": "manipalcigna__prohealth-select__wordings",
+   "name": "ProHealth Select (ManipalCigna)",
+   "policy_type": "Health",
+   "_notes": "health: renewal/break clause used as lapse_and_revival. Two-column layout is scrambled in the md: the VIII.13 Grace Period text sits several clauses below its heading (p13) - confirm in PDF that this paragraph belongs to VIII.13. VIII.12 short-period table (p13) is a converted table, cut after the 181-365 days row (rows for 2-/3-year policies beyond 365 days omitted); check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "Grace Period",
+     "parts": [
+      {
+       "page": 13,
+       "start": "The Policy may be renewed by mutual consent and in such event the Renewal premium",
+       "end": "eligible for continuity of cover."
+      }
+     ],
+     "clause_detail": "VIII.13"
+    },
+    "lapse_and_revival": {
+     "clause": "Renewal Terms",
+     "parts": [
+      {
+       "page": 13,
+       "start": "The premium payable on Renewal shall be paid to Us on or before",
+       "end": "between the previous policy expiry date and"
+      },
+      {
+       "page": 14,
+       "start": "current Policy start date.",
+       "end": "treated as a Pre-existing Condition."
+      }
+     ],
+     "clause_detail": "VIII.14 (c)"
+    },
+    "free_look_and_refund": {
+     "clause": "Free Look Period; Cancellation",
+     "parts": [
+      {
+       "page": 13,
+       "start": "A period of 15 days from the date of receipt of the Policy document",
+       "end": "not be available on Renewal of this Policy."
+      },
+      {
+       "page": 13,
+       "start": "Request for Cancellation shall be intimated to Us from Your side",
+       "end": "181 - 365 Days|NIL|50.00%|60.00%|"
+      }
+     ],
+     "clause_detail": "VIII.11; VIII.12"
+    }
+   }
+  },
+  {
+   "policy_id": "REL-PA",
+   "md": "reliance-general__personal-accident__wordings",
+   "name": "Personal Accident Policy (IndusInd General Insurance, formerly Reliance General)",
+   "policy_type": "Personal accident",
+   "_notes": "PA: no revival clause; renewal/termination clause 13 (a) plus Cumulative Bonus loss used as lapse_and_revival (same default as health, not yet confirmed). 12 Free Look as printed in the md reads '...subject to only to.' (wording appears truncated in the source) and 'Policyholderwould' run-together - check PDF. 13 (d) runs the Grace period definition inline with a missing full stop ('without loss of Cumulative Bonus Coverage is not available'). 14 (b) refund table (p8) is a converted table, reads cleanly; check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "13",
+     "parts": [
+      {
+       "page": 7,
+       "start": "This Policy may be renewed by mutual consent",
+       "end": "received by the Company."
+      },
+      {
+       "page": 8,
+       "start": "The company shall not be liable for any claims incurred during such period",
+       "end": "or in advance."
+      }
+     ],
+     "clause_detail": "13 (d)"
+    },
+    "lapse_and_revival": {
+     "clause": "13; Cumulative Bonus",
+     "parts": [
+      {
+       "page": 7,
+       "start": "This Policy will automatically terminate at the end of the Policy Period.",
+       "end": "before the end of the Policy Period."
+      },
+      {
+       "page": 3,
+       "start": "Entire Cumulative Bonus will be lost if Policy is not continued",
+       "end": "whichever is later."
+      }
+     ],
+     "clause_detail": "13 (a); Cumulative Bonus 3"
+    },
+    "free_look_and_refund": {
+     "clause": "12; 14",
+     "parts": [
+      {
+       "page": 7,
+       "start": "The Policyholderwould be given a period of 15 days",
+       "end": "not be applicable on renewal of this Policy."
+      },
+      {
+       "page": 8,
+       "start": "The Policyholder may also give 15 days' notice in writing"
+      },
+      {
+       "page": 8,
+       "start": "|Upto 1 month|",
+       "end": "> 6 months|0%|"
+      }
+     ],
+     "clause_detail": "12; 14 (b)"
+    }
+   }
+  },
+  {
+   "policy_id": "BAJ-GPA",
+   "md": "bajaj-allianz__group-personal-accident__wordings",
+   "name": "Group Personal Accident (Bajaj Allianz)",
+   "policy_type": "Personal accident",
+   "_notes": "PA (group): no revival clause; renewal clause 4 (iv) used as lapse_and_revival (same default as health, not yet confirmed). Group policy but the wording does contain a Free Look clause (7), worded for 'new individual health insurance policies' - check whether it applies to this group product. 8 (A) cut after the Annual Policy rule; multi-year, instalment and 8 (B) additional medical-exam deductions omitted for length.",
+   "sections": {
+    "grace_period": {
+     "clause": "21",
+     "parts": [
+      {
+       "page": 7,
+       "start": "In case of our own renewal a grace period of 30 days",
+       "end": "will not be admissible under the policy."
+      }
+     ],
+     "clause_detail": "21 (a)"
+    },
+    "lapse_and_revival": {
+     "clause": "4",
+     "parts": [
+      {
+       "page": 5,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period."
+      }
+     ],
+     "clause_detail": "4 (iv)"
+    },
+    "free_look_and_refund": {
+     "clause": "7; 8",
+     "parts": [
+      {
+       "page": 5,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "proportionate risk premium for period of cover"
+      },
+      {
+       "page": 5,
+       "start": "The Policyholder can cancel this Policy by providing a written notice of 7 days",
+       "end": "provided no claim has been made during the policy year."
+      }
+     ],
+     "clause_detail": "7; 8 (A)"
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-SSB",
+   "md": "niva-bupa__saral-suraksha-bima__wordings",
+   "name": "Saral Suraksha Bima (Niva Bupa)",
+   "policy_type": "Personal accident",
+   "_notes": "PA: no revival clause and no Grace Period / Break in Policy definition; lapse_and_revival = instalment cancellation + cumulative bonus loss (same default as health, not yet confirmed). Grace period sits in renewal clause 5.1.4 (unnumbered bullet). 5.1.1 free look items II/III are lost in the md (only a fragment 'commensurate with the insurance coverage during such period' survives) - check PDF. 5.1.2 annual refund grid (p7) is garbled ('Polic in-force u to', '0%<br>50%') and NOT included, so the text says 'as per the rates detailed below' with no grid; half-yearly/quarterly grid (p8) also omitted - check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "5.1.4; 5.2.9",
+     "parts": [
+      {
+       "page": 8,
+       "start": "At the end of the policy period, the policy shall terminate",
+       "end": "Coverage is not available during the grace period."
+      },
+      {
+       "page": 11,
+       "start": "Grace Period of 15 days would be given to pay the instalment premium",
+       "end": "till the date of receipt of premium by Company."
+      }
+     ]
+    },
+    "lapse_and_revival": {
+     "clause": "5.2.9; Cumulative Bonus",
+     "parts": [
+      {
+       "page": 11,
+       "start": "In case of instalment premium due not received within the grace period",
+       "end": "will get cancelled."
+      },
+      {
+       "page": 5,
+       "start": "CB shall be available only if the Policy is renewed/ premium paid within the Grace Period.",
+       "end": "within the Grace Period."
+      }
+     ],
+     "clause_detail": "5.2.9; Cumulative Bonus (iii)"
+    },
+    "free_look_and_refund": {
+     "clause": "5.1.1; 5.1.2",
+     "parts": [
+      {
+       "page": 7,
+       "start": "The Free Look Period shall be applicable on new policies",
+       "end": "medical examination of the insured person and the stamp duty charges"
+      },
+      {
+       "page": 7,
+       "start": "The Insured may cancel this Policy by giving 15days",
+       "end": "as per the rates detailed below."
+      },
+      {
+       "page": 8,
+       "start": "For monthly premium payment frequency, no refund shall be applicable"
+      },
+      {
+       "page": 8,
+       "start": "Notwithstanding anything contained herein or otherwise, no refunds"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "ABHI-PAC",
+   "md": "aditya-birla__activ-secure-personal-accident-cancer-secure__wordings",
+   "name": "Activ Secure (Aditya Birla Health Insurance)",
+   "policy_type": "Personal accident",
+   "_notes": "PA: wording has a real lapse rule in J (fresh policy, no continuity), used as lapse_and_revival. Free look C: items b)/c) (proportionate risk premium deductions) and the 7-day refund processing line omitted for length; U.1 (ii) no-refund-after-claim line omitted because U.1 already says no claim must have been made. U.1 refund grid (p29) is a converted table, cut after the 12-months row (2-/3-year rows beyond 12 months omitted); check PDF.",
+   "sections": {
+    "grace_period": {
+     "clause": "Grace Period",
+     "parts": [
+      {
+       "page": 28,
+       "start": "The Policy may be Renewed by mutual consent",
+       "end": "eligible for continuity of cover."
+      }
+     ],
+     "clause_detail": "J"
+    },
+    "lapse_and_revival": {
+     "clause": "Grace Period; Payment of Premium in Instalments",
+     "parts": [
+      {
+       "page": 28,
+       "start": "If the Policy is not Renewed within the Grace Period then We may agree",
+       "end": "from the expired Policy."
+      },
+      {
+       "page": 28,
+       "start": "ln case of instalment premium due not received within the grace period",
+       "end": "will get cancelled."
+      }
+     ],
+     "clause_detail": "J; K (v)"
+    },
+    "free_look_and_refund": {
+     "clause": "Free Look Period; Cancellation",
+     "parts": [
+      {
+       "page": 27,
+       "start": "The Free Look Period shall be applicable on new individual",
+       "end": "Insured Person and stamp duty charges"
+      },
+      {
+       "page": 29,
+       "start": "In case You are not satisfied with the Policy or our services",
+       "end": "on behalf of any Insured Person."
+      },
+      {
+       "page": 29,
+       "start": "No refund is applicable for Half Yearly",
+       "end": "12 months|NIL|50.00%|60.00%|"
+      }
+     ],
+     "clause_detail": "C; U.1"
+    }
+   }
+  }
+ ]
+}

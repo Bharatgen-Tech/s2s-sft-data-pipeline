@@ -1,0 +1,418 @@
+[
+{
+"plan": "S01-P1",
+"scenario": "S01",
+"pattern": "P1",
+"start": "curious",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S01-P2",
+"scenario": "S01",
+"pattern": "P2",
+"start": "curious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S01-P4",
+"scenario": "S01",
+"pattern": "P4",
+"start": "curious",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S01-P7",
+"scenario": "S01",
+"pattern": "P7",
+"start": "curious",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S02-P1",
+"scenario": "S02",
+"pattern": "P1",
+"start": "worried",
+"end": "happy",
+"followup": "yes"
+},
+{
+"plan": "S02-P2",
+"scenario": "S02",
+"pattern": "P2",
+"start": "worried",
+"end": "worried",
+"followup": null
+},
+{
+"plan": "S02-P3",
+"scenario": "S02",
+"pattern": "P3",
+"start": "worried",
+"end": "neutral",
+"followup": "limit"
+},
+{
+"plan": "S02-P7",
+"scenario": "S02",
+"pattern": "P7",
+"start": "neutral",
+"end": "satisfied",
+"followup": "yes"
+},
+{
+"plan": "S03-P6",
+"scenario": "S03",
+"pattern": "P6",
+"start": "confused",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S03-P2",
+"scenario": "S03",
+"pattern": "P2",
+"start": "neutral",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S03-P5",
+"scenario": "S03",
+"pattern": "P5",
+"start": "anxious",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S04-P2",
+"scenario": "S04",
+"pattern": "P2",
+"start": "neutral",
+"end": "worried",
+"followup": null
+},
+{
+"plan": "S04-P1",
+"scenario": "S04",
+"pattern": "P1",
+"start": "worried",
+"end": "happy",
+"followup": "yes"
+},
+{
+"plan": "S04-P4",
+"scenario": "S04",
+"pattern": "P4",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S04-P3",
+"scenario": "S04",
+"pattern": "P3",
+"start": "worried",
+"end": "neutral",
+"followup": "limit"
+},
+{
+"plan": "S04-P7",
+"scenario": "S04",
+"pattern": "P7",
+"start": "neutral",
+"end": "neutral",
+"followup": "yes"
+},
+{
+"plan": "S05-P5",
+"scenario": "S05",
+"pattern": "P5",
+"start": "anxious",
+"end": "relieved",
+"followup": null
+},
+{
+"plan": "S05-P1",
+"scenario": "S05",
+"pattern": "P1",
+"start": "worried",
+"end": "relieved",
+"followup": null
+},
+{
+"plan": "S05-P3",
+"scenario": "S05",
+"pattern": "P3",
+"start": "worried",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S06-P1",
+"scenario": "S06",
+"pattern": "P1",
+"start": "confused",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S06-P4",
+"scenario": "S06",
+"pattern": "P4",
+"start": "confused",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S06-P2",
+"scenario": "S06",
+"pattern": "P2",
+"start": "confused",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S06-P7",
+"scenario": "S06",
+"pattern": "P7",
+"start": "neutral",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S07-P1",
+"scenario": "S07",
+"pattern": "P1",
+"start": "curious",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S07-P2",
+"scenario": "S07",
+"pattern": "P2",
+"start": "curious",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S08-P1",
+"scenario": "S08",
+"pattern": "P1",
+"start": "worried",
+"end": "happy",
+"followup": null
+},
+{
+"plan": "S08-P3",
+"scenario": "S08",
+"pattern": "P3",
+"start": "worried",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S08-P7",
+"scenario": "S08",
+"pattern": "P7",
+"start": "neutral",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S09-P1",
+"scenario": "S09",
+"pattern": "P1",
+"start": "neutral",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S09-P4",
+"scenario": "S09",
+"pattern": "P4",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S10-P1",
+"scenario": "S10",
+"pattern": "P1",
+"start": "worried",
+"end": "satisfied",
+"followup": null
+},
+{
+"plan": "S10-P4",
+"scenario": "S10",
+"pattern": "P4",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S10-P7",
+"scenario": "S10",
+"pattern": "P7",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S11-P5",
+"scenario": "S11",
+"pattern": "P5",
+"start": "anxious",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S11-P3",
+"scenario": "S11",
+"pattern": "P3",
+"start": "neutral",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S11-P6",
+"scenario": "S11",
+"pattern": "P6",
+"start": "neutral",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S11-P7",
+"scenario": "S11",
+"pattern": "P7",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S12-P6",
+"scenario": "S12",
+"pattern": "P6",
+"start": "worried",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S12-P5",
+"scenario": "S12",
+"pattern": "P5",
+"start": "anxious",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S12-P4",
+"scenario": "S12",
+"pattern": "P4",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S12-P7",
+"scenario": "S12",
+"pattern": "P7",
+"start": "neutral",
+"end": "neutral",
+"followup": null
+},
+{
+"plan": "S01-P8",
+"scenario": "S01",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S02-P8",
+"scenario": "S02",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S04-P8",
+"scenario": "S04",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S05-P8",
+"scenario": "S05",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S06-P8",
+"scenario": "S06",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S08-P8",
+"scenario": "S08",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S10-P8",
+"scenario": "S10",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S11-P8",
+"scenario": "S11",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S12-P8",
+"scenario": "S12",
+"pattern": "P8",
+"start": "anxious",
+"end": "disappointed",
+"followup": null
+},
+{
+"plan": "S02-P2b",
+"scenario": "S02",
+"pattern": "P2",
+"start": "worried",
+"end": "disappointed",
+"followup": "not_stated"
+},
+{
+"plan": "S04-P2b",
+"scenario": "S04",
+"pattern": "P2",
+"start": "worried",
+"end": "disappointed",
+"followup": "not_stated"
+}
+]

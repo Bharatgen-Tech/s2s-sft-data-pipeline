@@ -1,0 +1,64 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, this is Faisal from the insurance policy assistant line. How can I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[curious, interested] Hi, um, I'm not sure how to put this, {bc} but does a fall at home count as an accident?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] Let me check that. Could you share the last four digits of your customer ID?"
+  },
+  {
+   "turn": 4,
+   "text": "[curious, interested] Yes, five two six zero."
+  },
+  {
+   "turn": 5,
+   "text": "[warm, empathetic, soft] Thank you. Give me a minute, ma'am, let me check. {pause} Okay, I have your policy here. [calm, serious] A sudden, visible accident from an outside cause is covered, {bc} so a fall can qualify. {bc} But an injury {bc} under the influence of liquor or drugs is not paid."
+  },
+  {
+   "turn": 6,
+   "text": "[deflated, sighing] Oh, okay. [disappointed, quiet, sighing] So there are conditions on it."
+  },
+  {
+   "turn": 7,
+   "text": "[warm, empathetic, soft] I understand. [calm, reassuring] You need to tell us within thirty days of an injury, {bc} or within twenty-four hours {bc} of an emergency admission."
+  },
+  {
+   "turn": 8,
+   "text": "[disappointed, quiet, sighing] Okay. What does the twenty-four hours mean for me?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] If you are admitted in an emergency, {bc} the company must be told within twenty-four hours of admission. {bc: Twenty-four hours?} Yes, for an emergency, not thirty days."
+  },
+  {
+   "turn": 10,
+   "text": "[disappointed, quiet, sighing] Right, I see. Twenty-four hours."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Does that answer your question?"
+  },
+  {
+   "turn": 12,
+   "text": "[disappointed, quiet, sighing] Yes. So just to confirm, I inform you within twenty-four hours, and a fall after drinking would not be paid."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Yes, that's right. {bc} Twenty-four hours for an emergency admission, {bc} thirty days otherwise. Anything else I can help with?"
+  },
+  {
+   "turn": 14,
+   "text": "[disappointed, quiet, sighing] Um, no, that's all. Thank you, Faisal."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] You're welcome, Harpreet. Thank you for calling, and have a good evening."
+  }
+ ]
+}

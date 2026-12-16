@@ -1,0 +1,624 @@
+{
+ "scenario": "S04",
+ "_how": "type decides the plan: yes -> P1 or P7 (agent A1); limit -> P3 (agent B1); not_stated -> P2b (agent B4). 'sections' are added to the prompt excerpt.",
+ "questions": [
+  {
+   "id": "S04-Q1",
+   "ask": "I had health cover with another insurer for two years before I switched. Does that time count towards the diabetes waiting period?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "NIA-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "NEW-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "TATA-MP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "STAR-FHO": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    },
+    "STAR-HP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "with continuous cover and no break under the portability norms, the waiting period is reduced by the prior coverage"
+    }
+   }
+  },
+  {
+   "id": "S04-Q2",
+   "ask": "If I raise my sum insured next year, is the extra amount covered for my diabetes straight away?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "TATA-MP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "STAR-FHO": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    },
+    "STAR-HP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "no: on an increase in sum insured the exclusion applies afresh to the increased amount"
+    }
+   }
+  },
+  {
+   "id": "S04-Q3",
+   "ask": "What if I didn't mention my diabetes when I bought the policy? Is it still covered after the waiting period?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "TATA-MP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    },
+    "STAR-FHO": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "cover after the waiting period depends on the disease having been declared at application and accepted"
+    }
+   }
+  },
+  {
+   "id": "S04-Q4",
+   "ask": "If my diabetes leads to a kidney problem, does that also fall under the waiting period?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "TATA-MP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "STAR-FHO": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    },
+    "STAR-HP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "yes: the exclusion covers the pre-existing disease and its direct complications"
+    }
+   }
+  },
+  {
+   "id": "S04-Q5",
+   "ask": "Can I pay something extra to shorten the diabetes waiting period?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "IFFCO-FHP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "TATA-MP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "STAR-FHO": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "STAR-HP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "pre_existing_disease"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_waiting_modification"
+     ],
+     "hint": "yes: the policy lets the customer choose to reduce or increase the pre-existing disease waiting time"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_waiting_modification"
+     ],
+     "hint": "only as an optional cover taken at the time of policy inception, with the period as stated in the Policy Schedule"
+    }
+   }
+  },
+  {
+   "id": "S04-Q6",
+   "ask": "After many years with you, can the company still reject my diabetes claim saying I hid something?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "NIA-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "NEW-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "TATA-MP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "STAR-FHO": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    },
+    "STAR-HP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "moratorium"
+     ],
+     "hint": "after the moratorium period in the excerpt, a claim cannot be contested on those grounds except for fraud, as worded there"
+    }
+   }
+  },
+  {
+   "id": "S04-Q7",
+   "ask": "My diabetes was only found after I bought the policy. Is it still treated as pre-existing?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "NIA-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "TATA-MP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    },
+    "STAR-FHO": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "ped_definition"
+     ],
+     "hint": "no: a pre-existing disease is one diagnosed or advised within the stated months before the policy start, per the definition"
+    }
+   }
+  },
+  {
+   "id": "S04-Q8",
+   "ask": "If I have a fall and need hospital in the first month, is that blocked too because the policy is new?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "NIA-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "NEW-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "TATA-MP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "STAR-FHO": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    },
+    "STAR-HP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "pre_existing_disease",
+      "waiting_period"
+     ],
+     "hint": "no: the first thirty days exclusion does not apply to claims arising from an accident, provided they are covered"
+    }
+   }
+  }
+ ]
+}

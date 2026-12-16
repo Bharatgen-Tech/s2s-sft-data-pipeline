@@ -1,0 +1,304 @@
+{
+ "_how": "S01 (fall at home: accident_definition, exclusions) and S05 (father had an accident: claim_procedure, claim_documents_and_deadlines) sections for the 4 personal-accident policies; merged with other specs by policy_id. Same format as extract_spec_S02.json: each part = page + start anchor (+ optional end anchor, inclusive), text copied verbatim from rag/policies_md/<md>.md. Exclusions are a focused subset (self-injury, intoxication, pre-existing condition, hazardous activity), not the full list. '_notes' flags points for the human PDF check.",
+ "policies": [
+  {
+   "policy_id": "REL-PA",
+   "md": "reliance-general__personal-accident__wordings",
+   "name": "Personal Accident Policy (IndusInd General Insurance, formerly Reliance General)",
+   "policy_type": "Personal accident",
+   "_notes": "Wording is issued by IndusInd General Insurance Company Ltd (formerly Reliance General). Exclusions: only Section 5 item 6 (self-injury, intoxication, aviation, VD/AIDS/insanity, criminal intent) is used; it is one sentence so it cannot be trimmed further. No pre-existing physical defect exclusion is printed in Section 5. Claim documents (6.4) give no time limit for submitting documents; the only timing word is 'Forthwith' in 6.3(b), included. The 30-day limit in 6.5(g) is the insurer's settlement time, not a submission deadline, so it is not included.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 4",
+     "parts": [
+      {
+       "page": 1,
+       "start": "Accident: An accident is a sudden"
+      },
+      {
+       "page": 1,
+       "start": "Injury: Injury means accidental physical bodily harm"
+      }
+     ],
+     "clause_detail": "Section 2, Definitions 1 (Accident) and 4 (Injury)"
+    },
+    "exclusions": {
+     "clause": "5",
+     "parts": [
+      {
+       "page": 3,
+       "start": "PROVIDED ALWAYS THAT the Company shall not be liable"
+      },
+      {
+       "page": 4,
+       "start": "Payment of compensation in respect of death, injury or disablement of the Insured Person (a)",
+       "end": "breach of law with criminal intent."
+      }
+     ],
+     "clause_detail": "Section 5 (preamble) and Exclusion 6"
+    },
+    "claim_procedure": {
+     "clause": "6.1",
+     "parts": [
+      {
+       "page": 4,
+       "start": "In the event of accident or Injury which has resulted in a Claim"
+      },
+      {
+       "page": 4,
+       "start": "The following details are to be provided to the Company",
+       "end": "Nature of accident / Injury"
+      },
+      {
+       "page": 5,
+       "start": "e. Name and address of the attending Medical Practitioner",
+       "end": "Any other information as requested by the Company"
+      }
+     ],
+     "clause_detail": "Section 6, Clause 1 (Claims Intimation)"
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "6.3; 6.4",
+     "parts": [
+      {
+       "page": 5,
+       "start": "Forthwith intimate / file / submit a Claim"
+      },
+      {
+       "page": 5,
+       "start": "The Policyholder / Insured Person /Nominee /Legal Heir shall submit to the Company",
+       "end": "Any other document as required by the Company to assess the Claim."
+      }
+     ],
+     "clause_detail": "Section 6, Clause 3(b) and Clause 4 (Claim Documents)"
+    }
+   }
+  },
+  {
+   "policy_id": "BAJ-GPA",
+   "md": "bajaj-allianz__group-personal-accident__wordings",
+   "name": "Group Personal Accident (Bajaj Allianz)",
+   "policy_type": "Personal accident",
+   "_notes": "Group policy: 'you' in the claim clauses is the insured member. Exclusions: Specific Exclusion 1(a)-(c) only, starting at the item text (the lead-in 'We will not pay for any event...' sentence appears twice on page 4 and cannot be anchored to the second one). Claim documents: only (e) 'promptly give us documentation' sets timing; no fixed submission deadline is printed apart from the post mortem copy within 30 days (in claim_procedure, 27(f)). Document lists used: (b) Permanent Partial/Total Disablement and (c) Temporary Total Disablement; the Death Cover and hospitalisation lists were left out for length. PDF CHECK: list (b) is a converted line with inline bullets; '• Hospital stating percentage of disability' likely belongs to 'disability certificate from Civil Surgeon of Government Hospital'.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 9",
+     "parts": [
+      {
+       "page": 1,
+       "start": "An accident means sudden, unforeseen"
+      },
+      {
+       "page": 1,
+       "start": "Injury means accidental physical bodily harm"
+      }
+     ],
+     "clause_detail": "Section B, Definitions 1 (Accident) and 9 (Injury)"
+    },
+    "exclusions": {
+     "clause": "Specific Exclusions",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Accidental Bodily Injury that the Insured Person(s) meet with",
+       "end": "breach of law with criminal intent"
+      }
+     ],
+     "clause_detail": "Section D, Specific Exclusions 1(a)-(c)"
+    },
+    "claim_procedure": {
+     "clause": "27",
+     "parts": [
+      {
+       "page": 8,
+       "start": "If you meet with any Accidental Bodily Injury that may result in a claim",
+       "end": "follow the advice and treatment that he recommends."
+      },
+      {
+       "page": 8,
+       "start": "In case of your death, someone claiming on your behalf must inform us"
+      }
+     ],
+     "clause_detail": "Section E, Condition 27 (Making a Claim) (a), (b), (f)"
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "27",
+     "parts": [
+      {
+       "page": 8,
+       "start": "You or someone claiming on behalf must promptly give us documentation"
+      },
+      {
+       "page": 8,
+       "start": "Permanent Partial /Total Disablement cover",
+       "end": "All medical bills (for medical expenses claim)."
+      }
+     ],
+     "clause_detail": "Section E, Condition 27(e); Claim documents (b), (c)"
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-SSB",
+   "md": "niva-bupa__saral-suraksha-bima__wordings",
+   "name": "Saral Suraksha Bima (Niva Bupa)",
+   "policy_type": "Personal accident",
+   "_notes": "Exclusions: 4.2 heading and lead-in + 4.2(ii)(a)-(b) (self-injury, intoxication). The part starts at the 4.2 heading because the same lead-in words also open 4.1 on the same page. 4.2(iii) is NOT included (it covers only professional hazardous/adventure sports, not a fall at home). 4.2(ii)(b) runs across pages 6-7 (page footer cut out). Claim documents: only the 5.2.11.2.1 basic list for all claims is used; benefit-specific lists (death, PTD/PPD, TTD, hospitalisation) in 5.2.11.2.2-.6 are omitted for length. The 1-month submission deadline (5.2.11.1 ii) runs across pages 11-12. The md list items i-iii of 5.2.11.2.1 sit on one converted line; check against PDF.",
+   "sections": {
+    "accident_definition": {
+     "clause": "2.1; 2.10",
+     "parts": [
+      {
+       "page": 1,
+       "start": "Accident means a sudden, unforeseen"
+      },
+      {
+       "page": 2,
+       "start": "Injury means accidental physical bodily harm"
+      }
+     ],
+     "clause_detail": "2.1 (Accident), 2.10 (Injury)"
+    },
+    "exclusions": {
+     "clause": "4.2",
+     "parts": [
+      {
+       "page": 6,
+       "start": "4.2. Specific exclusions",
+       "end": "under this policy in respect of:"
+      },
+      {
+       "page": 6,
+       "start": "Any claim for death, disablement (whether of a permanent nature or of a temporary nature), hospitalization of Insured Person",
+       "end": "intoxicants except where"
+      },
+      {
+       "page": 7,
+       "start": "the insured is not directly responsible for the injury"
+      }
+     ],
+     "clause_detail": "4.2 (lead-in), 4.2 (ii) a-b"
+    },
+    "claim_procedure": {
+     "clause": "5.2.10; 5.2.11.1",
+     "parts": [
+      {
+       "page": 11,
+       "start": "For any claim related query, intimation of claim",
+       "end": "Uttar Pradesh, 201301"
+      },
+      {
+       "page": 11,
+       "start": "Intimation about an event or occurrence that may give rise to a claim"
+      },
+      {
+       "page": 12,
+       "start": "If any treatment for which a claim may be made is to be taken"
+      },
+      {
+       "page": 12,
+       "start": "Note: The Company will examine and relax the time limit"
+      }
+     ],
+     "clause_detail": "5.2.10; 5.2.11.1 (i), (iii), Note"
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "5.2.11.1; 5.2.11.2.1",
+     "parts": [
+      {
+       "page": 11,
+       "start": "Claims for insurance benefits must be submitted to the Company not later than"
+      },
+      {
+       "page": 12,
+       "start": "one (1) month after the completion of the treatment"
+      },
+      {
+       "page": 12,
+       "start": "i. Duly completed claim form",
+       "end": "required by the Company for assessment of the claim"
+      }
+     ],
+     "clause_detail": "5.2.11.1 (ii); 5.2.11.2.1"
+    }
+   }
+  },
+  {
+   "policy_id": "ABHI-PAC",
+   "md": "aditya-birla__activ-secure-personal-accident-cancer-secure__wordings",
+   "name": "Activ Secure (Aditya Birla Health Insurance)",
+   "policy_type": "Personal accident",
+   "_notes": "PA combined with cancer cover; only Section III.1 Personal Accident parts used. Exclusions: lead-in of IV.A.iv(a) (PA-specific permanent exclusions) + items 1 (pre-existing disease/injury), 3 (suicide/self-inflicted injury), 11 (intoxicants); the other 17 items are omitted. The lead-in says 'under Section I' as printed (likely means Section III.1); check PDF. The general 36-month PED clause IV.A.iii applies only to III.2-III.4, so it is not used. Claim intimation is 7 days (VI.1.A); documents within 30 days (VI.1.D). Benefit-specific document lists (death, PTD/PPD, TTD, etc.) after the general list are omitted for length. VI.1.D first sentence has no closing full stop as printed. Section kept just under 200 words by leaving out the 'E. Claims Documents for Section III.1' heading line.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 19",
+     "parts": [
+      {
+       "page": 1,
+       "start": "Accident** means sudden, unforeseen"
+      },
+      {
+       "page": 2,
+       "start": "Injury** means accidental physical bodily harm"
+      }
+     ],
+     "clause_detail": "II.A Definitions 1 (Accident) and 19 (Injury)"
+    },
+    "exclusions": {
+     "clause": "Permanent Exclusions",
+     "parts": [
+      {
+       "page": 25,
+       "start": "We shall not be liable to make any payment for any claim under any Benefit under Section I",
+       "end": "as specified in the Policy Schedule:"
+      },
+      {
+       "page": 25,
+       "start": "1. Any Pre- Existing Disease or Injury"
+      },
+      {
+       "page": 25,
+       "start": "3. Suicide or attempted suicide, intentional self-inflicted Injury"
+      },
+      {
+       "page": 25,
+       "start": "11. Any event arising from or caused due to use, abuse"
+      }
+     ],
+     "clause_detail": "IV.A.iv(a) Permanent Exclusions specific to Section III.1, items 1, 3, 11"
+    },
+    "claim_procedure": {
+     "clause": "Intimation of Claim",
+     "parts": [
+      {
+       "page": 30,
+       "start": "You or anyone on behalf of the Insured Person(s) shall intimate a claim to Us within 7 days"
+      },
+      {
+       "page": 31,
+       "start": "Call centre",
+       "end": "in respect of whom the request is being made"
+      }
+     ],
+     "clause_detail": "VI.1.A (Intimation of Claim)"
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "Claim Documents",
+     "parts": [
+      {
+       "page": 31,
+       "start": "The claims documents as specified in below sections for various covers",
+       "end": "where there is no merit behind such delay."
+      },
+      {
+       "page": 31,
+       "start": "Documents required for all Benefits under Personal Accident Cover",
+       "end": "Cancelled cheque for NEFT"
+      }
+     ],
+     "clause_detail": "VI.1.D (Claim Documents); VI.1.E documents for all PA benefits"
+    }
+   }
+  }
+ ]
+}

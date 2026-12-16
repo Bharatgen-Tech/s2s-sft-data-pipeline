@@ -1,0 +1,572 @@
+{
+ "scenario": "S02",
+ "_how": "type decides the plan: yes -> follow-up in P1 (agent A1); limit -> second fact in P3 (agent B1 or B3); not_stated -> P2b variant (agent B4). 'sections' are added to the prompt excerpt. 'hint' points the writer to the answering clause.",
+ "questions": [
+  {
+   "id": "S02-Q1",
+   "ask": "What if the doctor discharges me a day earlier than planned? Do I get anything back for the days I didn't use?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "IFFCO-FHP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIVA-RA2": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "HDFC-OS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    }
+   }
+  },
+  {
+   "id": "S02-Q2",
+   "ask": "If I'm admitted in the morning and sent home the same night, does that count?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "hospitalisation_definition"
+     ],
+     "hint": "hospitalisation needs a minimum of twenty-four consecutive hours, except the specified procedures"
+    }
+   }
+  },
+  {
+   "id": "S02-Q3",
+   "ask": "If I take a private room that costs more than my limit, I just pay the difference, right?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "no: all other hospital expenses except medicines are paid in the same proportion"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "no: room rent is capped at one percent of the sum insured per day, up to ten thousand rupees, so above that the customer pays the extra room rent; the clause does not say whether other expenses are also cut, so for that the customer should check with the insurer"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "associated_medical_expenses",
+      "proportionate_deduction"
+     ],
+     "hint": "no: associate medical expenses are also cut in proportion, except the listed items"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "no: associated medical expenses are restricted, the proportionate payment not below forty percent of those items"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "no: only a pro-rated portion of the associated medical expenses is paid, by the formula in the excerpt"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "no: if the room exceeds the category or limit in the Policy Schedule, room rent and all associated medical expenses are paid in the same proportion as the admissible rate bears to the actual rate"
+    }
+   }
+  },
+  {
+   "id": "S02-Q4",
+   "ask": "Does that room limit also cut my surgeon's fee and the operation theatre charges?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "yes: all other expenses except medicines are paid in the same proportion"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "associated_medical_expenses",
+      "proportionate_deduction"
+     ],
+     "hint": "yes: surgeon, anaesthetist and operating theatre charges are associate medical expenses"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "yes: items two and three of what is covered are restricted, except the listed costs"
+    },
+    "NIVA-RA2": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "yes: associated medical expenses include practitioners' fees and operation theatre charges"
+    },
+    "HDFC-OS": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "associated_medical_expenses",
+      "proportionate_deduction"
+     ],
+     "hint": "yes, if the room exceeds the Schedule category: consultation and operation theatre charges are associated medical expenses"
+    }
+   }
+  },
+  {
+   "id": "S02-Q5",
+   "ask": "If I need two days in the ICU, does that come out of the same room limit?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "ICU has its own per-day limit, a percentage of the sum insured with a maximum"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "ICU has its own per-day limit, a percentage of the sum insured with a maximum"
+    },
+    "NEW-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "ICU has its own per-day limit as a percentage of the sum insured"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "ICU has its own limit below seven lakh sum insured, by city; the proportionate deduction does not apply to ICU"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "ICU admission is always paid up to the base sum insured, whatever room type"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "ICU bed charges are at actuals unless the Policy Schedule says otherwise"
+    }
+   }
+  },
+  {
+   "id": "S02-Q6",
+   "ask": "What if the hospital charges the same for every room type? Does that cut still apply?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "the deduction is not applied where the hospital does not follow differential billing"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "the deduction is not applied where the hospital does not follow differential billing"
+    },
+    "NIVA-RA2": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "proportionate_deduction"
+     ],
+     "hint": "the condition does not apply where differential billing is not followed"
+    }
+   }
+  },
+  {
+   "id": "S02-Q7",
+   "ask": "Is there a total cap on room charges for one illness, even if I stay longer?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "IFFCO-FHP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIVA-RA2": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "HDFC-OS": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "room rent is paid at actuals unless the Policy Schedule sets a limit; the clause sets no separate cap on room charges for one illness"
+    },
+    "NIA-MED": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "room charges are capped at twenty-five percent of the sum insured for any one illness"
+    }
+   }
+  },
+  {
+   "id": "S02-Q8",
+   "ask": "Even if everything is within the limits, do I have to pay part of the bill myself?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "limit",
+     "act": "B3",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "copayment"
+     ],
+     "hint": "yes: every claim has a five percent co-payment"
+    },
+    "NIA-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "copayment"
+     ],
+     "hint": "only if the customer chose the optional co-payment, which comes with a premium discount"
+    },
+    "NEW-MED": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "copayment"
+     ],
+     "hint": "only if the customer opted for the voluntary co-pay"
+    },
+    "IFFCO-FHP": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "copayment"
+     ],
+     "hint": "only if a co-pay option is shown in the schedule"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "copayment"
+     ],
+     "hint": "only if the customer opted for co-payment, which the policy lists as an optional benefit; then they bear that percentage of the admissible claim amount and the insurer pays the rest"
+    },
+    "HDFC-OS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    }
+   }
+  },
+  {
+   "id": "S02-Q9",
+   "ask": "Does it matter which city the hospital is in?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIVA-RA2": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "HDFC-OS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "IFFCO-FHP": {
+     "type": "limit",
+     "act": "B1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "class_a_cities"
+     ],
+     "hint": "below seven lakh sum insured, the room and ICU limits are higher in class A cities than elsewhere"
+    }
+   }
+  },
+  {
+   "id": "S02-Q10",
+   "ask": "If I choose a shared room to save money, do I get anything for that?",
+   "answers": {
+    "ICICI-AS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIA-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NEW-MED": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "IFFCO-FHP": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "HDFC-OS": {
+     "type": "not_stated",
+     "act": "B4",
+     "sections": [
+      "room_rent_and_sub_limits"
+     ],
+     "hint": "the excerpt does not say; refer the customer to the insurer"
+    },
+    "NIVA-RA2": {
+     "type": "yes",
+     "act": "A1",
+     "sections": [
+      "room_rent_and_sub_limits",
+      "shared_accommodation"
+     ],
+     "hint": "an additional amount is paid for each day in a shared room, one day being twenty-four continuous hours"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, this is Ananya from the insurance policy assistant line. How can I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[angry, tense, sharp] Will you people, uh, will you definitely pay my claim or not?"
+  },
+  {
+   "turn": 3,
+   "text": "[warm, empathetic, soft] I understand, sir. [calm, reassuring] Could you give me the last four digits of your policy number?"
+  },
+  {
+   "turn": 4,
+   "text": "[still irritated, voice lowering] Fine. [irritated, frustrated, sharp tone] Five one one nine."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, warm] Thank you. Give me a minute, sir, let me check. {pause} Okay, I have your policy here. No claim can be promised in advance, {bc} it depends on the policy terms. {bc} Anything from a disease you already had isn't paid, {bc} and claim papers must reach us within thirty days."
+  },
+  {
+   "turn": 6,
+   "text": "[calmer, steadier] Okay. [plain, steady] Can you repeat the deadline slowly?"
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] Of course. Thirty days, {bc} from the event that leads to the claim. {bc} The papers should reach us by then."
+  },
+  {
+   "turn": 8,
+   "text": "[plain, steady] Right, and what does pre-existing disease mean for me?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] It means an illness or injury you already had, {bc} or its complications. Claims for those aren't paid, so if your {cut}"
+  },
+  {
+   "turn": 10,
+   "text": "[plain, steady] Yes, yes, okay, I understand."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Good. Does that answer your question, sir?"
+  },
+  {
+   "turn": 12,
+   "text": "[plain, steady] Yes. So just to confirm, the claim documents must reach you within thirty days, and pre-existing problems aren't covered."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] That's right. {bc} Documents within thirty days, {bc} and pre-existing diseases are excluded. Is there anything else?"
+  },
+  {
+   "turn": 14,
+   "text": "[plain, steady] No, that's all. Thanks, Ananya."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] You're welcome, sir. Thank you for calling, and have a good night."
+  }
+ ]
+}

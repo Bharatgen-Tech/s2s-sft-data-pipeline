@@ -1,0 +1,64 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, you've reached the insurance policy assistant. I'm Siddharth. How can I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[scared, anxious, voice shaking] I, I don't know how to say this. {bc} My father had an accident. What do we do now?"
+  },
+  {
+   "turn": 3,
+   "text": "[warm, empathetic, soft] I'm so sorry to hear that, sir. {bc} I'll help you right away. [calm, reassuring] Could you share the last four digits {bc} of your customer ID?"
+  },
+  {
+   "turn": 4,
+   "text": "[calming a little] Okay. [worried, nervous] One five two three. It happened yesterday."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, reassuring] Thank you. Give me a minute, sir, let me check. {pause} Okay, I have your policy here. Please inform us {bc} in writing within thirty days, {bc} and he should see a doctor right away. {bc} Then send us the claim form and an attested FIR copy."
+  },
+  {
+   "turn": 6,
+   "text": "[surprised, relieved] Oh, okay, that's manageable. [relieved, exhaling] Could you repeat the deadline slowly?"
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] Of course. {bc} Inform us in writing, {bc} within thirty days. Thirty days."
+  },
+  {
+   "turn": 8,
+   "text": "[relieved, exhaling] Okay. What does in writing mean for us?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] It means a written notice from you, {bc} not just a phone call. And it should reach us within the {cut}"
+  },
+  {
+   "turn": 10,
+   "text": "[relieved, exhaling] Yes, yes, I'll write to you today itself."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Good. Is that clear?"
+  },
+  {
+   "turn": 12,
+   "text": "[relieved, exhaling] Yes. So just to confirm, I inform you in writing within thirty days, {bc} and get him to a doctor now."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] That's right. {bc} A written notice within thirty days, {bc: Thirty days.} and follow the doctor's advice. Anything else?"
+  },
+  {
+   "turn": 14,
+   "text": "[relieved, exhaling] No, that's all. Thank you so much for your help."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] You're welcome, sir. I hope your father recovers soon. Take care."
+  }
+ ]
+}

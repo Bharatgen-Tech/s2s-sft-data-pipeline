@@ -1,0 +1,157 @@
+[
+{
+"change": "frustrated to confused",
+"calls": 29333,
+"tags": "[doubtful] then [confused]"
+},
+{
+"change": "worried to relieved",
+"calls": 29156,
+"tags": "[sighing] Haah, ... then [relieved]"
+},
+{
+"change": "anxious to frustrated",
+"calls": 20533,
+"tags": "[upset] then [irritated, controlled]"
+},
+{
+"change": "frustrated to angry",
+"calls": 20533,
+"tags": "[irritated, controlled] then [angry, controlled]: anger builds inside the turn"
+},
+{
+"change": "angry to frustrated",
+"calls": 20533,
+"tags": "[upset] then [irritated, controlled]: voice coming down after empathy"
+},
+{
+"change": "confused to neutral",
+"calls": 18333,
+"tags": "[uncertain] then [calm]"
+},
+{
+"change": "confused to frustrated",
+"calls": 16940,
+"tags": "[upset] then [irritated, controlled]"
+},
+{
+"change": "anxious to worried",
+"calls": 16658,
+"tags": "[nervous] then [worried]"
+},
+{
+"change": "confused to disappointed",
+"calls": 14575,
+"tags": "[resigned] then [disappointed]"
+},
+{
+"change": "worried to neutral",
+"calls": 13739,
+"tags": "[relaxed] then [calm]"
+},
+{
+"change": "frustrated to disappointed",
+"calls": 13640,
+"tags": "[resigned] then [disappointed], after the two-turn frustration plateau"
+},
+{
+"change": "worried to anxious",
+"calls": 11891,
+"tags": "[scared] then [anxious]"
+},
+{
+"change": "neutral to confused",
+"calls": 10780,
+"tags": "[uncertain] then [confused] (after a mistake or a repeated question)"
+},
+{
+"change": "relieved to worried",
+"calls": 10560,
+"tags": "[uncertain] then [worried] (a second, unwelcome fact)"
+},
+{
+"change": "relieved to happy",
+"calls": 10372,
+"tags": "[delighted] then [happy]"
+},
+{
+"change": "neutral to curious",
+"calls": 8250,
+"tags": "[curious] only (small move)"
+},
+{
+"change": "worried to frustrated",
+"calls": 5500,
+"tags": "[upset] then [irritated, controlled]"
+},
+{
+"change": "curious to neutral",
+"calls": 4950,
+"tags": "[calm] only (small move)"
+},
+{
+"change": "curious to satisfied",
+"calls": 4950,
+"tags": "[satisfied] only (small move)"
+},
+{
+"change": "curious to disappointed",
+"calls": 3575,
+"tags": "[uncertain] then [disappointed]"
+},
+{
+"change": "worried to satisfied",
+"calls": 3457,
+"tags": "[relaxed] then [satisfied]"
+},
+{
+"change": "curious to happy",
+"calls": 3457,
+"tags": "[delighted] then [happy]"
+},
+{
+"change": "happy to satisfied",
+"calls": 3457,
+"tags": "[satisfied] only (small move)"
+},
+{
+"change": "confused to satisfied",
+"calls": 3457,
+"tags": "[relaxed] then [satisfied]"
+},
+{
+"change": "neutral to disappointed",
+"calls": 3179,
+"tags": "[uncertain] then [disappointed]"
+},
+{
+"change": "neutral to relieved",
+"calls": 2640,
+"tags": "[sighing] Haah, ... then [relieved]"
+},
+{
+"change": "relieved to confused",
+"calls": 2640,
+"tags": "[uncertain] then [confused]"
+},
+{
+"change": "disappointed to neutral",
+"calls": 2640,
+"tags": "[resigned] then [calm]"
+},
+{
+"change": "neutral to worried",
+"calls": 2184,
+"tags": "[uncertain] then [worried]"
+},
+{
+"change": "curious to confused",
+"calls": 1760,
+"tags": "[uncertain] then [confused]"
+},
+{
+"change": "neutral to satisfied",
+"calls": 1650,
+"tags": "[satisfied] only (small move)"
+}
+]

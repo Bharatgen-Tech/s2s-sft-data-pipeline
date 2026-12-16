@@ -1,0 +1,72 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, this is Sana from the insurance policy assistant line. How may I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[worried, nervous] I missed my premium date. Is my policy gone? I mean, have I lost it?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] Let me check, sir. Could you share the last four digits of your customer ID?"
+  },
+  {
+   "turn": 4,
+   "text": "[worried, nervous] Uh, four one four seven."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, reassuring] Thank you. Give me a minute, sir, let me check. {pause} Okay, I have your policy here. It can still be renewed without a break {bc} if you pay within the thirty-day grace period. {bc} That's the extra time after the due date. {bc} A break in policy starts only after that."
+  },
+  {
+   "turn": 6,
+   "text": "[surprised, relieved] Oh, thank God. [relieved, exhaling] So I can still pay now."
+  },
+  {
+   "turn": 7,
+   "text": "[warm, empathetic, soft] Yes, but one thing. [calm, serious] If you don't pay within the grace period, {bc} it becomes a break in policy, and you lose the {cut}"
+  },
+  {
+   "turn": 8,
+   "text": "[angry, raised voice, clipped words] Just a minute, uh, lose it? [angry, tense, sharp] No, no, that's not fair!"
+  },
+  {
+   "turn": 9,
+   "text": "[warm, empathetic, soft] I understand, sir, it's a lot to hear. [calm, reassuring] But that only happens if the grace period passes."
+  },
+  {
+   "turn": 10,
+   "text": "[still irritated, voice lowering] Okay. [irritated, frustrated, sharp tone] So how long exactly do I have?"
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] The grace period is thirty days {bc} after the premium due date, {bc} or fifteen days if you pay monthly."
+  },
+  {
+   "turn": 12,
+   "text": "[calmer, steadier] Okay. [plain, steady] I pay yearly, so thirty days."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Right. Does that answer your question?"
+  },
+  {
+   "turn": 14,
+   "text": "[plain, steady] Yes. So just to confirm, if I pay within thirty days, the policy continues without a break, {bc} and I keep my waiting period benefits."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] That's right, sir. {bc} Pay within thirty days and there's no break. {bc} Anything else I can help you with?"
+  },
+  {
+   "turn": 16,
+   "text": "[plain, steady] No, that's all. Thank you, Sana."
+  },
+  {
+   "turn": 17,
+   "text": "[calm, warm] You're welcome, sir. Please pay soon. Thank you for calling, and good night."
+  }
+ ]
+}

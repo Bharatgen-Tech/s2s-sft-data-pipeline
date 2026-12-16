@@ -1,0 +1,64 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, you've reached the insurance policy assistant. This is Lavanya. How may I help?"
+  },
+  {
+   "turn": 2,
+   "text": "[worried, nervous] Hi, I may need a small surgery soon, {bc} so, uh, how much will you pay if I'm hospitalised?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] I'll check that for you. Could you tell me the last four digits of your customer ID?"
+  },
+  {
+   "turn": 4,
+   "text": "[worried, nervous] Um, one six zero five."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, reassuring] Thank you. Give me a minute, sir, let me check. {pause} Okay, I have your policy here. Your hospital stay is covered {bc} up to the sum insured {bc} shown in your policy schedule. {bc} That's the most it pays."
+  },
+  {
+   "turn": 6,
+   "text": "[surprised, relieved] Oh, that's good. [relieved, exhaling] But if every room costs the same, does that cut still apply?"
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] No, sir. {bc} Under the note in What is Covered, part one, {bc} the deduction does not apply if the hospital doesn't follow differential billing."
+  },
+  {
+   "turn": 8,
+   "text": "[delighted, surprised] Oh, nice. [happy, bright] What does proportionate deduction actually mean for me?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] It means if you take a room above your limit, {bc} related charges are paid in the same proportion as your eligible room rent bears to the {cut}"
+  },
+  {
+   "turn": 10,
+   "text": "[happy, bright] Yes, yes, I get it, the bill is reduced in that ratio."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Exactly. Does that answer your question?"
+  },
+  {
+   "turn": 12,
+   "text": "[happy, bright] Yes. So just to confirm, my sum insured is the limit, and no cut if all rooms cost the same."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] That's right. {bc} The sum insured in your schedule is the limit, {bc: No cut?} and no cut where there's no differential billing. Anything else?"
+  },
+  {
+   "turn": 14,
+   "text": "[happy, bright] No, that's all. Thanks a lot, Lavanya."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] You're welcome, sir. Thank you for calling, and all the best with the treatment."
+  }
+ ]
+}

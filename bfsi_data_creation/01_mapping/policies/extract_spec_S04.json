@@ -1,0 +1,466 @@
+{
+ "_how": "S04 sections (merged with other specs by policy_id). See extract_spec_S02.json for the format.",
+ "policies": [
+  {
+   "policy_id": "ICICI-AS",
+   "md": "icici-lombard__arogya-sanjeevani__wordings",
+   "name": "Arogya Sanjeevani Policy (ICICI Lombard)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "6.1 (Excl01)",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by us."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "6.2 (Excl03) first thirty days",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "8",
+     "parts": [
+      {
+       "page": 6,
+       "start": "After completion of eight continuous years"
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "3.37",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Pre-existing disease means any condition",
+       "end": "its reinstatement."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIA-MED",
+   "md": "national-insurance__national-mediclaim__wordings",
+   "name": "National Mediclaim Policy (National Insurance)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "4.1 (Excl 01)",
+     "parts": [
+      {
+       "page": 8,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by us."
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "Moratorium Period",
+     "parts": [
+      {
+       "page": 13,
+       "start": "After completion of sixty continuous months"
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "2.36 (definitions)",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Pre-Existing Disease (PED)** means any condition",
+       "end": "commencement of the policy."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "4.3 (Excl 03) first thirty days",
+     "parts": [
+      {
+       "page": 9,
+       "start": "Expenses related to the treatment of any illness within thirty (30) days",
+       "end": "are covered"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NEW-MED",
+   "md": "new-india__new-india-mediclaim-policy__wordings",
+   "name": "New India Mediclaim Policy (The New India Assurance)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "4.1 (Excl01)",
+     "parts": [
+      {
+       "page": 16,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by us."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 18,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "5.8",
+     "parts": [
+      {
+       "page": 23,
+       "start": "After completion of eight continuous years"
+      },
+      {
+       "page": 24,
+       "start": "however be subject to all limits"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "IFFCO-FHP",
+   "md": "iffco-tokio__family-health-protector__wordings",
+   "name": "Family Health Protector (IFFCO-Tokio)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "1 (Excl01)",
+     "parts": [
+      {
+       "page": 30,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by us."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "2 (Excl03) first thirty days",
+     "parts": [
+      {
+       "page": 30,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "Moratorium period",
+     "parts": [
+      {
+       "page": 36,
+       "start": "After completion of sixty continuous months"
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "definitions",
+     "parts": [
+      {
+       "page": 6,
+       "start": "It means any condition, ailment, injury or disease:",
+       "end": "commencement of the policy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-RA2",
+   "md": "niva-bupa__reassure-2-0__wordings",
+   "name": "ReAssure 2.0 (Niva Bupa)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "5.1.1 (Excl01)",
+     "parts": [
+      {
+       "page": 14,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by Us."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 15,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "6.1.10",
+     "parts": [
+      {
+       "page": 21,
+       "start": "After completion of sixty continuous months"
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "2.1.33",
+     "parts": [
+      {
+       "page": 4,
+       "start": "Pre-existing Disease** means any condition",
+       "end": "commencement of the policy."
+      }
+     ]
+    },
+    "ped_waiting_modification": {
+     "clause": "4.20",
+     "parts": [
+      {
+       "page": 14,
+       "start": "You can choose to reduce or increase the Pre-Existing Disease waiting time."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "HDFC-OS",
+   "md": "hdfc-ergo__my-optima-secure__wordings",
+   "name": "my: Optima Secure (HDFC ERGO)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Excl01",
+     "parts": [
+      {
+       "page": 28,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by Insurer."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 30,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "1.6",
+     "parts": [
+      {
+       "page": 34,
+       "start": "After completion of sixty continuous months"
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "Def. 35",
+     "parts": [
+      {
+       "page": 7,
+       "start": "Pre-Existing Disease** means any condition",
+       "end": "commencement of the policy."
+      }
+     ]
+    },
+    "ped_waiting_modification": {
+     "clause": "2.12",
+     "parts": [
+      {
+       "page": 25,
+       "start": "On availing this option, Pre-existing Disease Waiting Period shall stand modified"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "TATA-MP",
+   "md": "tata-aig__medicare-premier__wordings",
+   "name": "Medicare Premier (Tata AIG)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Pre-existing Diseases Waiting Period (Excl01)",
+     "parts": [
+      {
+       "page": 12,
+       "start": "Expenses related to the treatment of a",
+       "end": "accepted by us."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 14,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "12",
+     "parts": [
+      {
+       "page": 20,
+       "start": "After completion of eight continuous years",
+       "end": "as per the policy contract."
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "28",
+     "parts": [
+      {
+       "page": 5,
+       "start": "Pre-existing Disease means any condition",
+       "end": "recommended by, or received from, a Physician within 48 months Prior to the effective date of the policy issued by the insurer or its reinstatement"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-FHO",
+   "md": "star-health__family-health-optima__wordings",
+   "name": "Family Health Optima Insurance Plan (Star Health)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Excl01 (two-column page: parts a-d taken separately; check against PDF)",
+     "parts": [
+      {
+       "page": 28,
+       "start": "Expenses related to the treatment of a Pre-Existing Disease",
+       "end": "with insurer"
+      },
+      {
+       "page": 28,
+       "start": "In case of enhancement of Sum Insured the exclusion",
+       "end": "Sum Insured increase"
+      },
+      {
+       "page": 28,
+       "start": "If the Insured Person is continuously covered without any break",
+       "end": "extent of prior coverage"
+      },
+      {
+       "page": 28,
+       "start": "Coverage under the policy after the expiry of 36 months",
+       "end": "accepted by Insurer"
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 29,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "Moratorium period",
+     "parts": [
+      {
+       "page": 37,
+       "start": "After completion of sixty continuous months"
+      },
+      {
+       "page": 38,
+       "start": "be applicable for the Sums Insured of the first policy.",
+       "end": "only on the enhanced limits."
+      }
+     ]
+    },
+    "ped_definition": {
+     "clause": "definitions (two-column page: parts i and ii taken separately)",
+     "parts": [
+      {
+       "page": 6,
+       "start": "Pre-existing disease (PED) means any condition",
+       "end": "issued by the insurer;"
+      },
+      {
+       "page": 6,
+       "start": "for which medical advice or treatment was recommended by",
+       "end": "commencement of the policy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-HP",
+   "md": "star-health__health-premier__wordings",
+   "name": "Star Health Premier Insurance Policy (Star Health)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Excl01 A-C (two-column page; part D garbled in conversion and left out; check against PDF)",
+     "parts": [
+      {
+       "page": 7,
+       "start": "Expenses related to the treatment of a pre-existing Disease",
+       "end": "with insurer."
+      },
+      {
+       "page": 7,
+       "start": "In case of enhancement of sum insured the exclusion",
+       "end": "sum insured increase."
+      },
+      {
+       "page": 7,
+       "start": "If the Insured Person is continuously covered without any break",
+       "end": "extent of prior coverage."
+      }
+     ]
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "parts": [
+      {
+       "page": 7,
+       "start": "Expenses related to the treatment of any illness within 30 days",
+       "end": "are covered"
+      }
+     ]
+    },
+    "moratorium": {
+     "clause": "11",
+     "parts": [
+      {
+       "page": 9,
+       "start": "After completion of sixty continuous months"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

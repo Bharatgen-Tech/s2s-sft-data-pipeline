@@ -1,0 +1,1081 @@
+{
+ "policies": [
+  {
+   "policy_id": "ICICI-AS",
+   "md": "icici-lombard__arogya-sanjeevani__wordings",
+   "name": "Arogya Sanjeevani Policy (ICICI Lombard)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording (table cell empty in conversion)",
+   "sections": {
+    "sum_insured": {
+     "clause": "3.49",
+     "text": "Sum Insured means the pre-defined limit specified in the Policy\nSchedule. Sum Insured and Cumulative Bonus represents the maximum, total and cumulative liability for any and all claims made under the Policy, in respect of that Insured Person (on Individual basis) or all Insured Persons (on Floater basis)",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "4.1 (i), (ii)",
+     "text": "The Company shall indemnify medical expenses incurred for Hospitalization of the Insured Person during the Policy year, up to the Sum Insured and Cumulative Bonus specified in the policy schedule, for,\ni. Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000/- per day.\nii. Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject to maximum of Rs.10,000/- per day.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "3.21; 4.1 Note 1",
+     "text": "Hospitalisation means admission in a hospital for a minimum period of twenty four (24) consecutive 'In-patient care' hours except for specified procedures/ treatments, where such admission could be for a period of less than twenty four (24) consecutive hours.\nExpenses of Hospitalization for a minimum period of 24 consecutive hours only shall be admissible. However, the time limit shall not apply in respect of Day Care Treatment",
+     "page": "2,3",
+     "checked_against_pdf": false
+    },
+    "proportionate_deduction": {
+     "clause": "4.1 Note 2",
+     "text": "In case of admission to a room/lCU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, except for cost of medicines, shall be affected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/lCU/lCCU charges.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "copayment": {
+     "clause": "9.3",
+     "text": "Each and every claim under the Policy shall be subject to a Copayment of 5% applicable to claim amount admissible and payable as per the terms and conditions of the Policy. The amount payable shall be after deduction of the copayment.",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "6.1 (Excl01)",
+     "text": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with us.\nb) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of Sum insured increase.\nc) If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations, then waiting period for the same would be reduced to the extent of prior coverage.\nd) Coverage under the policy after the expiry of 48 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by us.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "6.2 (Excl03) first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "8",
+     "text": "After completion of eight continuous years under this policy no look back would be applied. This period of eight years is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy and subsequently completion of eight continuous years would be applicable from date of enhancement of sum insured only on the enhanced limits. After the expiry of Moratorium Period no claim under this policy shall be contestable except for proven fraud and permanent exclusions specified in the policy contract. The policies would however be subject to all limits, sub limits, co-payments as per the policy.",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "3.37",
+     "text": "Pre-existing disease means any condition, ailment, injury or disease\na) That is/are diagnosed by a physician within 48 months prior to the date of the policy issued by the insurer or its reinstatement OR\nb) For which medical advice or treatment was recommended by, or received from, a physician within 48 months prior to the effective date of the policy issued by the insurer or its reinstatement.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "4.1",
+     "text": "The Company shall indemnify medical expenses incurred for Hospitalization of the Insured Person during the Policy year, up to the Sum Insured and Cumulative Bonus specified in the policy schedule, for,\ni. Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000/- per day.\nii. Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject to maximum of Rs.10,000/- per day.\niii. Surgeon, Anesthetist, Medical Practitioner, Consultants, Specialist Fees whether paid directly to the treating doctor / surgeon or to the hospital\niv. Anesthesia, blood, oxygen, operation theatre charges, surgical appliances, medicines and drugs, costs towards diagnostics, diagnostic imaging modalities and such similar other expenses.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "10.24",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. .In the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the Policyholder whose discharge shall be treated as full and final discharge of its liability under the Policy.",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "3.19; 10.17; 10.18",
+     "text": "Grace Period means specified period of time immediately following the premium due date during which a payment can be made to renew or continue the Policy in force without loss of continuity benefits such as waiting period and coverage of pre-existing diseases. Coverage is not available for the period for which no premium is received.\nAt the end of the Policy Period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without Break in Policy. Coverage is not available during the grace period.\nGrace Period of 15 days would be given to pay the installment premium due for the Policy.\nii. During such grace period, Coverage will not be available from the due date of installment premium till the date of receipt of premium by Company.",
+     "page": "2,8",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "3.7; 10.18",
+     "text": "Break in Policy means the period of gap that occurs at the end of the existing policy term, when the premium due for renewal on a given policy is not paid on or before the premium renewal date or within 30 days thereof\nIn case of installment premium due not received within the grace Period, the Policy will get cancelled.",
+     "page": "1,8",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "10.20; 10.11",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting the policy.\nThe insured person shall be allowed free look period of fifteen days from date of receipt of the Policy document to review the terms and conditions of the Policy, and to return the same if not acceptable.\nlf the insured has not made any claim during the Free Look Period, the insured shall be entitled to a refund of the premium paid less any expenses incurred by the company on medical examination of the insured person and the stamp duty charges; or\nii. where the risk has already commenced and the option of return of the Policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe policyholder may cancel this Policy by giving 15days' written notice, and in such an event, the Company shall refund premium for the unexpired Policy Period as detailed below.\nUp to 30 days 75.00% 31 to 90 days 50.00% 3 to 6 months 25.00% 6 to 12 In months 0.00%\nNotwithstanding anything contained herein or otherwise, no refunds of premium shall be made in respect of Cancellation where, any claim has been admitted or has been lodged or any benefit has been availed by the Insured person under the Policy.",
+     "page": "7,8,9",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "NIA-MED",
+   "md": "national-insurance__national-mediclaim__wordings",
+   "name": "National Mediclaim Policy (National Insurance)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "sum_insured_source": "p17: Slab Rs 1/2/3/4/5/6/7/8/9/10 L",
+   "sections": {
+    "sum_insured": {
+     "clause": "2.52",
+     "text": "Sum Insured means the Basic Sum Insured and the Cumulative Bonus (CB) accrued in respect of the Insured Person(s) as mentioned in the Schedule. Preventive Health Checkup expenses are payable over and above the Sum Insured, wherever applicable.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "Coverage table: Hospitalisation sub limits (clause 3.1 on p5 is a garbled table; check against PDF)",
+     "text": "A. Room Charges– Up to25% of SI for Any One Illness Room Rent– Up to 1% of SI per day subject to max of ₹ 10,000 ICU Charges– Up to 2% of SI per day subject to max of ₹ 20,000 B. Medical Practitioner’s fee– Up to 25% for Any One Illness C. Others– Up to 50% of SI for Any One Illness Sub limit will not apply in case of Hospitalisation in a Preferred Provider Network (PPN) as per eligible package",
+     "page": "17",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "2.21",
+     "text": "Hospitalisation means admission in a Hospital for a minimum period of twenty four consecutive Inpatient Care hours except for procedures/ treatments, where such admission could be for a period of less than twenty four consecutive hours.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "copayment": {
+     "clause": "6.17.7",
+     "text": "The Insured may opt for Optional Co-payment, with discount in premium. In such cases, each admissible claim under the Policy shall be subject to the same Co-payment percentage. Any change in Optional Co-payment may be done only during Renewal. Insured may choose either of the two Co-payment options:\n20% Co-payment on each admissible claim under the Policy, with a 25% discount in total premium.\n10% Co-payment on each admissible claim under the Policy, with a 12.5% discount in total premium.",
+     "page": "15",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "4.1 (Excl 01)",
+     "text": "Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of thirty six (36) months of continuous coverage after the date of inception of the first policy with us.\nb) In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase.\nc) If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations then waiting period for the same would be reduced to the extent of prior coverage.\nd) Coverage under the policy after the expiry of thirty six (36) months for any pre-existing disease is subject to the same being declared at the time of application and accepted by us.",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "Moratorium Period",
+     "text": "After completion of sixty continuous months of coverage (including Portability and Migration), no claim shall be contestable by the Company on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as Moratorium Period. The moratorium would be applicable for the Basic Sums Insured of the first policy. Wherever, the Basic Sum Insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of Basic Sums Insured only on the enhanced limits.",
+     "page": "13",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "2.36 (definitions)",
+     "text": "Pre-Existing Disease (PED) means any condition, ailment, injury or disease: a) that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer; or\nb) for which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the policy.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "4.3 (Excl 03) first thirty days",
+     "text": "Expenses related to the treatment of any illness within thirty (30) days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Preamble",
+     "text": "The Company undertakes that if during the Policy Period stated in the Schedule, any Insured Person(s) shall suffer any illness or disease (hereinafter called Illness) or sustain any bodily injury due to an Accident (hereinafter called Injury), requiring Hospitalisation of such Insured Person(s), for In-Patient Care at any hospital/nursing home (hereinafter called Hospital) or for Day Care Treatment at any Day Care Center, following the Medical Advice of a duly qualified Medical Practitioner, the Company shall indemnify the Hospital or the Insured, Reasonable and Customary Charges incurred for Medically Necessary Treatment towards the Coverage mentioned herein.",
+     "page": "1",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "6.14",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. In the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "13",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "2.19; 6.9",
+     "text": "Grace Period means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits pertaining to Waiting Periods and coverage of Pre-Existing Diseases. The Grace Period for payment of the premium shall be thirty days. In case of Premium payment in instalments, if the due instalment premium is paid within Grace Period, coverage shall be available during the Grace Period.\nAt the end of the Policy Period, the Policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without Break in Policy. Coverage is not available during the Grace Period.",
+     "page": "2,13",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "2.8; 6.25",
+     "text": "Break in policy means the period of gap that occurs at the end of the existing Policy Period / Instalment Premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or Grace Period.\nIf Installment Premium is not paid within Grace Period, the Policy shall be cancelled and no refund shall be allowed. However, if the installment premium is paid in instalments within the Grace Period, coverage shall be available during the Grace Period.",
+     "page": "2,15",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "6.13; 6.6",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe insured person shall be allowed free look period of thirty days from date of receipt of the policy document to review the terms and conditions of the policy. If he/she is not satisfied with any of the terms and conditions, he/she has the option to cancel his/her policy. This option is available in case of policies with a term of one year or more.\nIf the insured has not made any claim during the Free Look Period, the insured shall be entitled to:\ni. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nii. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe policyholder may cancel his/her policy at any time during the term, by giving 7 days notice in writing. The Company shall refund proportionate premium for unexpired policy period, if there is no claim(s) made during the policy period.",
+     "page": "12,13",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "NEW-MED",
+   "md": "new-india__new-india-mediclaim-policy__wordings",
+   "name": "New India Mediclaim Policy (The New India Assurance)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sum_insured_source": "brochure p3: any Sum Insured ranging from Rs. One Lakh to Fifteen Lakhs (whole lakhs used)",
+   "sections": {
+    "sum_insured": {
+     "clause": "Note (definitions)",
+     "text": "Sum Insured means pre-defined limit as shown in the schedule excluding Cumulative Bonus/Buffer.",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "3.1 (a), (b)",
+     "text": "3.1 (a) Room rent, Boarding, DMO / RMO / CMO / RMP Charges, Nursing (Including Injection / Drugs and Intra venous fluid administration expenses), not exceeding 1% of the Sum Insuredper day 3.1 (b) Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU), Intensivist charges, Monitor and Pulse Oxymeter expenses not exceeding2% of the Sum Insuredper day.",
+     "page": "10",
+     "checked_against_pdf": false
+    },
+    "associated_medical_expenses": {
+     "clause": "3.1 (c)",
+     "text": "3.1 (c) Associate Medical Expenses; such as Professional fees of Surgeon, Anaesthetist, Consultant, Specialist; Anaesthesia, Operating Theatre Charges and Procedure Charges such as Dialysis, Chemotherapy, Radiotherapy & similar medical expenses related to the treatment.",
+     "page": "10",
+     "checked_against_pdf": false
+    },
+    "proportionate_deduction": {
+     "clause": "3.2",
+     "text": "Proportionate Deduction is applicable on the Associate Medical Expenses, if the Insured Person opts for a higher Room than his eligible category. It shall be effected in the same proportion as the eligible rate per day bears to the actual rate per day of Room Rent. However, it is not applicable on\n1. Cost of Pharmacy and Consumables\n2. Cost of Implants, Artificial Limbs and Medical Devices\n3. Cost of Diagnostics.\nProportionate Deduction shall also not be applied in respect of Hospitals which do not follow differential billing or for those expenses in which differential billing is not adopted based on the room category, as evidenced by the Hospital’s schedule of charges / tariff.",
+     "page": "10",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "2.18",
+     "text": "HOSPITALISATION means admission in a Hospital for a minimum period of twenty four consecutive hours of Inpatient Care except for specified procedures / treatments as mentioned in Annexure I, where such admission could be for a period of less than twenty four consecutive hours.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "copayment": {
+     "clause": "3.16",
+     "text": "If the Insured person opts for voluntary co-pay of 20%, a discount of 15% shall be of given on the premium payable for the Insured Person.",
+     "page": "13",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "4.1 (Excl01)",
+     "text": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 48 months of continuous coverage after the date of inception of the first policy with us.\nb. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase.\nc. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations then waiting period for the same would be reduced to the extent of prior coverage.\nd. Coverage under the policy after the expiry of 48 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by us.",
+     "page": "16",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "18",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "5.8",
+     "text": "After completion of eight continuous years under this policy no look back would be applied. This period of eight years is called as moratorium period. The moratorium would be applicable for the Sums Insured of the first policy and subsequently completion of eight continuous years would be applicable from date of enhancement of Sums Insured only on the enhanced limits. After the expiry of Moratorium Period no claim under this policy shall be contestable except for proven fraud and permanent exclusions specified in the policy contract. The policies would however be subject to all limits, sub limits, co-payments as per the policy.",
+     "page": "23,24",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Preamble",
+     "text": "If during the Period of Insurance, You or any Insured Person incurs Hospitalisation Expenses and/or services in India which are Reasonable and Customary, and Medically Necessary for treatment of any Illness or Injury, We will reimburse such expense incurred by You, through the Third Party Administrator, in the manner stated herein.",
+     "page": "1",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "5.9",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "24",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "2.16; 5.11",
+     "text": "GRACE PERIOD means specified period of time immediately following the premium due date during which a payment can be made to renew or continue the Policy in force without loss of continuity benefits such as waiting period and coverage of pre-existing diseases. Coverage is not available for the period for which no premium is received.\nAt the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without break in policy. Coverage is not available during the Grace Period.",
+     "page": "3,24",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "2.48",
+     "text": "BREAK IN POLICY means the period of gap that occurs at the end of the existing policy term, when the premium due for renewal on a given policy is not paid on or before the premium renewal date or within 30 days thereof",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "5.6; 5.1",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe insured person shall be allowed free look period of fifteen days from date of receipt of the policy document to review the terms and conditions of the policy, and to return the same if not acceptable.\nlf the insured has not made any claim during the Free Look Period, the insured shall be entitled to\ni. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nii. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe policyholder may cancel this policy by giving 15 days written notice and in such an event, the Company shall refund premium for the unexpired policy period at Our short period rate detailed below.\nPeriod On Risk Rate of Premium To Be Charged (Retained By The Insurer) Upto one month 1/4th of the annual rate Upto three months 1/2 of the annual rate Upto six months 3/4th of the annual rate Exceedingsix months Full annual rate\nNotwithstanding anything contained herein or otherwise, no refunds of premium shall be made in respect of Cancellation where, any claim has been admitted or has been lodged or any benefit has been availed by the insured person under the policy.",
+     "page": "21,23",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "IFFCO-FHP",
+   "md": "iffco-tokio__family-health-protector__wordings",
+   "name": "Family Health Protector (IFFCO-Tokio)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording (only worked examples)",
+   "sections": {
+    "sum_insured": {
+     "clause": "4 (definitions)",
+     "text": "It means the monetary amount as opted against each insured person and all insured person(s) without cumulative bonus on individual or collective basis.",
+     "page": "10",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "What is Covered 1 (a), (b)",
+     "text": "1. Room Rent Expenses :\na) In respect of sum insured of Rs. 7(seven) lakhs and above (excluding the higher sum insured for critical illness but including cumulative bonus), the room-rent expenses will be payable according to actual expenses without any room rent expenses capping limits which is mentioned in 1(b) below.\nb) In respect of sum insured less than Rs.7(seven) lakhs, room rent expenses subject to following limits:\nFor Normal Room Rent Expenses : -\nI. In respect of class “A” cities, a limit of 1.50% (one and half of a percent) of the sum insured on per day basis or actual, whichever is less.\nII. In respect of cities other than class “A” cities, a limit of 1.25% (one and one fourth of a percent) of the sum insured on per day basis or actual, whichever is less;\nFor Intensive Care Unit/Therapeutic Expenses : -\nI. In respect of class “A” cities, a limit of 2.5% (two and half percent) of the sum insured on per day basis or actual, whichever is less.\nII. In respect of other than class “A” cities, a limit of 2% (two percent) of the sum insured on per day basis or actual, whichever is less;",
+     "page": "13,14",
+     "checked_against_pdf": false
+    },
+    "class_a_cities": {
+     "clause": "5 (definitions)",
+     "text": "It means cities of Hyderabad, Secundrabad, National Capital Region of Delhi, Ahmedabad, Bangalore, Greater Mumbai, Nagpur, Pune, Jaipur, Chennai, Lucknow, Kanpur and Kolkata.",
+     "page": "10",
+     "checked_against_pdf": false
+    },
+    "proportionate_deduction": {
+     "clause": "What is Covered, Note 1 (i)",
+     "text": "i. In case insured person(s) opt(s) for a room with rent higher than the entitlement limit, the associated medical expenses payable under item (2) and (3) (except costs of pharmacy & covered consumables, implants & medical devices and cost of diagnostics above provided by the Hospital) above of ‘What is Covered’ shall be restricted to: a)The charges applicable to the room within the eligibility of insured person(s) as per the Sum Insured, on an individual or collective basis, as per hospital tariff;\nor\nb) The same proportion as the entitled room rent bears to availed room rent (if hospital tariff is not available or no room available within the eligible room rent). This proportionate payment will not be less than 40% (forty percent) of the claim amount for item 2&3 of “What is covered”.\nThe proportionate deduction will not be applied in respect of hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category. The proportionate deduction shall also not apply for ICU charges.",
+     "page": "14",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "18 (definitions)",
+     "text": "It means admission in a Hospital for a minimum period of 24 (Twenty-four) consecutive “In-patient Care” hours except for specified procedures/ treatments, where such admission could be for a period of less than 24 (Twentyfour) consecutive hours.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "copayment": {
+     "clause": "3 (Co-Payment)",
+     "text": "The following Co-pay options are available: 10%, 20% or 25% under the product. The Co-pay percentage as per the schedule, shall be applied on each and every admissible claim. Once the Co-Pay is opted under the policy, it cannot be opted out during the policy period.",
+     "page": "30",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "1 (Excl01)",
+     "text": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with us.\nii. In case of enhancement of basic sum insured the exclusion shall apply afresh to the extent of sum insured increase.\niii. If the Insured Person is continuously covered without any break as defined under the portability norms of extant IRDAI (Insurance Products) Regulations,2024 and its subsequent Circulars, then waiting period for the same would be reduced to the extent of prior coverage.\niv. Coverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by us.",
+     "page": "30",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "2 (Excl03) first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "30",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "Moratorium period",
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by Us on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits.",
+     "page": "36",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "definitions",
+     "text": "It means any condition, ailment, injury or disease:\na) that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer; or\nb) for which medical advice or treatment was recommended by, or received from, a physician, not\nmore than 36 months prior to the date of commencement of the policy.",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Coverage",
+     "text": "If the insured person(s) sustain(s) any injury or contract(s) any disease and if medically necessary, he/she has to incur Hospitalization expenses, then we will pay reasonable and customary charges of:\n2. Surgeon, Anesthetist, Medical Practitioner, Consultants, Specialist Fees (including consultation through telemedicine as per prevailing Telemedicine Practice Guideline) whether paid directly to the treating doctor / surgeon or to the hospital.\n3. Anesthesia, blood, oxygen, operation theatre, surgical appliances, medicines and drugs, diagnostic materials, diagnostic imaging modalities, dialysis, chemotherapy, radiotherapy, cost of pacemaker, artificial limbs, Cost of transplantation of Organs and similar expenses directly related to the Injury/Illness for which the Insured Person is hospitalized.",
+     "page": "13,14",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "13",
+     "text": "The policyholder is required at the inception and renewal of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to Us in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, We will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "37",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Def. 16; 15",
+     "text": "Grace period means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits ( sum insured, cumulative bonus, specific waiting periods, waiting periods for pre-existing diseases, moratorium periods etc.) accrued under the policy. The grace period for payment of the premium shall be:\na) fifteen days for monthly installment modes, (wherever applicable)\nb) thirty days for any other installment modes (wherever applicable)\nProvided,\na) the coverage shall be available during the grace period, wherever the premium payment is paid in installments. (wherever applicable)\nb) Coverage is not available during the period for which no premium is received after the expiry of the Policy.\nAt the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without break in policy. Coverage is not available during the grace period.",
+     "page": "3,4,37",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Def. 6",
+     "text": "Break in policy means the period of gap that occurs at the end of the existing policy term/instalment premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or grace period.",
+     "page": "2",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "12; 7",
+     "text": "The Free Look Period shall be applicable at the inception of the Policy and not on renewals or at the time of porting/ migrating the policy.\nYou/the insured shall be allowed a period of thirty days from date of receipt of the Policy document to review the terms and conditions of the Policy, and to return the same if not acceptable.\nIf the insured has not made any claim during the Free Look Period, the insured shall be entitled to\ni. A refund of the premium paid less any expenses incurred by Us on medical examination of the insured person and the stamp duty charges; or\nii. Where the risk has already commenced and the option of return of the Policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nYou may cancel his/her policy at any time during the term, by giving 7 days notice in writing. The Insurer shall a. refund proportionate premium for unexpired policy period, if the term of policy upto one year and there is no claim (s) made during the policy period.\nb. refund premium for the unexpired policy period, in respect of policies with term more than 1 year and risk coverage for such policy years has not commenced.",
+     "page": "36,37",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-RA2",
+   "md": "niva-bupa__reassure-2-0__wordings",
+   "name": "ReAssure 2.0 (Niva Bupa)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": null,
+   "sum_insured_note": "Options not printed in the wording",
+   "sections": {
+    "sum_insured": {
+     "clause": "2.2.1; 4.2.1",
+     "text": "Base Sum Insured means the coverage amount for which the premium is computed and charged for this policy.\nA limit or Sum Insured is our maximum liability (basically this is the maximum claim we will pay) under the benefit. These limits & Sum Insured will be mentioned in your Policy Schedule.\nWe will pay the expenses incurred by you on treatment (Naturally this excludes expenses not linked to treatment like food, beverage, toiletries and cosmetics). We don’t limit your choice. Choose the room you like, but choose judiciously to protect your Sum Insured.",
+     "page": "5,6",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "4.21",
+     "text": "You can as per your lifestyle, choose to change the room category we are offering, and opt for what suits you best!\nYou can choose between a Single Private Room and a Sharing Room. Irrespective of the Room type you choose, ICU admission will always be paid up to Base Sum Insured.",
+     "page": "14",
+     "checked_against_pdf": false
+    },
+    "proportionate_deduction": {
+     "clause": "Claims, point d",
+     "text": "d. If you opt for a Hospital room which is higher than the eligible room category as specified in your Policy Schedule, then We will pay only a pro-rated portion of the total Associated Medical Expenses (including surcharge or taxes thereon) as per the following formula: (Eligible Room Rent limit / Room Rent actually incurred) * total Associated Medical Expenses Associated Medical Expenses shall include Room Rent, nursing charges, Medical Practitioners’ fees and operation theatre charges.",
+     "page": "25",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "2.1.17",
+     "text": "Hospitalization means admission in a Hospital for a minimum period of 24 consecutive ‘In-patient Care’ hours except for specified procedures/treatments, where such admission could be for a period of less than 24 consecutive hours.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "copayment": {
+     "clause": "4.19",
+     "text": "Optional Benefit:\n4.19. Co-Payment:\nIt is the percentage of admissible claim amount You would have to bear, Rest we will pay.\nNote: Co-payment will NOT apply to Annual Health Check-up, Live Healthy, Second Medical Opinion, Shared Accommodation Cash, e-consultation, Personal Accident, Hospital Daily Caswh benefits.",
+     "page": "12,14",
+     "checked_against_pdf": false
+    },
+    "shared_accommodation": {
+     "clause": "Shared accommodation Cash Benefit",
+     "text": "If you opt for a shared room (for which hospitalization claim is paid), we will pay an additional amount for each day’s hospitalization. One day is considered as 24 continuous hours of hospitalization.",
+     "page": "12",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "5.1.1 (Excl01)",
+     "text": "Expenses related to the treatment of a Pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Policy.\nb. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase.\nc. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Insurance Products) Regulations, 2024 then waiting period for the same would be reduced to the extent of prior coverage.\nd. Coverage under the Policy after the expiry of 36 months for any Pre-existing Disease is subject to the same being declared at the time of application and accepted by Us.",
+     "page": "14",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered",
+     "page": "15",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "6.1.10",
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on the grounds of non-disclosure, misrepresentation, except on grounds of established fraud. The period of sixty continuous months is called as moratorium period. The moratorium will be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would applicable from the date of enhancement of sums insured only on the enhanced limits.",
+     "page": "21",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "2.1.33",
+     "text": "Pre-existing Disease means any condition, ailment, injury or disease\na. That is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer, or\nb. For which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the policy.",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "ped_waiting_modification": {
+     "clause": "4.20",
+     "text": "You can choose to reduce or increase the Pre-Existing Disease waiting time.",
+     "page": "14",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "4.2.1",
+     "text": "We will pay the expenses incurred by you on treatment (Naturally this excludes expenses not linked to treatment like food, beverage, toiletries and cosmetics). We don’t limit your choice. Choose the room you like, but choose judiciously to protect your Sum Insured.\nAdmitted for 2 hours or more (minimum 24 hours for AYUSH treatment in a AYUSH Hospital)",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "6.1.5",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy. The insurer shall obtain nomination at the time of new business and at the time of renewal for existing policies.",
+     "page": "19",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "2.1.15; 6.1.3",
+     "text": "Grace Period means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits pertaining to waiting periods and coverage of pre-existing diseases. Coverage need not be available during the period for which no premium is received. The grace period for payment of the premium for all types of insurance policies shall be: fifteen days where premium payment mode is monthly and thirty days in all other cases.\nProvided the insurers shall offer coverage during the grace period, if the premium is paid in instalments during the policy period.\nb. At the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days (annual installment) to maintain continuity of benefits without break in policy. c. Coverage is available during the grace period.",
+     "page": "2,19",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "2.1.4; 6.1.17",
+     "text": "Break in Policy means the period of gap that occurs at the end of the existing policy term/instalment premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or grace period.\nln case of instalment premium due not received within the grace period, the policy will get canceled.",
+     "page": "1,23",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "6.1.1; 6.1.2",
+     "text": "The Free Look Period shall be applicable on individual health insurance policies and not on renewals.\nThe insured person shall be allowed free look period of thirty days from date of receipt of the policy document to review the terms and conditions of the policy. If he/she is not satisfied with any of the terms and conditions, he/she has the option to cancel his/her policy.\nIn the event the policyholder disagrees to any of the policy terms or conditions, or otherwise and has not made any claim, he/she shall have the option to return the policy to the insurer for cancellation, stating the reasons for the same.\nIrrespective of the reasons mentioned, the policyholder shall be entitled to a refund of the premium paid subject only to a deduction of a proportionate risk premium for the period of cover and the expenses, if any, incurred by the insurer on medical examination of the proposer and stamp duty charges.\nThe policy holder may cancel his/her policy at any time during the term, by giving 7 days’ notice in writing. The insurer shall:\na. Refund proportionate premium for unexpired policy period, if the term of the policy upto one year and there is no claim(s) made during the policy period.\nb. Refund premium for the unexpired policy period, in respect of policies with term more than 1 year and risk coverage for such policy years are not commenced.",
+     "page": "18",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "HDFC-OS",
+   "md": "hdfc-ergo__my-optima-secure__wordings",
+   "name": "my: Optima Secure (HDFC ERGO)",
+   "policy_type": "Health",
+   "sum_insured_options_lakh": [
+    3,
+    5,
+    10,
+    15,
+    20,
+    25,
+    50,
+    100
+   ],
+   "sum_insured_source": "p52: options range from Rs. 100,000 to Rs. 500,00,000 in multiples of Rs. 100,000 (round values used)",
+   "sections": {
+    "sum_insured": {
+     "clause": "Def. 8",
+     "text": "Base / Basic Sum Insured means the limit opted at the time of inception or modified at the time of renewal whichever is later. It forms a part of the Sum insured for a given Policy Year. It is on per Policy Year basis.",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "room_rent_and_sub_limits": {
+     "clause": "1.1 a, b",
+     "text": "Room Rent, boarding, nursing expenses as provided by the Hospital / Nursing Home. Room rent limit shall be ‘At Actuals’ unless otherwise specified in the Policy Schedule.\nIntensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses. ICU limit (including ICCU) for bed charges shall be ‘At Actuals’ unless otherwise specified in the Policy Schedule.",
+     "page": "11",
+     "checked_against_pdf": false
+    },
+    "associated_medical_expenses": {
+     "clause": "Def. 5",
+     "text": "Associated Medical Expenses means Consultation fees, charges on Operation theatre, surgical appliances & nursing, and expenses on Anesthesia, blood, oxygen incurred during Hospitalization of the Insured Person which vary based on the room category occupied by the insured person whilst undergoing treatment in some of the hospitals. If Policy Holder chooses a higher room category above the eligibility defined in Policy Schedule, then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent. Such associated medical expenses do not include Cost of pharmacy and consumables, Cost of implants and medical devices and Cost of diagnostics. Proportionate deduction shall not be applicable to ‘ICU charges’.",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "proportionate_deduction": {
+     "clause": "1.1 iii",
+     "text": "Proportionate deduction on Room Rent: In case the Insured Person is admitted in a room that exceeds the category/limit stipulated in the Policy Schedule, the reimbursement/payment of Room Rent charges including all Associated Medical Expenses incurred at Hospital shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent charges. This condition is not applicable in respect of Hospitals where differential billing for Associated Medical Expenses is not followed based on Room Rent. In case the Insured Person is admitted in an ICU / ICCU room that exceeds the category/limit stipulated in the Policy Schedule then Proportionate deduction as stated above shall only apply on ICU / ICCU room charges for the days Insured Person was admitted in ICU / ICCU.",
+     "page": "12",
+     "checked_against_pdf": false
+    },
+    "hospitalisation_definition": {
+     "clause": "Def. 19",
+     "text": "Hospitalization means admission in a Hospital for a minimum period of 24consecutive ‘Inpatient Care’ hours except for specified procedures/treatments, where such admission could be for a period of less than 24 consecutive hours.",
+     "page": "5",
+     "checked_against_pdf": false
+    },
+    "pre_existing_disease": {
+     "clause": "Excl01",
+     "text": "Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months (Unless specified otherwise in the Policy Schedule) of continuous coverage after the date of inception of the first policy with insurer.\nii. In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase.\niii. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations, then waiting period for the same would be reduced to the extent of prior coverage.\niv. Coverage under the Policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer.",
+     "page": "28",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "30",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "1.6",
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits.",
+     "page": "34",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "Def. 35",
+     "text": "Pre-Existing Disease means any condition, ailment, injury or disease:\na) that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer; or\nb) for which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the policy.",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "ped_waiting_modification": {
+     "clause": "2.12",
+     "text": "On availing this option, Pre-existing Disease Waiting Period shall stand modified and will be as stipulated in the Policy Schedule. All other terms and Conditions of the Policy shall remain unaltered. This optional cover is allowed to be opted at channel level only and only at the time of policy inception. Policyholders will therefore not be able to opt for the same. This option once selected cannot be opted out in the lifetime of the Policy.",
+     "page": "25",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Hospitalization Expenses",
+     "text": "The Company shall indemnify Medical Expenses necessarily incurred by the Insured Person for Hospitalization of the Insured Person during the Policy Year due to Illness or Injury, up to the Sum Insured specified in the Policy Schedule for:\na. Room Rent, boarding, nursing expenses as provided by the Hospital / Nursing Home. Room rent limit shall be ‘At Actuals’ unless otherwise specified in the Policy Schedule.\nb. Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses. ICU limit (including ICCU) for bed charges shall be ‘At Actuals’ unless otherwise specified in the Policy Schedule.\nc. Surgeon, anaesthetist, Medical Practitioner, consultants, specialist Fees during Hospitalization forming part of Hospital bill.\nd. Investigative treatments and diagnostic procedures directly related to Hospitalization.\ne. Medicines and drugs prescribed in writing by Medical Practitioner.\nf. Intravenous fluids, blood transfusion, surgical appliances, allowable consumables and/or enteral feedings. Operation theatre charges.\ng. The cost of prosthetics and other devices or equipment, if implanted internally during Surgery.",
+     "page": "11",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "1.16",
+     "text": "The Policyholder is required at the inception of the Policy to make a nomination for the purpose of payment of claims under the Policy in the event of death of the Policyholder. Any change of nomination shall be communicated to the Company in writing and such change shall be effective only when an endorsement on the Policy is made. In the event of death of the Policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the Policyholder whose discharge shall be treated as full and final discharge of its liability under the Policy.",
+     "page": "38",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Def. 17; 1.9",
+     "text": "Grace Period means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits pertaining to waiting periods and coverage of pre-existing diseases. Coverage need not be available during the period for which no premium is received. The grace period for payment of the premium for all types of insurance policies shall be: fifteen days where premium payment mode is monthly and thirty days in all other cases.\nProvided the insurers shall offer coverage during the grace period, if the premium is paid in instalments during the policy period. (Note: In case of non-instalment premium payment, coverage shall not be available for the period for which no premium is received).\nThe company shall condone a delay in renewal up to the grace period from the due date of renewal without considering such condonation as a break in policy.",
+     "page": "4,35",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Def. 9; 1.13",
+     "text": "Break in policy means the period of gap that occurs at the end of the existing policy term/instalment premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or grace period.\nIn case of instalment premium due not received within the Grace Period, the Policy will get cancelled",
+     "page": "9,37",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "1.8; 1.12",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe insured person shall be allowed free look period of thirty days from date of receipt of the policy document to review the terms and conditions of the policy, and to return the same if not acceptable.\nIf the insured has not made any claim during the Free Look Period, the insured shall be entitled to:\na. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nb. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe Policyholder may cancel this Policy by giving 7 days’ written notice and in such an event, the Company shall refund to the Insured a pro-rata premium for the unexpired Policy Period.\nNotwithstanding anything contained herein or otherwise, no refunds of premium shall be made in respect of Cancellation where any claim has been admitted or any benefit has been availed by the Insured Person under the Policy.",
+     "page": "35,36",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "TATA-MP",
+   "md": "tata-aig__medicare-premier__wordings",
+   "name": "Medicare Premier (Tata AIG)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Pre-existing Diseases Waiting Period (Excl01)",
+     "text": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us.\nb. In case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase.\nc. If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations, then waiting period for the same would be reduced to the extent of prior coverage.\nd. Coverage under the policy after the expiry of 24 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by us.",
+     "page": "12",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "14",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "12",
+     "text": "After completion of eight continuous years under the policy no look back to be applied. This period of eight years is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy and subsequently\ncompletion of 8 continuous years would be applicable from date of enhancement of sums insured only on the enhanced limits. After the expiry of Moratorium Period no health insurance claim shall be contestable except for proven fraud and permanent exclusions specified in the policy contract. The policies would however be subject to all limits, sub limits, co-payments, deductibles as per the policy contract.",
+     "page": "20",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "28",
+     "text": "Pre-existing Disease means any condition, ailment, injury or disease:\na. That is/are diagnosed by a physician within 48 months prior to the effective date of the policy issued by the insurer or its reinstatement or\nb. For which medical advice or treatment was recommended by, or received from, a Physician within 48 months Prior to the effective date of the policy issued by the insurer or its reinstatement",
+     "page": "5",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "In-Patient Treatment",
+     "text": "We will cover for expenses for hospitalization due to disease/illness/Injury during the policy period that requires an Insured Person’s admission in a hospital as an inpatient.\nMedical expenses directly related to the hospitalization would be payable.",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "16",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. In the event of death of the policyholder, the Company will pay the\nnominee {as named in the Policy Schedule/ Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "21",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Def. 12",
+     "text": "Grace period means the specified period of time immediately following the premium due date during which a payment can be made to renew or continue a policy in force without loss of continuity benefits such as waiting periods and coverage of preexisting diseases. Coverage is not available for the period for which no premium is received.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "10",
+     "text": "At the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without break in policy. Coverage is not available during the grace period.",
+     "page": "20",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "14; 7",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe insured person shall be allowed free look period of fifteen days from date of receipt of the policy document to review the terms and conditions of the policy, and to return the same if not acceptable.\nIf the insured has not made any claim during the Free Look Period, the insured shall be entitled to\ni. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nii. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe policyholder may cancel this policy by giving 15 days written notice and in such an event, the Company shall refund premium for the unexpired policy period as detailed below:\nNotwithstanding anything contained herein or otherwise, no refunds of premium shall be made in respect of Cancellation where, any claim has been admitted or has been lodged or any benefit has been availed by the insured person under the policy.",
+     "page": "18,19,20",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-FHO",
+   "md": "star-health__family-health-optima__wordings",
+   "name": "Family Health Optima Insurance Plan (Star Health)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Excl01 (two-column page: parts a-d taken separately; check against PDF)",
+     "text": "Expenses related to the treatment of a Pre-Existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first policy with insurer\nIn case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase\nIf the Insured Person is continuously covered without any break as defined under the applicable norms on portability stipulated by IRDAI, then waiting period for the same would be reduced to the extent of prior coverage\nCoverage under the policy after the expiry of 36 months for any pre-existing disease is subject to the same being declared at the time of application and accepted by Insurer",
+     "page": "28",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "29",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "Moratorium period",
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the Sums Insured of the first policy. Wherever, the Sum Insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of Sums Insured only on the enhanced limits.",
+     "page": "37,38",
+     "checked_against_pdf": false
+    },
+    "ped_definition": {
+     "clause": "definitions (two-column page: parts i and ii taken separately)",
+     "text": "Pre-existing disease (PED) means any condition, ailment, injury or disease:\ni. that is/are diagnosed by a physician not more than 36 months prior to the date of commencement of the policy issued by the insurer;\nfor which medical advice or treatment was recommended by, or received from, a physician, not more than 36 months prior to the date of commencement of the policy.",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Coverage",
+     "text": "If during the period stated in the Policy Schedule the Insured Person sustains bodily injury or contracts any disease or suffer from any illness and if such disease or injury shall require the Insured Person, upon the advice of a duly qualified Medical Practitioner to incur Hospitalization expenses for Medical / Surgical treatment at any Nursing Home / Hospital in India as an In-patient for medically necessary treatment, the Company will indemnify the Insured Person such expenses as are reasonably and necessarily incurred under the Coverage but not exceeding the Sum Insured/ annual Sum Insured/ appropriate benefit stated in the Policy schedule.",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "16",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "39",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Grace Period; 9",
+     "text": "Grace period means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits pertaining to waiting periods and coverage of pre-existing diseases. Coverage need not be available during the period for which no premium is received. The grace period for payment of the premium for all types of insurance policies shall be: fifteen days where premium payment mode is monthly and thirty days in all other cases. Provided the insurers shall offer coverage during the grace period, if the premium is paid in instalments during the Policy Period.\nAt the end of the Policy Period, the policy shall terminate and can be renewed within the Grace Period of 30 days.\nii. While coverage is not available during the Grace Period, if the policy is renewed during the Grace Period, all the credits (Sum Insured, No Claim Bonus, Waiting Periods, Specific\nWaiting period for Pre-Existing Diseases, Moratorium period etc.) accrued under the policy shall be protected.",
+     "page": "4,37",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Break in Policy; 12",
+     "text": "Break in policy means the period of gap that occurs at the end of the existing Policy Term/instalment premium due date, when the premium due for renewal on a given policy or instalment premium due is not paid on or before the premium renewal date or grace period.\nln case of instalment premium due not received within the Grace Period, the policy will get cancelled.",
+     "page": "3,38",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "14; 6",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe Policyholder shall be allowed free look period of thirty days from date of receipt of the policy document whether electronically or otherwise to review the terms and conditions of the policy. If the Policyholder is not satisfied with any of the terms and conditions and has not made any claim, the Policyholder has the option to cancel his/her policy. This option is available in case of policies with a term of one year or more.\nThe Policyholder shall be entitled to a refund of the premium paid subject only to a deduction of a proportionate risk premium for the period of cover and the expenses, if any incurred by the Insurer on medical examination of the proposer and stamp duty charges\nThe Policyholder may cancel his policy any time during the term by giving 7 days written notice. In such an event, The Company shall\na. refund proportionate premium for unexpired Policy Period, if Policy Term is upto one year and there is no claim (s) made during the Policy Period.\nb. refund premium for the unexpired Policy Period, in respect of policies with Policy Term more than 1 year and risk coverage for such Policy Years has not commenced.",
+     "page": "36,38,39",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-HP",
+   "md": "star-health__health-premier__wordings",
+   "name": "Star Health Premier Insurance Policy (Star Health)",
+   "policy_type": "Health",
+   "sections": {
+    "pre_existing_disease": {
+     "clause": "Excl01 A-C (two-column page; part D garbled in conversion and left out; check against PDF)",
+     "text": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with insurer.\nIn case of enhancement of sum insured the exclusion shall apply afresh to the extent of sum insured increase.\nIf the Insured Person is continuously covered without any break as defined under the applicable norms on portability stipulated by IRDAI, then waiting period for the same would be reduced to the extent of prior coverage.",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "waiting_period": {
+     "clause": "Excl03 first thirty days",
+     "text": "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "moratorium": {
+     "clause": "11",
+     "text": "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud. This period of sixty continuous months is called as moratorium period. The moratorium would be applicable for the sums insured of the first policy. Wherever, the sum insured is enhanced, completion of sixty continuous months would be applicable from the date of enhancement of sums insured only on the enhanced limits.",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Coverage",
+     "text": "If during the period stated in the Policy Schedule the insured person sustains bodily injury or contracts any disease or suffer from any illness requiring Hospitalization and incurs expenses at any Nursing Home / Hospital in India as an In-patient , the Company will indemnify the Insured Person such expenses as are reasonably and necessarily incurred under the heads given below but not exceeding the Limit of Coverage stated in the Policy schedule.",
+     "page": "3",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "16",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any)} and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "9",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Grace Period; 9",
+     "text": "\"Grace period\" means the specified period of time, immediately following the premium due date during which premium payment can be made to renew or continue a policy in force without loss of continuity benefits pertaining to waiting periods and coverage of pre-existing diseases. Coverage need not be available during the period for which no premium is received. The grace period for payment of the premium for all types of insurance policies shall be: fifteen days where premium payment mode is monthly and thirty days in all other cases. Provided the insurers shall offer coverage during the grace period, if the premium is paid in instalments during the policy period.\nAt the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity o f benefits without break in policy.\niv) Coverage is not available during the grace period",
+     "page": "1,9",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Break in Policy; 12",
+     "text": "\"Break in policy\" means the period of gap that occurs at the end of the existing policy term/installment premium due date, when the premium due for renewal on a given policy or installment premium due is not paid on or before the premium renewal date or grace period.\nln case of instalment premium due not received within the grace period, the policy will get cancelled.",
+     "page": "1,9",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "14; 6",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy. The insured person shall be allowed free look period of thirty days from date of receipt of the policy document whether electronically or otherwise to review the terms and conditions of the policy, and to return the same if not acceptable. lf the insured has not incurred any claim during the Free Look Period, the insured shall be entitled to\ni. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nii. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe Policyholder may cancel his policy any time during the term by giving 7 days written notice. In such an event, The Company shall\na. refund proportionate premium for unexpired policy period, if policy term is upto one year and there is no claim (s) made during the policy period.\nb. refund premium for the unexpired policy period, in respect of policies with policy term more than 1 year and risk coverage for such policy years has not commenced.",
+     "page": "9",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "REL-PA",
+   "md": "reliance-general__personal-accident__wordings",
+   "name": "Personal Accident Policy (IndusInd General Insurance, formerly Reliance General)",
+   "policy_type": "Personal accident",
+   "_notes": "Wording is issued by IndusInd General Insurance Company Ltd (formerly Reliance General). Exclusions: only Section 5 item 6 (self-injury, intoxication, aviation, VD/AIDS/insanity, criminal intent) is used; it is one sentence so it cannot be trimmed further. No pre-existing physical defect exclusion is printed in Section 5. Claim documents (6.4) give no time limit for submitting documents; the only timing word is 'Forthwith' in 6.3(b), included. The 30-day limit in 6.5(g) is the insurer's settlement time, not a submission deadline, so it is not included.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 4",
+     "text": "Accident: An accident is a sudden, unforeseen and involuntary event caused by external visible and violent means.\nInjury: Injury means accidental physical bodily harm excluding illness or disease solely and directly caused by external, violent and visible and evident means which is verified and certified by a Medical Practitioner.",
+     "page": "1",
+     "checked_against_pdf": false
+    },
+    "exclusions": {
+     "clause": "5",
+     "text": "PROVIDED ALWAYS THAT the Company shall not be liable under this policy for –\nPayment of compensation in respect of death, injury or disablement of the Insured Person (a) from intentional selfinjury, suicide or attempted suicide, (b) whilst under the influence of intoxicating liquor or drugs (c) whilst engaging in aviation or ballooning whilst mounting into, dismounting from or travelling in any aircraft or balloon other than as a passenger (fare paying) in any duly licensed standard type of aircraft anywhere in the world, (d) directly or indirectly caused by venereal diseases, AIDS or insanity, (e) arising or resulting from the Insured Person committing any breach of law with criminal intent.",
+     "page": "3,4",
+     "checked_against_pdf": false
+    },
+    "claim_procedure": {
+     "clause": "6.1",
+     "text": "In the event of accident or Injury which has resulted in a Claim or may result in a Claim covered under the Policy, the Policyholder/ Insured Person / legal heir must notify to the Company either at the call center or in writing immediately. In case of death, written notice of the death must, unless reasonable cause is shown, be so given before internment / cremation, and in any case, within one calendar month after the death, and in the event of loss of sight or amputation of limb(s), written notice thereof must be given within one calendar month after such loss of sight or amputation.\nThe following details are to be provided to the Company at the time of intimation of Claim:\na. Policy Number\nb. Name of the Policyholder\nc. Name of the Insured Person in whose relation the Claim is being lodged\nd. Nature of accident / Injury e. Name and address of the attending Medical Practitioner and Hospital\nf. Date of accident\ng. Any other information as requested by the Company",
+     "page": "4,5",
+     "checked_against_pdf": false
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "6.3; 6.4",
+     "text": "Forthwith intimate / file / submit a Claim in accordance with Clause 1 and 3 of this section.\nThe Policyholder / Insured Person /Nominee /Legal Heir shall submit to the Company the following documents for or in support of the Claim:\nDeath Certificate (in case of Death Claim)\nDisability Certificate (in case of Disability Claim)\nDuly completed and signed Claim Form, in original\nMedical Practitioner's referral letter advising Hospitalization\nMedical Practitioner's prescription advising drugs/diagnostic tests / consultation\nOriginal bills, receipts and discharge card from theHospital/ Medical Practitioner\nFirst Information Report/ Final Police Report\nPost mortem report, if available\nAny other document as required by the Company to assess the Claim.",
+     "page": "5",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "3; 8",
+     "text": "if during the Policy Period, the insured person shall sustain any injury resulting from an accident then the Company shall pay to the insured or his legal representative(s), as the case may be, the sum or sums hereinafter set forth, that is to say-\na. if such injury shall within twelve calendar months of its occurrence be the sole and direct cause of the death of the Insured Person, the Capital Sum Insured stated in the Schedule hereto, applicable to such Insured Person;\nif during the Policy Period, the Insured/Insured Person shall contract any injury, which results in a claim which is admissible under the Policy, the Company shall indemnify the Insured/Insured Person, for the amount of such medical expenses, which should be reasonable & customary, and which have been incurred during Hospitalization ,during Policy period, for In-patient Care on the written medical advice of a Medical Practitioner for the Medically necessary treatment of the Insured subject to the following:\nThe Company's maximum liability for such expenses shall not exceed 40% of the compensation paid in settlement of a valid claim under Scope of Cover or 20% of the relevant sum insured whichever is less.",
+     "page": "1,13",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "13",
+     "text": "This Policy may be renewed by mutual consent and in such event the renewal premium shall be paid to the Company on or before the date of expiry of this Policy and in any case not later than the expiry of the Grace Period i. Grace period means a period of 30 days immediately following the premium due date during which a payment can be made to renew or continue this Policy in force without loss of Cumulative Bonus Coverage is not available for the period for which no Premium is received by the Company.\nThe company shall not be liable for any claims incurred during such period for which premium is not received by due date or in advance.",
+     "page": "7,8",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "13; Cumulative Bonus",
+     "text": "This Policy will automatically terminate at the end of the Policy Period. All renewal applications should reach the Company before the end of the Policy Period.\nEntire Cumulative Bonus will be lost if Policy is not continued / renewed on or before Policy Period End Date or grace period end date whichever is later.",
+     "page": "3,7",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "12; 14",
+     "text": "The Policyholderwould be given a period of 15 days (Free Look Period) from the date of receipt of the Policy to review the entire Policy. Where the Policyholder disagrees to any of those terms or conditions, the Policyholder has the option to return the Policy stating the reasons for his objection and the Policyholder shall be entitled to a refund of the premium paid, provided no Claim has been incurred under this Policy, subject only to. In cases where the risk has already commenced when the option of returning this Policy is exercised, within the free look period, by the Policyholder, the refund of the premium paid will also be subject to a deduction for proportionate risk premium for the period on cover. This clause shall not be applicable on renewal of this Policy.\nThe Policyholder may also give 15 days' notice in writing, to the Company, for the cancellation of this Policy, in which case the Company shall from the date of receipt of the notice, cancel the Policy and refund the premium for the unexpired period of this Policy at the short period scales as mentioned below, provided no Claim has been made or shall be made under the Policy by the Policyholder/ Insured Person.\nUpto 1 month 75.0% Upto 3 month 50.0% Upto 6 month 25.0% > 6 months 0%",
+     "page": "7,8",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "BAJ-GPA",
+   "md": "bajaj-allianz__group-personal-accident__wordings",
+   "name": "Group Personal Accident (Bajaj Allianz)",
+   "policy_type": "Personal accident",
+   "_notes": "Group policy: 'you' in the claim clauses is the insured member. Exclusions: Specific Exclusion 1(a)-(c) only, starting at the item text (the lead-in 'We will not pay for any event...' sentence appears twice on page 4 and cannot be anchored to the second one). Claim documents: only (e) 'promptly give us documentation' sets timing; no fixed submission deadline is printed apart from the post mortem copy within 30 days (in claim_procedure, 27(f)). Document lists used: (b) Permanent Partial/Total Disablement and (c) Temporary Total Disablement; the Death Cover and hospitalisation lists were left out for length. PDF CHECK: list (b) is a converted line with inline bullets; '• Hospital stating percentage of disability' likely belongs to 'disability certificate from Civil Surgeon of Government Hospital'.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 9",
+     "text": "An accident means sudden, unforeseen and involuntary event caused by external, visible and violent means.\nInjury means accidental physical bodily harm excluding illness or disease solely and directly caused by external, violent and visible and evident means which is verified and certified by a Medical Practitioner.",
+     "page": "1",
+     "checked_against_pdf": false
+    },
+    "exclusions": {
+     "clause": "Specific Exclusions",
+     "text": "Accidental Bodily Injury that the Insured Person(s) meet with:\na. Through suicide, attempted suicide or self-inflicted injury or illness.\nb. While under the influence of liquor or drugs\nc. Arising or resulting from the insured person (s) committing any breach of law with criminal intent",
+     "page": "4",
+     "checked_against_pdf": false
+    },
+    "claim_procedure": {
+     "clause": "27",
+     "text": "If you meet with any Accidental Bodily Injury that may result in a claim, then as a condition precedent to our liability:\na. You or someone claiming on behalf must inform us in writing immediately and in any event within 30 days.\nb. You must immediately consult a Doctor and follow the advice and treatment that he recommends.\nIn case of your death, someone claiming on your behalf must inform us in writing immediately and send us a copy of the post mortem (if performed) report within 30 days.",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "27",
+     "text": "You or someone claiming on behalf must promptly give us documentation and other information we ask for to investigate the claim or our obligation to make payment for it.\nPermanent Partial /Total Disablement cover:\n• Duly Completed Personal Accident Claim Form signed by insured. • Attested copy of disability certificate from Civil Surgeon of Government • Hospital stating percentage of disability\nAttested copy of FIR.\nAll X-Ray / Investigation reports and films supporting to disablement.\nClaim form with NEFT details\nc) Temporary Total Disablement:\nDuly Completed Personal Accident Claim Form signed by insured.\nMedical fitness certificate from treating doctor mentioning the type of disability and period of rest with date of fitness.\nLeave certificate from the employer for disablement period\nAttested copy of FIR\nAll X-Ray reports and films\nAll medical bills (for medical expenses claim).",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Coverage",
+     "text": "1. Death (Available if the schedule shows you opted for it)\nWe will pay the Nominee 100% of the sum assured shown under the schedule headings Basic, Wider and Comprehensive if during the Policy Period the Insured Person (s) meets with Accidental Bodily Injury that causes death within 12 months.\n2. Permanent Total Disability (Available if the schedule shows you opted for it)\nWe will pay the Insured (employer) /Insured Person 125% of the sum assured shown under the Schedule headings Wider and Comprehensive if the Insured Person(s) meets with Accidental Bodily Injury during the Policy Period that causes Permanent Total Disability within 12 months.\nMedical Expenses Reimbursement (Available if the schedule shows you opted for it) If we have accepted a claim under 1) to 4), then we will reimburse the costs of necessary medical treatment the Insured Person(s) had to obtain from a Doctor because of the Accidental Bodily Injury the Insured Person(s) met with. However our payment will be limited to 40% of the value of the claim we accepted under 1) to 4) or 5, 00,000/- , whichever is lower.",
+     "page": "3,4",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "15",
+     "text": "The policyholder is required at the inception of the policy to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. ln the event of death of the policyholder, the Company will pay the nominee {as named in the Policy Schedule/Policy Certificate/Endorsement (if any) and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "6",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "21",
+     "text": "In case of our own renewal a grace period of 30 days is permissible and the Policy will be considered as continuous. Any medical expenses incurred as a result of Accident contracted during the break period will not be admissible under the policy.",
+     "page": "7",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "4",
+     "text": "At the end of the policy period, the policy shall terminate and can be renewed within the Grace Period of 30 days to maintain continuity of benefits without break in policy. Coverage is not available during the grace period.",
+     "page": "5",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "7; 8",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies and not on renewals or at the time of porting/migrating the policy.\nThe insured person shall be allowed free look period of thirty days from date of receipt of the policy document to review the terms and conditions of the policy, and to return the same if not acceptable.\nlf the insured has not made any claim during the Free Look Period, the insured shall be entitled to\ni. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges or\nii. where the risk has already commenced and the option of return of the policy is exercised by the insured person, a deduction towards the proportionate risk premium for period of cover\nThe Policyholder can cancel this Policy by providing a written notice of 7 days. In such a case, the Company will refund the premium for the unexpired policy period as detailed below:\n1. Cancellation of policy where full premium received at policy inception -\nAnnual Policy: The premium refund for the unexpired risk period will be on a pro-rata basis, provided no claim has been made during the policy year.",
+     "page": "5",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-SSB",
+   "md": "niva-bupa__saral-suraksha-bima__wordings",
+   "name": "Saral Suraksha Bima (Niva Bupa)",
+   "policy_type": "Personal accident",
+   "_notes": "Exclusions: 4.2 heading and lead-in + 4.2(ii)(a)-(b) (self-injury, intoxication). The part starts at the 4.2 heading because the same lead-in words also open 4.1 on the same page. 4.2(iii) is NOT included (it covers only professional hazardous/adventure sports, not a fall at home). 4.2(ii)(b) runs across pages 6-7 (page footer cut out). Claim documents: only the 5.2.11.2.1 basic list for all claims is used; benefit-specific lists (death, PTD/PPD, TTD, hospitalisation) in 5.2.11.2.2-.6 are omitted for length. The 1-month submission deadline (5.2.11.1 ii) runs across pages 11-12. The md list items i-iii of 5.2.11.2.1 sit on one converted line; check against PDF.",
+   "sections": {
+    "accident_definition": {
+     "clause": "2.1; 2.10",
+     "text": "Accident means a sudden, unforeseen and involuntary event caused by external, visible and violent means.\nInjury means accidental physical bodily harm excluding illness or disease solely and directly caused by external, violent and visible and evident means which is verified and certified by a medical practitioner.",
+     "page": "1,2",
+     "checked_against_pdf": false
+    },
+    "exclusions": {
+     "clause": "4.2",
+     "text": "4.2. Specific exclusions\napplicable to all sections of the policy\nThe Company shall not be liable to make any payments under this policy in respect of:\nAny claim for death, disablement (whether of a permanent nature or of a temporary nature), hospitalization of Insured Person\na. from intentional self-injury unless in self-defense or to save life, suicide or attempted suicide;\nb. Whilst under the influence of intoxicating liquor or drugs or other intoxicants except where the insured is not directly responsible for the injury / accident though under influence of intoxication.",
+     "page": "6,7",
+     "checked_against_pdf": false
+    },
+    "claim_procedure": {
+     "clause": "5.2.10; 5.2.11.1",
+     "text": "For any claim related query, intimation of claim and submission of claim related documents, insured person may contact the company through:\n1. Website: www.nivabupa.com\n2. Toll free: 1860-500-8888\n3. E-mail: customercare@nivabupa.com (Senior citizens may write to us at: seniorcitizensupport@nivabupa.com)\n4. Fax : +91 11 41743397\n5. Courier: Customer Services Department D-5, 2nd Floor, Logix Infotech Park opp. Metro Station, Sector 59, Noida, Uttar Pradesh, 201301\nIntimation about an event or occurrence that may give rise to a claim under this policy must be given within 30 days of its happening.\nIf any treatment for which a claim may be made is to be taken and that treatment requires Hospitalisation in an Emergency, the company shall be informed within 24 hours of the admission of the insured person in Hospital.\nNote: The Company will examine and relax the time limit mentioned herein above depending upon the merits of the case.",
+     "page": "11,12",
+     "checked_against_pdf": false
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "5.2.11.1; 5.2.11.2.1",
+     "text": "Claims for insurance benefits must be submitted to the Company not later than one (1) month after the completion of the treatment or after transportation of the mortal remains/ burial in the event of Death.\ni. Duly completed claim form ii. Photo Identity Proof of the insured person iii. Copy of FIR/ Panchnama /Police Inquest Report (wherever these reports are required as per the circumstance of the Accident) duly attested by the concerned Police Station\niv. Copy of Medico Legal Certificate (wherever it is required as per the circumstance of the Accident) duly attested by the concerned Hospital\nv. Any other relevant document required by the Company for assessment of the claim",
+     "page": "11,12",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "3.1; 3.2",
+     "text": "Death: The Company shall pay the benefit equal to 100% of Sum Insured, specified in the policy schedule, on death of the insured person, due to an Injury sustained in an Accident during the Policy Period, provided that the Insured Person's death occurs within 12 months from the date of the Accident.\n3.2. Optional Covers: The covers listed below are optional benefits and shall be available to Insured Persons in accordance with the terms set out in the Policy, if the listed cover is opted.\nb) Hospitalisation Expenses due to Accident:\nThe Company shall indemnify medical expenses incurred for hospitalisation arising due to accident during the policy period, up to the limit of 10% of the base sum insured, specified in the policy schedule.",
+     "page": "3,5",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "5.1.3",
+     "text": "The insured person is required at the inception of the policy, to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. In the event of death of the policyholder, the Company will pay the nominee (as named in the Policy Schedule/Policy Certificate/Endorsement (if any)) and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy.",
+     "page": "8",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "5.1.4; 5.2.9",
+     "text": "At the end of the policy period, the policy shall terminate and can be renewed within the Grace period of 30 days to maintain continuity of benefits without break in policy. Coverage is not available during the grace period.\nGrace Period of 15 days would be given to pay the instalment premium due for the policy.\nDuring such grace period, coverage will not be available from the due date of instalment premium till the date of receipt of premium by Company.",
+     "page": "8,11",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "5.2.9; Cumulative Bonus",
+     "text": "In case of instalment premium due not received within the grace period, the policy will get cancelled.\nCB shall be available only if the Policy is renewed/ premium paid within the Grace Period.",
+     "page": "5,11",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "5.1.1; 5.1.2",
+     "text": "The Free Look Period shall be applicable on new policies and not on renewals\nThe insured person shall be allowed free look period of fifteen days from date of receipt of the policy document to review the terms and conditions of the policy, and to return the same if not acceptable.\nlf the insured has not made any claim during the Free Look Period, the insured shall be entitled to:\nI. a refund of the premium paid less any expenses incurred by the Company on medical examination of the insured person and the stamp duty charges\nThe Insured may cancel this Policy by giving 15days' written notice, and in such an event, the Company shall refund premium on short term rates for the unexpired Policy Period as per the rates detailed below.\nFor monthly premium payment frequency, no refund shall be applicable for cancellation of the Policy.\nNotwithstanding anything contained herein or otherwise, no refunds of premium shall be made in respect of Cancellation where, any claim has been admitted or has been lodged or any benefit has been availed by the Insured person under the Policy.",
+     "page": "7,8",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "ABHI-PAC",
+   "md": "aditya-birla__activ-secure-personal-accident-cancer-secure__wordings",
+   "name": "Activ Secure (Aditya Birla Health Insurance)",
+   "policy_type": "Personal accident",
+   "_notes": "PA combined with cancer cover; only Section III.1 Personal Accident parts used. Exclusions: lead-in of IV.A.iv(a) (PA-specific permanent exclusions) + items 1 (pre-existing disease/injury), 3 (suicide/self-inflicted injury), 11 (intoxicants); the other 17 items are omitted. The lead-in says 'under Section I' as printed (likely means Section III.1); check PDF. The general 36-month PED clause IV.A.iii applies only to III.2-III.4, so it is not used. Claim intimation is 7 days (VI.1.A); documents within 30 days (VI.1.D). Benefit-specific document lists (death, PTD/PPD, TTD, etc.) after the general list are omitted for length. VI.1.D first sentence has no closing full stop as printed. Section kept just under 200 words by leaving out the 'E. Claims Documents for Section III.1' heading line.",
+   "sections": {
+    "accident_definition": {
+     "clause": "Def. 1; Def. 19",
+     "text": "Accident means sudden, unforeseen and involuntary event caused by external, visible and violent means.\nInjury means accidental physical bodily harm excluding illness or disease solely and directly caused by external, violent, visible and evident means which is verified and certified by a Medical Practitioner.",
+     "page": "1,2",
+     "checked_against_pdf": false
+    },
+    "exclusions": {
+     "clause": "Permanent Exclusions",
+     "text": "We shall not be liable to make any payment for any claim under any Benefit under Section I in respect of any Insured Person, directly or indirectly for,\ncaused by or arising from or in any way attributable to any of the following or as specified in the Policy Schedule:\n1. Any Pre- Existing Disease or Injury or disability arising out of a Pre- Existing Disease or any complication arising therefrom.\n3. Suicide or attempted suicide, intentional self-inflicted Injury, acts of self-destruction whether the Insured Person is medically sane or insane.\n11. Any event arising from or caused due to use, abuse or a consequence or influence of abuse of any substance, intoxicant, drug, alcohol or hallucino gen.",
+     "page": "25",
+     "checked_against_pdf": false
+    },
+    "claim_procedure": {
+     "clause": "Intimation of Claim",
+     "text": "You or anyone on behalf of the Insured Person(s) shall intimate a claim to Us within 7 days from the date of the Accident or diagnosis of the Critical Illness or admission in the Hospital (as the case may be) by any of the following means\nCall centre\nEmail\nFax\nWriting to Our office address\nThe following minimum details are required to be provided at the time of intimation of claim:\n1. The Policy number;\n2. Name of the Policyholder;\n3. Name and address of the Insured Person in respect of whom the request is being made",
+     "page": "30,31",
+     "checked_against_pdf": false
+    },
+    "claim_documents_and_deadlines": {
+     "clause": "Claim Documents",
+     "text": "The claims documents as specified in below sections for various covers must be provided to Us within 30 days of occurrence of the event giving rise to a claim under the Policy at Your own/ Insured Person’s expenses\nWhere there is a delay in intimation of claim and/or submission of claim documents is proved to be genuine and for reasons beyond the control of the claimant, We may condone such delay and process the claim. We reserve the right to decline such requests for claim process where there is no merit behind such delay.\nDocuments required for all Benefits under Personal Accident Cover\n(a) Claim Form (in original) duly completed and signed as prescribed by Us\n(b) Photo ID and Age proof of Insured Person / Nominee (if Insured Person is not alive)\n(c) Claim intimation or claim reference number (if any)\n(d) Attested copy of medico legal certificate copy / first information report copy / Panchnama (spot / inquest)\n(e) Copies of consultation letters detailing the treatment taken immediately after Accident\n(f) Radiological investigation reports like X ray, CT scan, MRI etc with films supporting the diagnosis of Injury\n(g) Cancelled cheque for NEFT",
+     "page": "31",
+     "checked_against_pdf": false
+    },
+    "coverage": {
+     "clause": "Accidental Death Cover; Accidental In-patient Hospitalization Cover",
+     "text": "If the Insured Person suffers an Injury solely and directly due to an Accident which occurs during the Policy Period and that Injury results in the death of the Insured Person within 365 days from the date of the Accident, We shall pay the Sum Insured as specified in the Policy Schedule/ the Product Benefit Table including any P.A. Cumulative Bonus, as applicable.\nThe following additional covers shall apply only if the premium in respect of the additional cover has been received and the Policy Schedule states\nthat the additional cover is in force.\nIf the Insured Person suffers an Injury solely and directly due to an Accident occurring during the Policy Period that requires Hospitalization of the\nInsured Person as an In-patient, then We shall cover the Medical Expenses incurred for such Hospitalization up to the limits as specified against this\ncover in the Policy Schedule / the Product Benefit Table for that Insured Person.",
+     "page": "4,8",
+     "checked_against_pdf": false
+    },
+    "nominee": {
+     "clause": "Nomination",
+     "text": "The Insured Person is required at the inception of the policy and at the time of renewal to make a nomination for the purpose of payment of claims under the policy in the event of death of the policyholder. Nomination can be changed any time during the term of the policy. Any change of nomination shall be communicated to the company in writing and such change shall be effective only when an endorsement on the policy is made. In the event of death of the policyholder, the Company will pay the nominee (as named in the Policy Schedule/Policy Certificate/Endorsement (if any)) and in case there is no subsisting nominee, to the legal heirs or legal representatives of the policyholder whose discharge shall be treated as full and final discharge of its liability under the policy",
+     "page": "28",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Grace Period",
+     "text": "The Policy may be Renewed by mutual consent and in such event the Renewal premium should be paid to Us on or before the Expiry Date of the Policy and in no case later than the Grace Period of 30 days (for Quarterly, Half yearly and annual instalments) & 15 days for Monthly policies from the Expiry Date. If the premium is paid in instalments during the policy period, coverage will be available for the grace period also. The provisions of Section 64VB of the Insurance Act 1938 shall be applicable. All policies Renewed within the Grace Period shall be eligible for continuity of cover.",
+     "page": "28",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Grace Period; Payment of Premium in Instalments",
+     "text": "If the Policy is not Renewed within the Grace Period then We may agree to issue a fresh Policy subject to Our underwriting guidelines and no continuity of benefits shall be available from the expired Policy.\nln case of instalment premium due not received within the grace period, the policy will get cancelled.",
+     "page": "28",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "Free Look Period; Cancellation",
+     "text": "The Free Look Period shall be applicable on new individual health insurance policies, except for those policies with tenure of less than a year. Free-Look is not applicable on renewals or at the time of porting / migrating the policy.\nThe Insured Person shall be allowed Free Look Period of thirty days from date of receipt of the policy document, whether received electronically or otherwise, to review the terms and conditions of the policy, and to return the same if not acceptable.\nlf the insured has not made any claim during the Free Look Period, the Insured shall be entitled to:\na) Refund of the premium paid, less any expenses incurred by the Company on medical examination of the Insured Person and stamp duty charges\nIn case You are not satisfied with the Policy or our services, You can request for a cancellation of the Policy by giving 15 days’ notice in writing. We shall cancel the Policy and refund the premium in accordance with the grid below provided that no claim has been made under the Policy by or on behalf of any Insured Person.\nNo refund is applicable for Half Yearly, Quarterly & Monthly premium frequencies\nRefund In force Period-Up to 1 Year 2 Year 3 Year 1 Month 75.00% 85.00% 90.00% 3 months 50.00% 75.00% 85.00% 6 months 25.00% 60.00% 75.00% 12 months NIL 50.00% 60.00%",
+     "page": "27,29",
+     "checked_against_pdf": false
+    }
+   }
+  },
+  {
+   "policy_id": "MC-PHS",
+   "md": "manipalcigna__prohealth-select__wordings",
+   "name": "ProHealth Select (ManipalCigna)",
+   "policy_type": "Health",
+   "_notes": "nominee: the wording has no stand-alone Nomination clause. The only nominee text is in VII.12 Payment Terms: nominee named in the Policy Schedule, paid on the policyholder's death, else the legal heir. It does NOT say how to change the nominee; the dialogue must not invent a change procedure for this policy. | 4 Dec 2026: nominee section removed: the only nominee text (VII.12 Payment Terms) does not say how a nominee is named or changed, so S10 (\"can I change it?\") is not built for this policy.",
+   "sections": {
+    "coverage": {
+     "clause": "Inpatient Hospitalization",
+     "text": "We will cover Medical Expenses of an Insured Person in case of Medically Necessary Hospitalization arising from a Disease/ Illness or Injury provided such Medically Necessary Hospitalization is for more than 24 consecutive hours. We will pay Medical Expenses as shown in the Schedule for:\na. Reasonable and Customary Charges for Room Rent for accommodation in Hospital room up to eligible Room Category or eligible Room Rent as per the Policy and specified in the Schedule to this Policy.\nb. Intensive Care Unit charges for accommodation in ICU ,\nc. Operation theatre charges,\nd. Fees of Medical Practitioner/ Surgeon ,\ne. Anaesthetist,\nf. Qualified Nurses,\ng. Specialists,\nh. Cost of diagnostic tests,\nI. Medicines,\nj. Drugs and consumables, blood, oxygen, surgical appliances and prosthetic devices recommended by the attending Medical Practitioner and that are used intra operatively during a Surgical Procedure.",
+     "page": "5",
+     "checked_against_pdf": false
+    },
+    "grace_period": {
+     "clause": "Grace Period",
+     "text": "The Policy may be renewed by mutual consent and in such event the Renewal premium should be paid to Us on or before the date of expiry of the Policy and in no case later than the Grace Period of 30 days from the expiry of the Policy. We will not be liable to pay for any claim arising out of an Injury/ Accident/ Condition that occurred during the Grace Period. The provisions of Section 64VB of the Insurance Act shall be applicable. All policies Renewed within the Grace Period shall be eligible for continuity of cover.",
+     "page": "13",
+     "checked_against_pdf": false
+    },
+    "lapse_and_revival": {
+     "clause": "Renewal Terms",
+     "text": "The premium payable on Renewal shall be paid to Us on or before the Policy Period end date and in any event before the expiry of the Grace Period. Policy would be considered as a fresh policy if there would be break of more than 30 days between the previous policy expiry date and current Policy start date. We, however shall not be liable for any claim arising out of an ailment suffered or Hospitalisation commencing or disease/illness/condition contracted during the period between the expiry of previous policy and date of inception of subsequent policy and such disease/Illness/condition shall be treated as a Pre-existing Condition.",
+     "page": "13,14",
+     "checked_against_pdf": false
+    },
+    "free_look_and_refund": {
+     "clause": "Free Look Period; Cancellation",
+     "text": "A period of 15 days from the date of receipt of the Policy document is available to review the terms and conditions of this Policy. The Insured has the option of cancelling the Policy stating the reasons for cancellation. If there are no claims reported (paid/outstanding) under the Policy then We shall refund the full premium after retaining 50% of costs for any medical tests if conducted. All rights under this Policy shall immediately stand extinguished on the free look cancellation of the Policy.\nFree look Period shall not be available on Renewal of this Policy.\nRequest for Cancellation shall be intimated to Us from Your side by giving 15 days' notice in which case We shall refund the premium for the unexpired term as per the short period scale mentioned below. Premium shall be refunded only if no claim has been made under the Policy.\nRefund In force Period-Up to 1 Year 2 Year 3 Year 0 - 30 Days 75.00% 85.00% 90.00% 31 - 90 Days 50.00% 75.00% 85.00% 91 - 180 Days 25.00% 60.00% 75.00% 181 - 365 Days NIL 50.00% 60.00%",
+     "page": "13",
+     "checked_against_pdf": false
+    }
+   }
+  }
+ ]
+}

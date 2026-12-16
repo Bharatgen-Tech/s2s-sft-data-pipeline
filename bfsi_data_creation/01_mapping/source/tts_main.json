@@ -1,0 +1,72 @@
+[
+{
+"emotion": "calm (agent)",
+"tag": "[calm]",
+"note": "Every plain agent turn"
+},
+{
+"emotion": "reassuring (agent)",
+"tag": "[calm]",
+"note": "Fish has no softer calm; the slower, softer delivery comes from the wording"
+},
+{
+"emotion": "empathetic (agent)",
+"tag": "[empathetic] then [calm]",
+"note": "Acknowledgement (A5, A6) and unwelcome facts (B acts): a short empathetic opening, then the answer in [calm]"
+},
+{
+"emotion": "neutral",
+"tag": "[calm]",
+"note": ""
+},
+{
+"emotion": "curious",
+"tag": "[curious]",
+"note": ""
+},
+{
+"emotion": "happy",
+"tag": "[happy]",
+"note": "Fish's middle step of happiness (satisfied, happy, delighted)"
+},
+{
+"emotion": "satisfied",
+"tag": "[satisfied]",
+"note": "Fish's mild step of happiness"
+},
+{
+"emotion": "relieved",
+"tag": "[relieved]",
+"note": "In Fish's examples, not its tag table; S3 accepts it as free text. Entered with [sighing] Haah, (relief is recognised best from a sigh); close to calm, never surprised"
+},
+{
+"emotion": "confused",
+"tag": "[confused]",
+"note": ""
+},
+{
+"emotion": "worried",
+"tag": "[worried]",
+"note": ""
+},
+{
+"emotion": "anxious",
+"tag": "[anxious]",
+"note": ""
+},
+{
+"emotion": "frustrated",
+"tag": "[irritated, controlled]",
+"note": "Free-text cue (8 Dec 2026, research): plain [frustrated] was voiced like anger; frustration is measured, slower, not tense"
+},
+{
+"emotion": "angry",
+"tag": "[angry, controlled]",
+"note": "One peak turn, controlled (8 Dec 2026, research); never [furious], [shouting], [screaming] or \"extremely angry\""
+},
+{
+"emotion": "disappointed",
+"tag": "[disappointed]",
+"note": "Fish's mild step of sadness (disappointed, sad, depressed)"
+}
+]

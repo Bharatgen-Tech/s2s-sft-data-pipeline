@@ -1,0 +1,27 @@
+{
+ "_how_to_fill": "One entry per policy from Dhruv's set. policy_type must be one of: Health, Personal accident, Endowment, Term. Section keys are fixed (see the list); fill 'clause' with the number as printed and 'text' with the clause text copied from the policy. Leave a section out if the policy has none; the scenarios that need it are skipped and listed in summary.json.",
+ "_section_keys": {
+  "S01": ["accident_definition", "exclusions"],
+  "S02": ["sum_insured", "room_rent_and_sub_limits"],
+  "S03": ["maturity_benefit", "guaranteed_vs_non_guaranteed"],
+  "S04": ["pre_existing_disease", "waiting_period"],
+  "S05": ["claim_procedure", "claim_documents_and_deadlines"],
+  "S06": ["coverage (in one Health and one Personal accident policy)"],
+  "S07": ["tax_benefit"],
+  "S08": ["grace_period", "lapse_and_revival"],
+  "S09": ["policy_term_and_dates"],
+  "S10": ["nominee"],
+  "S11": ["free_look_and_refund"],
+  "S12": ["none needed; answered as not in the document"]
+ },
+ "policies": [
+  {
+   "policy_id": "POL01",
+   "policy_type": "",
+   "name": "",
+   "sections": {
+    "sum_insured": {"clause": "", "text": ""}
+   }
+  }
+ ]
+}

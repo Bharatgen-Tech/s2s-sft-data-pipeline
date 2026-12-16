@@ -1,0 +1,26 @@
+[
+{
+"step": "1. List the TTS's own tags",
+"detail": "Take the named emotion, tone and sound tags from the TTS documentation, with their syntax and placement rules. Fish Audio S3: square brackets, one emotion per sentence, at the start of the sentence; free text is accepted, but named tags are used so the voice follows them reliably (docs.fish.audio, Emotions and S3 Pro pages)."
+},
+{
+"step": "2. One main tag per emotion",
+"detail": "For each of our emotions pick the TTS tag with the same meaning and arousal. If the TTS has none, use the nearest one and let the wording carry the rest (for example reassuring and neutral both use [calm]). Never pick a stronger step than our acoustics allow (angry is [angry, controlled] and frustrated is [irritated, controlled], never [furious] or [shouting])."
+},
+{
+"step": "3. Count the real emotion changes",
+"detail": "Count every customer emotion change in the built plans (the 110k): which emotion follows which, and how often. Only changes that actually occur need a bridge."
+},
+{
+"step": "4. A bridge tag for each change",
+"detail": "For each change pick a TTS tag that sits between the two emotions in pitch, loudness and rate. It opens the first turn in the new emotion and the main tag follows in the next sentence; later turns keep the main tag (the plateau). Small moves between neighbouring calm or positive states get no bridge."
+},
+{
+"step": "5. Acoustic rows for new tags",
+"detail": "Every bridge tag gets a row in Emotions and acoustics from a short literature survey (8 Dec 2026), so a generated turn can be checked against it like any other emotion."
+},
+{
+"step": "6. Check",
+"detail": "The dialogue check accepts only the planned tags, so no other tag reaches the TTS. When moving to another TTS, redo steps 1, 2 and 4 with its tags; steps 3 and 5 stay."
+}
+]

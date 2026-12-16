@@ -1,0 +1,32 @@
+[
+{
+"role": "Agent",
+"persona": "Female 28-40 or male 30-45",
+"attributes": "Calm, clear, medium pace, steady pitch, no background noise, Indian English",
+"rule": "Same voice in every dialogue; agent tags only"
+},
+{
+"role": "Customer",
+"persona": "Young professional, 25-35, metro city",
+"attributes": "Indian English, faster pace allowed",
+"rule": "Any voice except the agent's"
+},
+{
+"role": "Customer",
+"persona": "Middle-aged policyholder, 40-55",
+"attributes": "Indian English, medium pace",
+"rule": "S03, S05, S08, S11"
+},
+{
+"role": "Customer",
+"persona": "Senior citizen, 60-75",
+"attributes": "Indian English, slower pace",
+"rule": "S02, S04, S10"
+},
+{
+"role": "Customer",
+"persona": "Family member calling for someone, 25-45",
+"attributes": "Indian English",
+"rule": "S05"
+}
+]

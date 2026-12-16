@@ -1,0 +1,420 @@
+{
+ "_how": "S06 (coverage: which policy pays a hospital bill after an accident; Health = main in-patient hospitalisation cover, PA = what the PA policy pays incl. any hospitalisation/medical-expense benefit) and S10 (nominee: nomination clause) sections, merged with other specs by policy_id. Format as in extract_spec_S02.json: each part = page + start anchor (+ optional end anchor, inclusive), copied verbatim from rag/policies_md/<md>.md. '_notes' per policy lists points for the human PDF check.",
+ "policies": [
+  {
+   "policy_id": "ICICI-AS",
+   "md": "icici-lombard__arogya-sanjeevani__wordings",
+   "name": "Arogya Sanjeevani Policy (ICICI Lombard)",
+   "policy_type": "Health",
+   "sections": {
+    "coverage": {
+     "clause": "4.1",
+     "parts": [
+      {
+       "page": 3,
+       "start": "The Company shall indemnify medical expenses incurred for Hospitalization",
+       "end": "such similar other expenses."
+      }
+     ],
+     "clause_detail": "4.1 Hospitalization"
+    },
+    "nominee": {
+     "clause": "10.24",
+     "parts": [
+      {
+       "page": 9,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIA-MED",
+   "md": "national-insurance__national-mediclaim__wordings",
+   "name": "National Mediclaim Policy (National Insurance)",
+   "policy_type": "Health",
+   "_notes": "coverage: the Preamble is the operative cover clause; Section 3 (p5) itself is a garbled sub-limit table, so it was not used.",
+   "sections": {
+    "coverage": {
+     "clause": "Preamble",
+     "parts": [
+      {
+       "page": 1,
+       "start": "The Company undertakes that if during the Policy Period"
+      }
+     ],
+     "clause_detail": "1 (Preamble)"
+    },
+    "nominee": {
+     "clause": "6.14",
+     "parts": [
+      {
+       "page": 13,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NEW-MED",
+   "md": "new-india__new-india-mediclaim-policy__wordings",
+   "name": "New India Mediclaim Policy (The New India Assurance)",
+   "policy_type": "Health",
+   "_notes": "coverage: the unnumbered opening operative paragraph on p1 is used. Clause 3.1 (p9-10) lists the payable heads but its list is a table on p10; check the PDF if a fuller text is wanted.",
+   "sections": {
+    "coverage": {
+     "clause": "Preamble",
+     "parts": [
+      {
+       "page": 1,
+       "start": "If during the Period of Insurance, You or any Insured Person incurs Hospitalisation Expenses"
+      }
+     ],
+     "clause_detail": "Opening operative paragraph (before Section 1)"
+    },
+    "nominee": {
+     "clause": "5.9",
+     "parts": [
+      {
+       "page": 24,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "IFFCO-FHP",
+   "md": "iffco-tokio__family-health-protector__wordings",
+   "name": "Family Health Protector (IFFCO-Tokio)",
+   "policy_type": "Health",
+   "_notes": "coverage: item 1 (Room Rent Expenses, with SI-based caps) is left out to keep the section short; the text jumps from the lead-in to item 2.",
+   "sections": {
+    "coverage": {
+     "clause": "Coverage",
+     "parts": [
+      {
+       "page": 13,
+       "start": "If the insured person(s) sustain(s) any injury or contract(s) any disease"
+      },
+      {
+       "page": 14,
+       "start": "2. Surgeon, Anesthetist, Medical Practitioner",
+       "end": "for which the Insured Person is hospitalized."
+      }
+     ],
+     "clause_detail": "D (I) Coverage, items 2-3"
+    },
+    "nominee": {
+     "clause": "13",
+     "parts": [
+      {
+       "page": 37,
+       "start": "The policyholder is required at the inception and renewal of the policy"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-RA2",
+   "md": "niva-bupa__reassure-2-0__wordings",
+   "name": "ReAssure 2.0 (Niva Bupa)",
+   "policy_type": "Health",
+   "_notes": "coverage: plain-language wording; 4.2.1 does not itself say 'illness or injury' (the policy covers both generally) and states a 2-hour minimum admission. nominee: the clause number 6.1.5 is read from a garbled two-column table cell ('6.1.4.<br>6.1.5.'); check the PDF.",
+   "sections": {
+    "coverage": {
+     "clause": "4.2.1",
+     "parts": [
+      {
+       "page": 6,
+       "start": "We will pay the expenses incurred by you on treatment",
+       "end": "in a AYUSH Hospital)"
+      }
+     ]
+    },
+    "nominee": {
+     "clause": "6.1.5",
+     "parts": [
+      {
+       "page": 19,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "HDFC-OS",
+   "md": "hdfc-ergo__my-optima-secure__wordings",
+   "name": "my: Optima Secure (HDFC ERGO)",
+   "policy_type": "Health",
+   "sections": {
+    "coverage": {
+     "clause": "Hospitalization Expenses",
+     "parts": [
+      {
+       "page": 11,
+       "start": "The Company shall indemnify Medical Expenses necessarily incurred by the Insured Person for Hospitalization",
+       "end": "implanted internally during Surgery."
+      }
+     ],
+     "clause_detail": "Section B-1.1 Hospitalization Expenses"
+    },
+    "nominee": {
+     "clause": "1.16",
+     "parts": [
+      {
+       "page": 38,
+       "start": "The Policyholder is required at the inception of the Policy to make a nomination"
+      }
+     ],
+     "clause_detail": "1.16 (Section C)"
+    }
+   }
+  },
+  {
+   "policy_id": "TATA-MP",
+   "md": "tata-aig__medicare-premier__wordings",
+   "name": "Medicare Premier (Tata AIG)",
+   "policy_type": "Health",
+   "sections": {
+    "coverage": {
+     "clause": "In-Patient Treatment",
+     "parts": [
+      {
+       "page": 7,
+       "start": "We will cover for expenses for hospitalization due to disease",
+       "end": "would be payable."
+      }
+     ],
+     "clause_detail": "B1 In-Patient Treatment"
+    },
+    "nominee": {
+     "clause": "16",
+     "parts": [
+      {
+       "page": 21,
+       "start": "The policyholder is required at the inception of the policy to make a nomination",
+       "end": "liability under the policy."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-FHO",
+   "md": "star-health__family-health-optima__wordings",
+   "name": "Family Health Optima Insurance Plan (Star Health)",
+   "policy_type": "Health",
+   "sections": {
+    "coverage": {
+     "clause": "Coverage",
+     "parts": [
+      {
+       "page": 9,
+       "start": "If during the period stated in the Policy Schedule the Insured Person sustains bodily injury"
+      }
+     ],
+     "clause_detail": "II Coverage"
+    },
+    "nominee": {
+     "clause": "16",
+     "parts": [
+      {
+       "page": 39,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "STAR-HP",
+   "md": "star-health__health-premier__wordings",
+   "name": "Star Health Premier Insurance Policy (Star Health)",
+   "policy_type": "Health",
+   "_notes": "coverage: the paragraph refers to 'the heads given below'; the heads (room rent 1% of SI max Rs 20,000/day etc.) are not included.",
+   "sections": {
+    "coverage": {
+     "clause": "Coverage",
+     "parts": [
+      {
+       "page": 3,
+       "start": "If during the period stated in the Policy Schedule the"
+      }
+     ],
+     "clause_detail": "II Coverage"
+    },
+    "nominee": {
+     "clause": "16",
+     "parts": [
+      {
+       "page": 9,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "MC-PHS",
+   "md": "manipalcigna__prohealth-select__wordings",
+   "name": "ProHealth Select (ManipalCigna)",
+   "policy_type": "Health",
+   "_notes": "nominee: the wording has no stand-alone Nomination clause. The only nominee text is in VII.12 Payment Terms: nominee named in the Policy Schedule, paid on the policyholder's death, else the legal heir. It does NOT say how to change the nominee; the dialogue must not invent a change procedure for this policy. | 4 Dec 2026: nominee section removed: the only nominee text (VII.12 Payment Terms) does not say how a nominee is named or changed, so S10 (\"can I change it?\") is not built for this policy.",
+   "sections": {
+    "coverage": {
+     "clause": "Inpatient Hospitalization",
+     "parts": [
+      {
+       "page": 5,
+       "start": "We will cover Medical Expenses of an Insured Person in case of Medically Necessary Hospitalization",
+       "end": "during a Surgical Procedure."
+      }
+     ],
+     "clause_detail": "II.1 Inpatient Hospitalization"
+    }
+   }
+  },
+  {
+   "policy_id": "REL-PA",
+   "md": "reliance-general__personal-accident__wordings",
+   "name": "Personal Accident Policy (IndusInd General Insurance, formerly Reliance General)",
+   "policy_type": "Personal accident",
+   "_notes": "nominee: omitted. The wording has no nomination clause; 'nominee /legal heir' appears only as a payee in Section-6 Payment Terms (c) and Section-7 No Constructive Notice. coverage: both parts start mid-sentence ('if during the Policy Period...', dropping the 'NOW THIS POLICY WITNESSETH...' / 'The company undertakes...' lead-ins for length). The Operative Clause part gives only benefit (a) death; (b)-(f) (permanent/temporary disablement) are left out for length. The Medical Expense Extension is headed 'EXTENSION' and Section-3 says only benefits shown in the Policy Schedule are covered, so whether it applies depends on the Schedule; it pays only alongside a valid claim under the Scope of Cover (max 40% of that compensation or 20% of SI).",
+   "sections": {
+    "coverage": {
+     "clause": "3; 8",
+     "parts": [
+      {
+       "page": 1,
+       "start": "if during the Policy Period, the insured person shall sustain any injury",
+       "end": "applicable to such Insured Person;"
+      },
+      {
+       "page": 13,
+       "start": "if during the Policy Period, the Insured/Insured Person shall contract any injury",
+       "end": "relevant sum insured whichever is less."
+      }
+     ],
+     "clause_detail": "Section-3 Operative Clause (a); Section-8 Extension: Medical Expense"
+    }
+   }
+  },
+  {
+   "policy_id": "BAJ-GPA",
+   "md": "bajaj-allianz__group-personal-accident__wordings",
+   "name": "Group Personal Accident (Bajaj Allianz)",
+   "policy_type": "Personal accident",
+   "_notes": "Group policy: policyholder is the employer/group. coverage: 3 (PPD), 4 (TTD), 5(a)-(c) left out for length; 5(c) Hospital Confinement Allowance (Rs 1000/day) is also relevant to hospital stays. Medical Expenses Reimbursement pays only if a claim under 1)-4) is accepted, capped at 40% of that claim or Rs 5,00,000. nominee: the wording omits the closing brace after '{as named in the Policy Schedule/Policy Certificate/Endorsement (if any)' (verbatim).",
+   "sections": {
+    "coverage": {
+     "clause": "Coverage",
+     "parts": [
+      {
+       "page": 3,
+       "start": "1. Death (Available if the schedule shows you opted for it)",
+       "end": "Permanent Total Disability within 12 months."
+      },
+      {
+       "page": 4,
+       "start": "Medical Expenses Reimbursement (Available if the schedule",
+       "end": "whichever is lower."
+      }
+     ],
+     "clause_detail": "Section C Coverage 1, 2 and 5(d)"
+    },
+    "nominee": {
+     "clause": "15",
+     "parts": [
+      {
+       "page": 6,
+       "start": "The policyholder is required at the inception of the policy to make a nomination"
+      }
+     ],
+     "clause_detail": "15 (Section E)"
+    }
+   }
+  },
+  {
+   "policy_id": "NIVA-SSB",
+   "md": "niva-bupa__saral-suraksha-bima__wordings",
+   "name": "Saral Suraksha Bima (Niva Bupa)",
+   "policy_type": "Personal accident",
+   "_notes": "coverage: 3.1(b) PTD and 3.1(c) PPD left out for length; the hospitalisation list (i-vi) after the 10% sentence is not included. nominee: wording says 'insured person' makes the nomination but 'death of the policyholder' (verbatim).",
+   "sections": {
+    "coverage": {
+     "clause": "3.1; 3.2",
+     "parts": [
+      {
+       "page": 3,
+       "start": "Death: The Company shall pay the benefit equal to 100% of Sum Insured",
+       "end": "from the date of the Accident."
+      },
+      {
+       "page": 5,
+       "start": "3.2. Optional Covers: The covers listed below"
+      },
+      {
+       "page": 5,
+       "start": "b) Hospitalisation Expenses due to Accident:",
+       "end": "specified in the policy schedule."
+      }
+     ],
+     "clause_detail": "3.1(a) Death; 3.2 Optional Covers (b) Hospitalisation Expenses due to Accident"
+    },
+    "nominee": {
+     "clause": "5.1.3",
+     "parts": [
+      {
+       "page": 8,
+       "start": "The insured person is required at the inception of the policy, to make a nomination"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "policy_id": "ABHI-PAC",
+   "md": "aditya-birla__activ-secure-personal-accident-cancer-secure__wordings",
+   "name": "Activ Secure (Aditya Birla Health Insurance)",
+   "policy_type": "Personal accident",
+   "_notes": "PA parts only (Cancer Secure ignored). coverage: Accidental in-patient Hospitalization Cover is optional (only if the Schedule shows it in force); its list of covered expense heads is left out. Benefit 17 Accidental Medical Expenses (p10) covers OPD only after an accepted AD/PTD/PPD/TTD claim and is not included. nominee: the clause ends without a final full stop (verbatim).",
+   "sections": {
+    "coverage": {
+     "clause": "Accidental Death Cover; Accidental In-patient Hospitalization Cover",
+     "parts": [
+      {
+       "page": 4,
+       "start": "If the Insured Person suffers an Injury solely and directly due to an Accident which occurs during the Policy Period"
+      },
+      {
+       "page": 8,
+       "start": "The following additional covers shall apply only if the premium",
+       "end": "additional cover is in force."
+      },
+      {
+       "page": 8,
+       "start": "If the Insured Person suffers an Injury solely and directly due to an Accident occurring during the Policy Period that requires Hospitalization",
+       "end": "for that Insured Person."
+      }
+     ],
+     "clause_detail": "III.1.A.1 Accidental Death Cover; III.1.B Optional Covers; III.1.B.13 Accidental in-patient Hospitalization Cover"
+    },
+    "nominee": {
+     "clause": "Nomination",
+     "parts": [
+      {
+       "page": 28,
+       "start": "The Insured Person is required at the inception of the policy and at the time of renewal"
+      }
+     ],
+     "clause_detail": "V. General Terms and Clauses, N. Nomination"
+    }
+   }
+  }
+ ]
+}

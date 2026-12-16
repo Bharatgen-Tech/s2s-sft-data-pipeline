@@ -1,0 +1,72 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good afternoon, sir. This is Manoj from the insurance policy assistant line. How may I help?"
+  },
+  {
+   "turn": 2,
+   "text": "[plain, steady] Yes, I wanted to, uh, how do I put it. {bc} Who is my nominee, and can I change it?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] Certainly, sir. May I have the last four digits of your health card number?"
+  },
+  {
+   "turn": 4,
+   "text": "[plain, steady] Seven eight zero one."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, warm] Thank you, sir. And could you tell me the last four digits of your health card number?"
+  },
+  {
+   "turn": 6,
+   "text": "[exasperated, impatient] I just told you. [irritated, frustrated, sharp tone] Um, seven eight zero one."
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] Thank you. Give me a minute, sir, let me check. {pause} Okay, I have your policy here. {bc} So, about your premium, the next due date is {cut}"
+  },
+  {
+   "turn": 8,
+   "text": "[angry, raised voice, clipped words] No, no, wait. [angry, tense, sharp] Um, I asked about my nominee!"
+  },
+  {
+   "turn": 9,
+   "text": "[warm, empathetic, soft] I'm sorry, sir, you're right. You asked who your nominee is, and whether you can change it."
+  },
+  {
+   "turn": 10,
+   "text": "[still irritated, voice lowering] Yes. [irritated, frustrated, sharp tone] That is all I asked."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] Your nominee on record is your son, Mohan. {bc} Yes, you can change it. {bc} Just send us a written request, {bc} and it applies once the policy is endorsed."
+  },
+  {
+   "turn": 12,
+   "text": "[calmer, steadier] Alright. [plain, steady] So I write to you, and it gets updated."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Yes, sir. Does that answer your question?"
+  },
+  {
+   "turn": 14,
+   "text": "[plain, steady] Yes. So just to confirm, the new nominee counts once you endorse the policy, {bc} after my written request."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] Exactly, sir. {bc} The change counts only after the endorsement, {bc} so please send it in writing. Anything else?"
+  },
+  {
+   "turn": 16,
+   "text": "[plain, steady] No, that's all. Thank you."
+  },
+  {
+   "turn": 17,
+   "text": "[calm, warm] You're welcome, sir. Thank you for calling. Have a pleasant afternoon."
+  }
+ ]
+}

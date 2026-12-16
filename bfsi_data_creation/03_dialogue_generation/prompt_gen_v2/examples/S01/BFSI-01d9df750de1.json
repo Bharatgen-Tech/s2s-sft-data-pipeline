@@ -1,0 +1,72 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good morning, this is Aparna from the insurance policy assistant line. How may I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[curious, interested] Does a fall at home count as an accident? {bc} Like, if I slip in the bathroom?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] Let me check, sir. Could you share the last four digits of your customer ID?"
+  },
+  {
+   "turn": 4,
+   "text": "[curious, interested] Sure, four zero zero nine."
+  },
+  {
+   "turn": 5,
+   "text": "[calm, warm] Thank you. Give me a minute, sir, let me check. {pause} I'm sorry, I can't find a record with those digits. Could you check them once again?"
+  },
+  {
+   "turn": 6,
+   "text": "[curious, interested] Oh, sorry, my mistake. Six zero zero nine."
+  },
+  {
+   "turn": 7,
+   "text": "[calm, warm] Thank you, let me check again. {pause} Yes, I have it now. An accident means something sudden and unforeseen, {bc} from an outside, visible cause. {bc} So a fall at home can count, {bc} though not if you'd been drinking."
+  },
+  {
+   "turn": 8,
+   "text": "[curious, interested] Um, does a sprain count, or only a fracture?"
+  },
+  {
+   "turn": 9,
+   "text": "[calm, warm] The policy doesn't say, {bc} so I can't tell you that. {bc} Please check with the insurer."
+  },
+  {
+   "turn": 10,
+   "text": "[reassured] Okay, fair. [satisfied, warm] What do you mean by external means, for my case?"
+  },
+  {
+   "turn": 11,
+   "text": "[calm, warm] It means the cause comes from outside your body {bc} and can be seen, like a fall, {bc} not an illness."
+  },
+  {
+   "turn": 12,
+   "text": "[satisfied, warm] Oh, I see."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Does that answer your question?"
+  },
+  {
+   "turn": 14,
+   "text": "[satisfied, warm] Yes. So just to confirm, any injury at all is covered, even after drinking."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] Just one small correction: {bc} an injury under the influence {bc} of liquor or drugs is not paid. Anything else?"
+  },
+  {
+   "turn": 16,
+   "text": "[satisfied, warm] Oh, okay, my mistake. That's all, thank you."
+  },
+  {
+   "turn": 17,
+   "text": "[calm, warm] You're welcome, sir. Thank you for calling, and take care."
+  }
+ ]
+}

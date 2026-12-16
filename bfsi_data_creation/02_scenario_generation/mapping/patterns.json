@@ -1,0 +1,58 @@
+[
+{
+"id": "P1",
+"name": "Steady resolve",
+"shape": "Starts negative or curious, eases with answers",
+"ends": "Satisfied or relieved",
+"share_pct": 22
+},
+{
+"id": "P2",
+"name": "Bad-news drop",
+"shape": "Fine until an unwelcome fact, partly recovers",
+"ends": "Worried, disappointed or neutral",
+"share_pct": 13
+},
+{
+"id": "P3",
+"name": "Rebound",
+"shape": "Relieved, then a second fact undoes it, then settles",
+"ends": "Neutral",
+"share_pct": 12
+},
+{
+"id": "P4",
+"name": "Agent-caused agitation",
+"shape": "Agent mistakes push the customer up, then the agent recovers",
+"ends": "Neutral or satisfied",
+"share_pct": 8
+},
+{
+"id": "P5",
+"name": "Calm-down",
+"shape": "Starts anxious or upset; holds, then comes down step by step",
+"ends": "Satisfied or neutral",
+"share_pct": 13
+},
+{
+"id": "P6",
+"name": "Honest no",
+"shape": "The answer stays unwelcome; polite close without false promise",
+"ends": "Disappointed or neutral",
+"share_pct": 10
+},
+{
+"id": "P7",
+"name": "Plain enquiry",
+"shape": "Asks, gets clear answers, no twist",
+"ends": "Satisfied or neutral",
+"share_pct": 12
+},
+{
+"id": "P8",
+"name": "Escalation",
+"shape": "Unwelcome fact, a repair question, polite insistence, one controlled angry turn, specific acknowledgement, a venting plateau, then what can be done (7 Dec 2026; arc rebuilt 8 Dec 2026 from the complaint-language research)",
+"ends": "Disappointed or neutral",
+"share_pct": 10
+}
+]

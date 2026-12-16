@@ -1,0 +1,85 @@
+{
+ "utterances": [
+  {
+   "speaker": "S1",
+   "text": "Hello, I am Rajesh, an IT professional based in Hyderabad. I have been experiencing issues with my broadband connection for the past three days.",
+   "kind": "turn",
+   "emotion": "angry",
+   "speech_rate": "medium",
+   "pause_ms": 500
+  },
+  {
+   "speaker": "S2",
+   "text": "Good evening, this is Arun from XYZ Broadband Support. How can I assist you today?",
+   "kind": "turn",
+   "emotion": "calm",
+   "speech_rate": "slow",
+   "pause_ms": 300
+  },
+  {
+   "speaker": "S1",
+   "text": "Three days! This is unacceptable. My work is completely disrupted because of this.",
+   "kind": "turn",
+   "emotion": "neutral",
+   "speech_rate": "fast",
+   "pause_ms": 1000,
+   "emotion_original": "frustrated"
+  },
+  {
+   "speaker": "S2",
+   "text": "I understand how frustrating this must be, Rajesh. Could you please provide me with your account details so we can look into this further?",
+   "kind": "turn",
+   "emotion": "reassuring",
+   "speech_rate": "medium",
+   "pause_ms": 800
+  },
+  {
+   "speaker": "S1",
+   "text": "Sure, it's 1234567890. And my connection has been down since yesterday morning.",
+   "kind": "turn",
+   "emotion": "determined",
+   "speech_rate": "medium",
+   "pause_ms": 500
+  },
+  {
+   "speaker": "S2",
+   "text": "Thank you, Rajesh. Let me check the status of your account now.",
+   "kind": "turn",
+   "emotion": "neutral",
+   "speech_rate": "slow",
+   "pause_ms": 400
+  },
+  {
+   "speaker": "S1",
+   "text": "This is ridiculous, why hasn't anyone called me back yet?",
+   "kind": "turn",
+   "emotion": "impatient",
+   "speech_rate": "fast",
+   "pause_ms": 1200
+  },
+  {
+   "speaker": "S2",
+   "text": "I apologize for any inconvenience caused, Rajesh. We are working on resolving this issue as quickly as possible.",
+   "kind": "turn",
+   "emotion": "sympathetic",
+   "speech_rate": "medium",
+   "pause_ms": 700
+  },
+  {
+   "speaker": "S1",
+   "text": "Well, I need a solution soon. My clients are waiting for me to deliver projects.",
+   "kind": "turn",
+   "emotion": "concerned",
+   "speech_rate": "medium",
+   "pause_ms": 600
+  },
+  {
+   "speaker": "S2",
+   "text": "I understand, Rajesh. I will escalate this to our technical team and keep you updated. Thank you for your patience.",
+   "kind": "turn",
+   "emotion": "reassuring",
+   "speech_rate": "slow",
+   "pause_ms": 1000
+  }
+ ]
+}

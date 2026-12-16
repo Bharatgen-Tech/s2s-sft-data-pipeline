@@ -1,0 +1,72 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "text": "[calm, warm] Good evening, sir, this is Rahul from the insurance policy assistant line. How may I help you?"
+  },
+  {
+   "turn": 2,
+   "text": "[worried, nervous] Good evening. I've had sugar for some years now, {bc} so, uh, is my diabetes covered?"
+  },
+  {
+   "turn": 3,
+   "text": "[calm, warm] I'll check that for you, sir. May I have the last four digits of your policy number?"
+  },
+  {
+   "turn": 4,
+   "text": "[worried, nervous] Yes, eight three four six."
+  },
+  {
+   "turn": 5,
+   "text": "[warm, empathetic, soft] Thank you. Give me a minute, sir, let me check. {pause} Sorry for the wait, I have it now. [calm, serious] Diabetes you already had {bc} is covered only after forty-eight months of continuous cover. And for the first {cut}"
+  },
+  {
+   "turn": 6,
+   "text": "[exasperated, impatient] Hold on, forty-eight months? [irritated, frustrated, sharp tone] I have been paying premiums all this time!"
+  },
+  {
+   "turn": 7,
+   "text": "[warm, empathetic, soft] I understand, sir. [calm, serious] But the clause is clear, {bc} the forty-eight months apply as written, counted from the {cut}"
+  },
+  {
+   "turn": 8,
+   "text": "[angry, raised voice, clipped words] Excuse me, no, no. [angry, tense, sharp] Four years? That is not fair!"
+  },
+  {
+   "turn": 9,
+   "text": "[warm, empathetic, soft] I hear you, sir, and I'm sorry this is upsetting. [calm, reassuring] Let me tell you what you can do."
+  },
+  {
+   "turn": 10,
+   "text": "[still irritated, voice lowering] Fine. [irritated, frustrated, sharp tone] Tell me what I can do."
+  },
+  {
+   "turn": 11,
+   "text": "[calm, reassuring] The forty-eight months count from your first policy with us, {bc} so if you renew on time you keep the time already served. {bc} Renewing does not shorten it, though."
+  },
+  {
+   "turn": 12,
+   "text": "[calming down, resigned] Okay, okay. [disappointed, quiet, sighing] So I just keep renewing and wait."
+  },
+  {
+   "turn": 13,
+   "text": "[calm, warm] Yes, sir. Does that answer your question?"
+  },
+  {
+   "turn": 14,
+   "text": "[disappointed, quiet, sighing] Yes. So just to confirm, the waiting period is thirty-six months from my first policy, if I keep renewing."
+  },
+  {
+   "turn": 15,
+   "text": "[calm, warm] Just one small correction, sir: {bc} it is forty-eight months, not thirty-six, {bc: Forty-eight?} from your first policy. Anything else I can help with?"
+  },
+  {
+   "turn": 16,
+   "text": "[disappointed, quiet, sighing] Oh, okay, my mistake. No, that's all. Thank you."
+  },
+  {
+   "turn": 17,
+   "text": "[calm, warm] You're welcome, sir. Thank you for calling, and please do renew on time. Take care."
+  }
+ ]
+}
