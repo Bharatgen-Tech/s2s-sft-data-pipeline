@@ -1,6 +1,6 @@
 #!/bin/bash
 # Control machine: pull finished dialogues from both nodes in batches and move them to S3 (aws s3 mv deletes the staged copy only after upload).
-# Keeps a list of uploaded ids; stops when both nodes have scripts/DONE and nothing is left.
+# Then deletes the node's FLAC (timeline.json + script.json stay as done markers, so nothing is re-rendered). Keeps a list of uploaded ids; stops when both nodes have scripts/DONE and nothing is left.
 NODES=${NODES:-"10.20.238.24 10.20.235.133"}; R=${REMOTE_DIR:-/opt/dlami/nvme/dhruv.patil/bsd_full}
 L=${LOCAL_DIR:-/nvme/dhruv.patil_domains/bsd_full}; ST=$L/upload_stage; DST=${DST:-s3://bg-speech-data/admin/Daily_conv-Behaviour_SD}
 mkdir -p $ST; touch $L/uploaded.txt
@@ -13,7 +13,8 @@ while :; do
     if [ $n -gt 0 ]; then
       ssh -o BatchMode=yes $N "cd $R/audio && tar -cf - -T -" < $L/batch.txt | tar -C $ST -xf - \
         && aws s3 mv --recursive --only-show-errors $ST $DST/ && cat $L/batch.txt >> $L/uploaded.txt \
-        && echo "$(date +%F_%T) $N uploaded $n, total $(wc -l < $L/uploaded.txt)"
+        && echo "$(date +%F_%T) $N uploaded $n, total $(wc -l < $L/uploaded.txt)" \
+        && grep -E '^[0-9]{4}/[0-9]+$' $L/batch.txt | ssh -o BatchMode=yes $N "docker run --rm -i -v $R:/w python:3.12-slim sh -c 'cd /w/audio && xargs -I{} rm -f {}/dialogue_stereo.flac'"
     else
       ssh -o BatchMode=yes $N "test -f $R/scripts/DONE" && fin=$((fin+1))
     fi

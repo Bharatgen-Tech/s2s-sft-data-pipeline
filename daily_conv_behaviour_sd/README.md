@@ -41,7 +41,7 @@ Behavior-SD json -> plan.py -> gen3.py -> bsd_pipeline.py text -> bsd_pipeline.p
 | Timing and mix | `relayout.py` | Gaps of 0.15–0.9 s, about one barge-in a minute at most, and backchannels 8 dB below the listener's speech. |
 | Denoise | `denoise_full.py` | Stationary denoise on each channel. Nothing is added (no room tone). |
 | Save | `bsd_pipeline.py audio` | Writes `dialogue_stereo.flac` (16-bit), `timeline.json` and `script.json`. |
-| Upload | `upload_loop.sh` | Pulls finished dialogues from both nodes and runs `aws s3 mv` to `s3://bg-speech-data/admin/Daily_conv-Behaviour_SD/<id[:4]>/<id>/`. |
+| Upload | `upload_loop.sh` | Pulls finished dialogues from both nodes, then deletes the FLAC on the node (`timeline.json` and `script.json` stay as done markers). It runs `aws s3 mv` to `s3://bg-speech-data/admin/Daily_conv-Behaviour_SD/<id[:4]>/<id>/`. |
 
 Every stage watches the previous stage's output folder and skips work that is already done. Files are
 written atomically, so all stages run at once and any of them can be restarted at any time without losing
