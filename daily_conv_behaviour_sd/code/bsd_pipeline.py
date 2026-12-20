@@ -23,9 +23,12 @@ REGION_ACC = {"North": ["hindi", "dogri", "kashmiri", "maithili", "sindhi"], "Pu
               "Muslim": ["urdu", "hindi", "kashmiri"], "Christian/Goan": ["konkani", "malayalam", "other"], "Northeast": ["bodo", "bengali"]}
 LAUGH = re.compile(r"\[laugh\w*\]|</?laughter>|\(laugh\w*\)", re.I); VLOCK = threading.Lock(); vused = collections.Counter()
 def pick_voice(gender, region, avoid):
-    P = [v for v in PACE if v["g"] == gender and v["ds"] in ("SIES", "Svarah") and 2.45 <= v["wps"] <= 2.8 and v["id"] != avoid]
-    best = [v for v in P if v["acc"] in REGION_ACC.get(region, [])] or P
+    # natural pace 2.3-2.8 words/s (never faster than the approved demo voices); prefer the region's accents,
+    # but only voices not already used more than ~20% above the average, so no single voice dominates the set
+    P = [v for v in PACE if v["g"] == gender and v["ds"] in ("SIES", "Svarah") and 2.3 <= v["wps"] <= 2.8 and v["id"] != avoid]
     with VLOCK:
+        cap = 1.2 * sum(vused[v["id"]] for v in P) / len(P) + 5
+        best = [v for v in P if v["acc"] in REGION_ACC.get(region, []) and vused[v["id"]] <= cap] or P
         m = min(vused[v["id"]] for v in best); v = random.choice([v for v in best if vused[v["id"]] == m]); vused[v["id"]] += 1
     return v
 def make_script(g):
@@ -119,6 +122,10 @@ def loop(inputs, fn, workers, done_flag, assign=None):
 
 if a.mode == "text":
     PACE = json.load(open(a.pace)); os.makedirs(a.scripts, exist_ok=True)
+    for f in glob.glob(f"{a.scripts}/*.json"):  # count voices already given out, so the balance holds across restarts
+        try: vused.update(s["voice"] for s in json.load(open(f))["speakers"].values())
+        except Exception: pass
+    log("voice counts seeded from", sum(vused.values()), "speakers")
     loop(lambda: glob.glob(f"{a.gen}/*.json"), text_one, a.workers, f"{a.gen}/DONE")
     open(f"{a.scripts}/DONE", "w").close()
 else:
