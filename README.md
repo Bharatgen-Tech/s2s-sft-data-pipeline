@@ -225,6 +225,10 @@ sft/personas.py            builds the persona pool from Nemotron parquet files
 sft/common.py              config loading, LLM client, JSON parsing
 ```
 
+`daily_conv_behaviour_sd/` is a separate pipeline that converts Behavior-SD daily conversations into Indian English
+duplex dialogues (plan, rewrite, backchannels, emotions, Drama 3 speech, barge-ins), with a two-node setup guide.
+See [daily_conv_behaviour_sd/README.md](daily_conv_behaviour_sd/README.md).
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
