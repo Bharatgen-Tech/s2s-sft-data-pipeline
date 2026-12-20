@@ -1,14 +1,41 @@
 """Render dialogues with Fish Audio Drama 3 (served by vllm-omni on :8020): per-persona cloned voice from a LONG same-speaker Svarah reference (<=28 s),
 per-turn emotion as a bracketed direction in the text, all turns of all dialogues sent concurrently. Writes turns/*.wav (24 kHz) + timeline.json for reassemble.py.
 Usage: python drama3_render.py <dialogue_dir> <out_dir> [--ids 1,2] [--workers 24] [--url http://127.0.0.1:8020]   then: python reassemble.py <out_dir> <out_dir>_v2"""
-import sys, os, json, glob, base64, hashlib, argparse, time, urllib.request, io, numpy as np, soundfile as sf
+import sys, os, json, glob, base64, hashlib, argparse, time, urllib.request, urllib.error, io, numpy as np, soundfile as sf
 from math import gcd
 from scipy.signal import resample_poly
 from concurrent.futures import ThreadPoolExecutor
 D = "/fsx/speech_data/team_folders/dhruv.patil/insurance_gen"; A = "/fsx/speech_data/DATA2/svarah/svarah/english/test/audios/"
 ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--ids", default=""); ap.add_argument("--workers", type=int, default=24)
 ap.add_argument("--agent-voice", default="", help="voice_id from voice_registry.jsonl used for S2 (the agent) in EVERY dialogue"); ap.add_argument("--customer-voice", default="", help="voice_id from voice_registry.jsonl used for S1 (the customer) in EVERY dialogue"); ap.add_argument("--voice-registry", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_registry.jsonl"))
-ap.add_argument("--url", default="http://127.0.0.1:8020"); ap.add_argument("--max-ref-s", type=float, default=28.0); ap.add_argument("--shard", default="0/1", help="i/n: render only dialogues with index %% n == i"); ap.add_argument("--redo", action="store_true", help="re-render dialogues that already have a timeline.json"); ap.add_argument("--chunk-words", type=int, default=50, help="split turns into chunks of <= N words (server caps one generation at ~23 s)"); ap.add_argument("--chunk-gap", type=float, default=0.18); ap.add_argument("--edge-keep", type=float, default=0.08, help="trim silence at the start/end of every generated piece to this many seconds (-1 = off); the dead air at the end of each turn was ~0.45 s and added to pause_ms"); ap.add_argument("--inline-tags", action="store_true", help="treat [emotion] in the text as emotion directions (for the linguist dialogues). OFF by default: in maths/code text, square brackets are not tags"); ap.add_argument("--no-norm", action="store_true", help="send raw text (no spoken-form normalisation)"); ap.add_argument("--pool", default=f"{D}/voice_pool.jsonl"); ap.add_argument("--accent", default="with a clear Indian English accent", help="accent phrase added to every directed turn ( '' = off)"); ap.add_argument("--lexicon", default=f"{D}/pron_lexicon.json"); ap.add_argument("--min-wps", type=float, default=1.9); ap.add_argument("--ref-pause", type=float, default=0.3); ap.add_argument("--ref-keep", type=float, default=0.2); ap.add_argument("--out-pause", type=float, default=0.45); ap.add_argument("--out-keep", type=float, default=0.28); a = ap.parse_args()
+ap.add_argument("--url", default="http://127.0.0.1:8020"); ap.add_argument("--max-ref-s", type=float, default=28.0); ap.add_argument("--shard", default="0/1", help="i/n: render only dialogues with index %% n == i"); ap.add_argument("--redo", action="store_true", help="re-render dialogues that already have a timeline.json"); ap.add_argument("--chunk-words", type=int, default=50, help="split turns into chunks of <= N words (server caps one generation at ~23 s)"); ap.add_argument("--chunk-gap", type=float, default=0.18); ap.add_argument("--edge-keep", type=float, default=0.08, help="trim silence at the start/end of every generated piece to this many seconds (-1 = off); the dead air at the end of each turn was ~0.45 s and added to pause_ms"); ap.add_argument("--inline-tags", action="store_true", help="treat [emotion] in the text as emotion directions (for the linguist dialogues). OFF by default: in maths/code text, square brackets are not tags"); ap.add_argument("--no-norm", action="store_true", help="send raw text (no spoken-form normalisation)"); ap.add_argument("--pool", default=f"{D}/voice_pool.jsonl"); ap.add_argument("--accent", default="with a clear Indian English accent", help="accent phrase added to every directed turn ( '' = off)"); ap.add_argument("--lexicon", default=f"{D}/pron_lexicon.json"); ap.add_argument("--min-wps", type=float, default=1.9); ap.add_argument("--ref-pause", type=float, default=0.3); ap.add_argument("--ref-keep", type=float, default=0.2); ap.add_argument("--out-pause", type=float, default=0.45); ap.add_argument("--out-keep", type=float, default=0.28); ap.add_argument("--url-file", default="", help="file with Drama 3 server URLs (one per line); re-read every 60 s, each request goes to the least busy live server, so servers can be added/removed while running"); ap.add_argument("--per-server", type=int, default=48, help="with --url-file: requests in flight per server, summed over --procs processes"); ap.add_argument("--procs", type=int, default=1, help="with --url-file: how many renderer processes share the servers"); a = ap.parse_args()
+import threading
+_UL = threading.Lock(); _UC = threading.Condition(_UL); URLS = [a.url]; LOAD = {}; DOWN = {}; _UT = [0.0]; INF = [0]
+def _read_urls():
+    try: return [x.strip().rstrip("/") for l in open(a.url_file) for x in l.split("#")[0].split(",") if x.strip()]
+    except Exception: return []
+def _refresh():
+    if not a.url_file or time.time() - _UT[0] < 60: return
+    _UT[0] = time.time(); new = _read_urls()
+    if new and new != URLS:
+        print(f"[servers] {len(URLS)} -> {len(new)}", flush=True); URLS[:] = new; _UC.notify_all()
+def _cap(): return max(1, a.per_server * len(URLS) // max(1, a.procs))
+def acquire():
+    """wait for a free slot (capacity follows the number of servers), then take the least busy live server"""
+    with _UC:
+        while True:
+            _refresh()
+            live = [u for u in URLS if DOWN.get(u, 0) < time.time()] or URLS
+            if INF[0] < _cap(): break
+            _UC.wait(5)
+        u = min(live, key=lambda x: LOAD.get(x, 0)); LOAD[u] = LOAD.get(u, 0) + 1; INF[0] += 1; return u
+def release(u, bad=False):
+    with _UC:
+        LOAD[u] = LOAD.get(u, 1) - 1; INF[0] -= 1
+        if bad: DOWN[u] = time.time() + 60
+        _UC.notify()
+if a.url_file:
+    _UT[0] = 0; URLS[:] = _read_urls() or [a.url]; print(f"[servers] {len(URLS)} from {a.url_file}", flush=True)
 DIRECT = {"calm": "calm, reassuring", "reassuring": "calm, reassuring", "serious": "serious, firm", "assertive": "serious, firm", "determined": "serious, firm", "tense": "serious, tense", "analytical": "serious, measured",
           "angry": "angry, frustrated", "impatient": "impatient, annoyed", "frustrated": "frustrated", "annoyed": "annoyed", "concerned": "worried, concerned", "worried": "worried, concerned", "sympathetic": "warm, sympathetic",
           "sad": "sad, upset", "embarrassed": "embarrassed, hesitant", "happy": "happy", "grateful": "warm, grateful", "amused": "amused", "excited": "excited", "proud": "proud", "confused": "confused", "curious": "curious", "satisfied": "satisfied, content", "empathetic": "warm, empathetic", "relieved": "relieved", "anxious": "anxious, worried", "surprised": "surprised"}
@@ -137,8 +164,13 @@ def post(text, j, sp):
     body = json.dumps({"model": "fishaudio/drama-3", "input": text, "voice": "default", "ref_audio": j["b64"][sp][0], "ref_text": j["b64"][sp][1], "response_format": "wav", "max_new_tokens": 1000}).encode()
     err = None; best = None
     for t in range(QC_TRIES):
-        try: w = trim_edges(tighten(to24(urllib.request.urlopen(urllib.request.Request(a.url + "/v1/audio/speech", body, {"Content-Type": "application/json"}), timeout=900).read()), 24000, a.out_pause, a.out_keep), 24000, a.edge_keep)
-        except Exception as e: err = e; time.sleep(2); continue
+        u = acquire(); bad = False
+        try: raw = urllib.request.urlopen(urllib.request.Request(u + "/v1/audio/speech", body, {"Content-Type": "application/json"}), timeout=900).read()
+        except Exception as e:
+            err = e; bad = isinstance(e, (ConnectionError, OSError)) and not isinstance(e, urllib.error.HTTPError); release(u, bad); time.sleep(2); continue
+        release(u)
+        try: w = trim_edges(tighten(to24(raw), 24000, a.out_pause, a.out_keep), 24000, a.edge_keep)
+        except Exception as e: err = e; continue
         ok, r = _qc(text, w)
         if ok: return w
         sc = abs(math.log(r / 2.9)) if r > 0 else 9.0
@@ -169,7 +201,7 @@ def plan(item):
 items = [(j, i, u) for j in jobs for i, u in enumerate(j["r"]["utterances"])]; T = time.time()
 plans = [plan(it) for it in items]; flat = [c for ch, _ in plans for c in ch]
 def run_chunk(c): return post(c[2], c[0], c[1])
-with ThreadPoolExecutor(a.workers) as ex: audio = list(ex.map(run_chunk, flat))
+with ThreadPoolExecutor(max(a.workers, 4096) if a.url_file else a.workers) as ex: audio = list(ex.map(run_chunk, flat))
 res = []; q = 0; gap = np.zeros(int(a.chunk_gap * 24000), np.float32)
 for ch, sent in plans:
     parts = audio[q:q + len(ch)]; q += len(ch); w = parts[0] if len(parts) == 1 else np.concatenate([x for p in parts for x in (p, gap)][:-1]); res.append((level(w), sent))

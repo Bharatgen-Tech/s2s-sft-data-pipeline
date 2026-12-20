@@ -1,0 +1,56 @@
+{
+ "nonword": [
+  [
+   "relaxed",
+   "Mm-hmm."
+  ],
+  [
+   "calm",
+   "Mm."
+  ],
+  [
+   "relaxed",
+   "Uh-huh."
+  ],
+  [
+   "curious",
+   "Mm-hmm?"
+  ]
+ ],
+ "words": [
+  [
+   "relaxed",
+   "Okay."
+  ],
+  [
+   "calm",
+   "Right."
+  ],
+  [
+   "relaxed",
+   "Yeah."
+  ],
+  [
+   "curious",
+   "I see."
+  ]
+ ],
+ "reactions": [
+  [
+   "surprised",
+   "Oh."
+  ],
+  [
+   "hopeful",
+   "Oh, okay."
+  ],
+  [
+   "relaxed",
+   "Got it."
+  ],
+  [
+   "excited",
+   "Ah, makes sense."
+  ]
+ ]
+}

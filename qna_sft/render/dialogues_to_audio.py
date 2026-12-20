@@ -12,6 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument("indir", nargs="?"); ap.add_argument("outdir", nargs="?"); ap.add_argument("--variants", type=int, default=1, help="render every dialogue N times (name__v1 .. name__vN), each with a different agent+customer voice pair taken from the --agent-voice/--customer-voice pools"); ap.add_argument("--agent-voice", default="", help="voice_id used for the AGENT (S2); several separated by commas = a pool (each dialogue gets one of them); see --list-voices"); ap.add_argument("--customer-voice", default="", help="voice_id used for the CUSTOMER (S1) in every dialogue"); ap.add_argument("--list-voices", nargs="?", const="", default=None, metavar="FILTER", help="print the voice ids (optionally only rows containing FILTER, e.g. female, Svarah, tamil) and exit"); ap.add_argument("--voice-registry", default=f"{H}/voice_registry.jsonl"); ap.add_argument("--servers", default="auto", help="auto = every live dhruv-d3-<gpu> container on this node; docker:0,1,..; url:http://127.0.0.1:8020[,..] (needs --python)")
 ap.add_argument("--python", default="/nvme/dhruv_gen/venv/bin/python"); ap.add_argument("--pool", default=f"{H}/voice_pool_new.jsonl"); ap.add_argument("--personas", default=""); ap.add_argument("--workers", type=int, default=64); ap.add_argument("--base-port", type=int, default=8020)
 ap.add_argument("--assemble-procs", type=int, default=8); ap.add_argument("--out-pause", default="0.18"); ap.add_argument("--out-keep", default="0.12"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--overwrite", action="store_true"); ap.add_argument("--keep-work", action="store_true"); ap.add_argument("--work", default="")
+ap.add_argument("--procs", type=int, default=8, help="with --servers file:<list>: renderer processes sharing all servers (load follows the live list)"); ap.add_argument("--per-server", type=int, default=48)
 a = ap.parse_args()
 REG = {x["voice_id"]: x for x in (json.loads(l) for l in open(a.voice_registry))} if os.path.exists(a.voice_registry) else {}
 if a.list_voices is not None:
@@ -42,6 +43,7 @@ def servers():
         g = live_gpus()
         if not g: sys.exit("no live Drama 3 servers (containers dhruv-d3-<gpu>): start them first with  bash run_node.sh serve")
         kind, val = "docker", ",".join(map(str, g))
+    if kind == "file": return [([a.python], "FILE:" + val) for _ in range(a.procs)]
     if kind == "docker": return [(["docker", "exec", "-e", "HOME=/tmp", "--user", f"{os.getuid()}:{os.getgid()}", f"dhruv-d3-{g}", a.python], f"http://127.0.0.1:{a.base_port + int(g)}") for g in val.split(",")]
     return [([a.python], u) for u in val.split(",")]
 # 1. collect dialogue files
@@ -97,7 +99,7 @@ for sid, v in smap.items():                       # variants: give every copy it
     if nm in VAR:
         b, i = VAR[nm]; ag, cu = PAIRS[b][(i - 1) % len(PAIRS[b])]; f = f"{work}/src/{sid}.json"; r_ = json.load(open(f)); r_["fixed_voices"] = {"S2": ag, "S1": cu}; json.dump(r_, open(f, "w"), ensure_ascii=False, indent=1)
 # 3. render on all servers (each takes its share of the dialogues)
-ps = [subprocess.Popen(cmd + ["-I", f"{H}/drama3_render.py", f"{work}/src", f"{work}/audio", "--url", url, "--shard", f"{i}/{len(SV)}", "--workers", str(a.workers), "--pool", a.pool, "--inline-tags"] + (["--agent-voice", a.agent_voice] if a.agent_voice else []) + (["--customer-voice", a.customer_voice] if a.customer_voice else []) + (["--accent", os.environ["D3_ACCENT"]] if "D3_ACCENT" in os.environ else []) + ["--voice-registry", a.voice_registry,  "--out-pause", a.out_pause, "--out-keep", a.out_keep],
+ps = [subprocess.Popen(cmd + ["-I", f"{H}/drama3_render.py", f"{work}/src", f"{work}/audio", *(["--url-file", url[5:], "--per-server", str(a.per_server), "--procs", str(len(SV))] if url.startswith("FILE:") else ["--url", url]), "--shard", f"{i}/{len(SV)}", "--workers", str(a.workers), "--pool", a.pool, "--inline-tags"] + (["--agent-voice", a.agent_voice] if a.agent_voice else []) + (["--customer-voice", a.customer_voice] if a.customer_voice else []) + (["--accent", os.environ["D3_ACCENT"]] if "D3_ACCENT" in os.environ else []) + ["--voice-registry", a.voice_registry,  "--out-pause", a.out_pause, "--out-keep", a.out_keep],
                      stdout=open(f"{work}/render_{i}.log", "w"), stderr=subprocess.STDOUT) for i, (cmd, url) in enumerate(SV)]
 if [p.wait() for p in ps] != [0] * len(ps): sys.exit(f"the renderer failed, see {work}/render_*.log (kept)")
 # 4. assemble stereo + mono (overlaps, backchannels, pauses) in parallel

@@ -8,6 +8,9 @@ Every sample is a stereo conversation (user on the left channel, agent on the ri
 backchannels. It comes with the agent's **text role prompt**, a **voice prompt** clip of the agent's voice,
 a word-level timeline and full metadata.
 
+**Q&A / reasoning SFT data** (teacher answers a student's question, thinking kept in metadata) has its own pipeline in [`qna_sft/`](qna_sft/README.md):
+it covers text generation at scale on many gpt-oss GPUs and the parallel Drama 3 audio render on the GPU nodes (output: `s3://bg-speech-data/admin/Text-QnA/`).
+
 ```
  seed            text                                   audio                         package
  (code)   ->     (LLM)                           ->     (TTS)                  ->     (code)

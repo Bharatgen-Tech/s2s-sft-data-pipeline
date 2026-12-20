@@ -632,6 +632,7 @@ def split_formulas(u, r, maxn=6):
             sp = formula_span(sx) if n < maxn else None
             if not sp: pend = (pend + " " + sx).strip(); continue
             w = sx.split(); a, b = sp; lead = " ".join(w[:a]); fm = " ".join(w[a:b]); tail = " ".join(w[b:])
+            if len(lead.split()) <= 3 and not re.search(r"[.!?;,]$", lead): fm = (lead + " " + fm).strip(); lead = ""      # 'Handbag equals ...' / 'Total: x plus ...' stay one piece (the subject is never cut off)
             if (pend + " " + lead).strip(): emit(tag, (pend + " " + lead).strip(), r.choice([350, 450, 550])); pend = ""
             out.append(dict(u, text=f"{r.choice(bank)} {fm}", pause_ms=r.choice([500, 650, 800]))); n += 1
             pend = tail; 
@@ -639,6 +640,125 @@ def split_formulas(u, r, maxn=6):
     if pend: emit(segs_[-1][0] if segs_ else "", pend, u.get("pause_ms", 300))
     elif out: out[-1]["pause_ms"] = u.get("pause_ms", 300)
     return out if n else [u]
+# ---- end-of-answer check-in: ~60% of answers ended with the same "Does that make sense?"; vary it, drop it in some, and let the student answer it
+CHECK_VARIANTS = ["Does that make sense?", "Does that help?", "Is that clear?", "Make sense?", "Does that answer it?", "Is that okay?", "Clear so far?", "Does that work for you?"]
+CHECK_REPLIES = [("relaxed", "Yes."), ("relaxed", "Yeah."), ("happy", "Yes, thank you."), ("satisfied", "Yeah, that makes sense."), ("happy", "Got it, thanks."),
+                 ("relaxed", "Yes, it does."), ("calm", "Mm-hmm, yes."), ("happy", "Yeah, thanks a lot."), ("satisfied", "Okay, yes, clear now."), ("relaxed", "Yeah, I get it."),
+                 ("happy", "Yes, that helps."), ("hopeful", "I think so, yes."), ("relaxed", "Okay, got it."), ("satisfied", "Right, makes sense.")]
+_CKRX = re.compile(r"\s*(?:\[[^\]]+\]\s*)*(?:so,?\s*|and\s*)?(?:" + CHECKIN + r"|does (?:that|this) (?:work for you|capture what you (?:were|are) (?:aiming|looking) for|answer (?:it|your question)|cover it)\?|(?:is that|that) okay\?|(?:you know|right)\?)\s*$", re.I)
+def vary_checkin(utts, rid, p_keep=0.55, p_reply=1.0):
+    """last teacher piece ending in a check-in question: drop it (45%) or reword it, and always add a short student reply after a 0.3-0.8 s gap"""
+    if not utts or utts[-1]["speaker"] != "S2": return utts
+    m = _CKRX.search(utts[-1]["text"])
+    if not m: return utts
+    r = _rnd.Random(int(hashlib.md5(("ck" + rid).encode()).hexdigest(), 16)); last = utts[-1]; head = last["text"][:m.start()].rstrip()
+    bare_head = re.sub(r"\[[^\]]*\]\s*", "", head).strip()
+    if r.random() >= p_keep:                                                             # no check-in
+        return utts[:-1] + ([dict(last, text=head)] if bare_head else [])
+    tag = re.findall(r"\[[^\]]+\]", last["text"]); q = r.choice(CHECK_VARIANTS)
+    new_last = dict(last, text=(head + " " + q).strip() if bare_head else ((tag[-1] + " ") if tag else "") + q, pause_ms=r.randint(300, 800))
+    out = utts[:-1] + [new_last]
+    if r.random() < p_reply:
+        t, rep = r.choice(CHECK_REPLIES); out.append(dict(speaker="S1", role="user", text=f"[{t}] {rep}", emotion="neutral", kind="turn", pause_ms=300))
+    return out
+# ---- "Good question." opened ~22% of answers: keep it in some, drop it in some, swap it in others (assistant openers never use Hmm / Actually / Alright)
+OPENERS = ["Okay.", "Sure.", "Right, okay.", "Interesting question.", "That's a nice one.", "Ah, I see.", "Okay, so.", "Nice question.", "Sure, let's see."]
+_GQ = re.compile(r"^((?:\[[^\]]+\]\s*)*)((?:uh|um|umm),?\s+)?good question[.,!]?\s*", re.I)
+def vary_opener(utts, rid, p_keep=0.25, p_drop=0.4):
+    for k, u in enumerate(utts):
+        if u["speaker"] != "S2": continue
+        m = _GQ.match(u["text"])
+        if not m: return utts
+        r = _rnd.Random(int(hashlib.md5(("op" + rid).encode()).hexdigest(), 16)); x = r.random()
+        if x < p_keep: return utts
+        rest = u["text"][m.end():].strip(); rest = rest[:1].upper() + rest[1:]
+        new = rest if x < p_keep + p_drop else (r.choice(OPENERS) + " " + rest).strip()
+        if not re.sub(r"\[[^\]]*\]\s*", "", new).strip(): return utts[:k] + utts[k + 1:]          # the piece was only "Good question."
+        return utts[:k] + [dict(u, text=(m.group(1) + new).strip())] + utts[k + 1:]
+    return utts
+def dedupe_cue(utts):
+    """'Well.' then 'Well, the tripod ...': the word of a short cue is not repeated at the start of the next teacher piece"""
+    B = lambda t: re.sub(r"\[[^\]]*\]\s*", "", t).strip()
+    for k in range(len(utts) - 1):
+        a_, b_ = utts[k], utts[k + 1]
+        if a_["speaker"] == b_["speaker"] == "S2" and 0 < len(B(a_["text"]).split()) <= 3:
+            last = re.sub(r"[^\w]", "", B(a_["text"]).split()[-1]).lower()
+            m = re.match(r"^((?:\[[^\]]+\]\s*)*)(\w+)[,.]?\s+(.*)$", b_["text"], re.S)
+            if m and last and m.group(2).lower() == last:
+                rest = m.group(3); utts = utts[:k + 1] + [dict(b_, text=(m.group(1) + rest[:1].upper() + rest[1:]).strip())] + utts[k + 2:]
+    return utts
+# ---- dollars -> rupees (Indian setting), the same in the question and the answer; left alone when the row is about another currency or a conversion
+_OTHER_CUR = re.compile(r"(?i)\b(euros?|pounds? sterling|yen|yuan|pesos?|francs?|rupees?|paise|exchange rate|convert\w*|currenc\w+|canadian|australian|hong kong|singapore|u ?s dollars?|american dollars?|dollar sign|dollar store)\b")
+def to_rupees(utts):
+    if not any(re.search(r"(?i)\b(dollars?|cents?)\b", u["text"]) for u in utts): return utts
+    if any(_OTHER_CUR.search(u["text"]) for u in utts): return utts
+    def f(t):
+        for a_, b_ in ((r"\bdollars\b", "rupees"), (r"\bdollar\b", "rupee"), (r"(?<!per )\bcents\b", "paise"), (r"(?<!per )\bcent\b", "paisa")):
+            t = re.sub(a_, lambda m, b_=b_: b_.capitalize() if m.group(0)[0].isupper() else b_, t, flags=re.I)
+        return t
+    return [dict(u, text=f(u["text"])) for u in utts]
+# ---- long thinking: besides the 1-3 word cue, some answers open with a longer holding phrase, and the silence after it grows with the thinking length
+HOLD = ["Give me a second.", "Give me a moment.", "One moment, let me think this through.", "Let me work this out.", "Okay, let me think about this for a second.",
+        "Just a second, let me check.", "Let me think this through.", "Okay, give me a moment.", "That's a big one, let me think.", "Let me work through this."]
+def vary_hold(utts, rid, thinking_words):
+    """thinking >= 500 words: 40-70% of rows get a holding phrase (replacing the short cue if there was one); silence after it 0.6-1.6 s, longer for longer thinking"""
+    if thinking_words < 500 or len(utts) < 2 or utts[0]["speaker"] != "S1": return utts
+    r = _rnd.Random(int(hashlib.md5(("hold" + rid).encode()).hexdigest(), 16)); p = 0.4 + 0.3 * min(1.0, (thinking_words - 500) / 1500)
+    if r.random() >= p: return utts
+    f = min(1.0, (thinking_words - 500) / 2000); tag = r.choice(["calm", "relaxed", "soft tone", "curious"])
+    hold = dict(speaker="S2", role="assistant", text=f"[{tag}] {r.choice(HOLD)}", emotion="neutral", kind="turn", pause_ms=int(r.uniform(600, 900) + 700 * f))
+    rest = utts[1:]
+    if rest and rest[0]["speaker"] == "S2" and re.sub(r"\[[^\]]*\]\s*", "", rest[0]["text"]).strip() in SHORT_CUES: rest = rest[1:]     # the hold phrase replaces the short cue
+    return [utts[0], hold] + rest
+# ---- check-ins and 'Good question.' in the MIDDLE of an answer (older rows): a check-in is removed (55%) or answered by the student
+#      (the piece is split there: teacher asks, student replies, teacher goes on); a mid-answer 'Good question.' is removed
+_CKSENT = re.compile(r"(?i)^(?:(?:so|and|okay|uh|um|umm),?\s*)?(?:" + CHECKIN + r"|does (?:that|this) help\?|is (?:that|this) clear\?|(?:does that )?make sense\?)$")
+_GQSENT = re.compile(r"(?i)^(?:(?:uh|um|umm),?\s+)?good question[.!]?$")
+def _sents(t):
+    """'[calm] A. [soft tone] B?' -> [(active tags, sentence)], tags carried forward"""
+    out = []; cur = ""
+    for tg, body in re.findall(r"((?:\[[^\]]+\]\s*)*)([^\[]*)", t):
+        if tg.strip(): cur = "".join(re.findall(r"\[[^\]]+\]", tg))
+        body = re.sub(r"(?i),?\s+(?:(?:uh|um|umm|so|and),?\s+)?((?:does (?:that|this) (?:all )?make sense|does (?:that|this) help|is (?:that|this) clear)\?)", lambda m: ". " + m.group(1)[:1].upper() + m.group(1)[1:], body)   # '..., um does that make sense?' -> own sentence
+        for x in re.split(r"(?<=[.!?])\s+", body.strip()):
+            if x.strip(): out.append((cur, x.strip()))
+    return out
+def _join(ss):
+    out = ""; cur = None
+    for tg, x in ss: out += ((" " + tg + " ") if tg != cur and tg else " ") + x; cur = tg
+    return re.sub(r"\s+", " ", out).strip()
+def fix_mid_checkins(utts, rid):
+    r = _rnd.Random(int(hashlib.md5(("mid" + rid).encode()).hexdigest(), 16)); out = []; first_s2 = next((k for k, u in enumerate(utts) if u["speaker"] == "S2"), -1); last = len(utts) - 1
+    for k, u in enumerate(utts):
+        if u["speaker"] != "S2": out.append(u); continue
+        ss = _sents(u["text"]); keep = []; changed = False
+        for j, (tg, x) in enumerate(ss):
+            final = k == last and j == len(ss) - 1                                   # the very last sentence: vary_checkin handles it
+            if k != first_s2 and _GQSENT.match(x): changed = True; continue
+            if k != first_s2 and re.match(r"(?i)^(?:(?:uh|um|umm),?\s+)?good question,\s+\S", x): x = re.sub(r"(?i)^(?:(?:uh|um|umm),?\s+)?good question,\s+", "", x); x = x[:1].upper() + x[1:]; changed = True
+            if _CKSENT.match(x) and not final:
+                changed = True
+                if r.random() < 0.55: continue                                       # dropped
+                keep.append((tg, x)); out.append(dict(u, text=_join(keep), pause_ms=r.randint(300, 700))); keep = []
+                t_, rep = r.choice(CHECK_REPLIES); out.append(dict(speaker="S1", role="user", text=f"[{t_}] {rep}", emotion="neutral", kind="turn", pause_ms=r.randint(350, 700)))
+                continue
+            if changed and keep == [] and x[:1].islower(): x = x[:1].upper() + x[1:]
+            keep.append((tg, x))
+        if not changed: out.append(u)
+        elif keep: out.append(dict(u, text=_join(keep)))
+        elif out and out[-1]["speaker"] == "S2": out[-1] = dict(out[-1], pause_ms=u.get("pause_ms", 300))
+    return out
+def merge_stub_pieces(utts):
+    """a 1-3 word piece of the same speaker that does not end a sentence ('Handbag', 'Total:') is joined to the next piece; used for rows made before the formula fix too"""
+    out = []; i = 0
+    while i < len(utts):
+        u = utts[i]; bare = re.sub(r"\[[^\]]*\]\s*", "", u["text"]).strip()
+        if (i + 1 < len(utts) and utts[i + 1]["speaker"] == u["speaker"] and u.get("kind", "turn") == "turn" and utts[i + 1].get("kind", "turn") == "turn"
+                and 0 < len(bare.split()) <= 3 and not re.search(r"[.!?,]$", bare)):
+            nx = utts[i + 1]; m = re.match(r"\s*((?:\[[^\]]+\])*)\s*(.*)", nx["text"], re.S)
+            utts = utts[:i + 1] + [dict(nx, text=(m.group(1) + " " + (bare[:-1] + "," if bare.endswith(":") else bare) + " " + m.group(2)).strip())] + utts[i + 2:]; i += 1; continue
+        out.append(u); i += 1
+    return out
 def sent_split(t): return [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"(])", t.strip()) if x]
 def add_formula_pieces(utts, rid):
     r = _rnd.Random(int(hashlib.md5(("fm" + rid).encode()).hexdigest(), 16)); out = []
@@ -686,7 +806,8 @@ def process(item):
     if not qss or not ass2: rec.update(status="excluded", reason="empty_after_normalization"); return rec, files
     qt = smooth_tags(tag_sents("user asking the assistant", qss, QTAG, QBANK), QBANK); at = smooth_tags(tag_sents("assistant answering", ass2, ATAG, ABANK), ABANK)
     utts, cue = build_utts(rid, insert(qss, qt, "every"), insert(ass2, at, a.density), len(think.split()))
-    if a.formula_pieces: utts = add_formula_pieces(utts, rid)
+    if a.formula_pieces: utts = merge_stub_pieces(add_formula_pieces(utts, rid))
+    utts = to_rupees(dedupe_cue(vary_opener(vary_checkin(fix_mid_checkins(utts, rid), rid), rid)))
     fin = dict(id=rid, density=a.density, thinking_words=len(think.split()), thinking_cue=cue, fillers_plan=dict(question=[x for x, _ in q_slots], answer=[x for x, _ in a_slots]), utterances=utts)
     files["4_final_input.json"] = fin; rec.update(question_status=qst, answer_status=ast, sentences=len(ass2), tags_used=len(set(at))); return rec, files
 # ---------------------------------------------------------------- source reading
