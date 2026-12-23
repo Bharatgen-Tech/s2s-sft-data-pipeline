@@ -163,7 +163,7 @@ def main():
                     return
                 th = threading.Thread(target=slot_loop, args=(url, k), daemon=True)
                 th.start(); alive[url].append(th); threads.append(th)
-                time.sleep(0.5)                       # spread the starts: each piece reads its part's metadata
+                time.sleep(0.1)                       # spread the starts: each piece reads its part's metadata
 
     top_up()
     last = 0
