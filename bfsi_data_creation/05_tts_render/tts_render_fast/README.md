@@ -19,6 +19,29 @@ wait.
 
 `README_tts_render.md` describes the render itself: voices, tags, takes, prosody rules and the files it writes.
 
+## The three render folders
+
+| Folder | What it is |
+|---|---|
+| `05_tts_render/` | The original dialogue-to-audio scripts (`insurance_gen`). The BFSI render was built from them. |
+| `05_tts_render/tts_render_priti/` | Priti's BFSI render (22 Dec 2026 release), **exactly as in her folder**, including `original/` (the `insurance_gen` scripts she started from). Only the node IP is replaced, for this public copy (8 lines: `in_container.sh` and `original/dialogue_tts.sh` now need `NODE=<ip>`). Not included: `_archive/` (her older versions) and `refs_cache/` (an empty cache filled at run time). |
+| `05_tts_render/tts_render_fast/` | This folder: her render, with only the Whisper calls of `choose_takes.py` and `comma_rule.py` changed, plus the speed-up pieces. `diff -r tts_render_priti tts_render_fast` shows every change. |
+
+Requirements: `requirements_fast.txt` lists all three environments (Drama 3 and render, Praat, Whisper service) with
+the versions used. `requirements.txt` is the original render's list (openai-whisper on the CPU).
+
+## Data the render reads (not in this repository)
+
+- **Voices and reference audio**: `dialogues_to_audio.py` reads `voice_registry.jsonl` and `voice_pool_new.jsonl`,
+  and `drama3_render.py` reads `ref_bank_spont.json`, `pron_lexicon.json`, `voice_pool.jsonl` and the reference clips
+  in `drama3_refs_tight/`. They come from `DATA` at the top of `dialogues_to_audio.py` (the `insurance_gen` folder on
+  the shared disk). The two registries are also in `05_tts_render/`.
+- **Voice ratings** for the job prep: `sies_voice_reviews.csv` (BFSI voice reviews, 142 voices). A copy is in this
+  folder. `prep_render_test.py` and `make_samples.py` read it from the BFSI release folder (`B` at their top).
+- **openai-whisper model folder** (`results/pause_check_2026-12-21/_whisper`): only for the original CPU path, when
+  `WHISPER_URL` is unset.
+- **Loudness per emotion**: `loudness_by_emotion.json` is in this folder.
+
 ## Results (one node, 8x H100 80 GB, 24 Dec 2026)
 
 | Setup | Audio h per wall h, per node |
@@ -208,7 +231,8 @@ call is tried once more on another server.
 | `fish_omni_bfsi.yaml` | new: Drama 3 config |
 | `prep_render_test.py`, `run_render_test.sh` | new: test job prep, and the all-at-once test runner used for the benchmarks |
 | `make_fast_copy.py` | rebuilds this folder from the original: copies it and applies only the two Whisper edits, checking each edit matches exactly once |
-| `in_container.sh`, `dialogues_to_audio.py` | node address replaced by a setting or a placeholder for this public copy |
+| `in_container.sh`, `dialogues_to_audio.py` | node address replaced by a setting or a placeholder for this public copy (as in `tts_render_priti/`) |
+| `requirements_fast.txt`, `sies_voice_reviews.csv` | new: requirements of this path, and a copy of the voice ratings |
 
 ## Planned, not built yet
 

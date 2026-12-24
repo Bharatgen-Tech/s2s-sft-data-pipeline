@@ -1,0 +1,143 @@
+voice_id,dataset,gender,accent,rating,best_for,perceived_age,tags,notes,sound_alike_group,nearest_voice,similarity,updated
+sies_F390,SIES,female,kannada,usable,either,18-30,read-out,,,sies_M654,0.51,2026-12-19 16:55:32
+sies_F1924,SIES,female,malayalam,reject,agent,18-30,creaky,,1,sies_F769,0.62,2026-12-19 16:56:07
+sies_F769,SIES,female,marathi,reject,,18-30,creaky,,1,sies_F1924,0.62,2026-12-19 20:51:11
+sies_F53,SIES,female,telugu,good,either,18-30,,,2,sies_F2098,0.59,2026-12-19 16:57:15
+sies_F2098,SIES,female,malayalam,usable,either,18-30,accent,,2,sies_F53,0.59,2026-12-19 16:57:58
+sies_F394,SIES,female,urdu,usable,either,18-30,,the volume increased abruptly in the middle of the clip.,,sies_F83,0.53,2026-12-19 16:58:47
+sies_F1197,SIES,female,other,reject,,,,low volume,,sies_F1934,0.55,2026-12-19 16:59:22
+sies_F1374,SIES,female,marathi,reject,,,slow,,,sies_F2123,0.53,2026-12-19 16:59:43
+sies_F1736,SIES,female,hindi,good,either,18-30,,There is some background noise but the speaker's audio is clear.,3,sies_F750,0.51,2026-12-19 17:00:36
+sies_F750,SIES,female,hindi,good,agent,18-30,,,3,sies_F1736,0.51,2026-12-19 17:01:05
+sies_F780,SIES,female,other,reject,,,slow; creaky,,,sies_F567,0.49,2026-12-19 17:01:27
+sies_F567,SIES,female,telugu,reject,,,creaky,,4,sies_F271,0.56,2026-12-19 20:51:43
+sies_F271,SIES,female,tamil,reject,,,,Sounds like a cheap microphone for some words.,4,sies_F783,0.57,2026-12-19 20:51:40
+sies_F1525,SIES,female,kannada,reject,,,noisy,,,sies_F2123,0.47,2026-12-19 17:09:59
+sies_F1929,SIES,female,tamil,reject,,,dragging,,,sies_F190,0.51,2026-12-19 17:10:23
+sies_F2053,SIES,female,telugu,reject,,,read-out,,,sies_F1770,0.51,2026-12-19 17:10:41
+sies_F2131,SIES,female,bengali,reject,,,read-out; creaky,,,sies_F1952,0.53,2026-12-19 20:52:04
+sies_F1770,SIES,female,tamil,usable,either,18-30,read-out,volume is too low,5,sies_F1179,0.57,2026-12-19 17:11:52
+sies_F1179,SIES,female,urdu,good,customer,18-30,,,5,sies_F1227,0.64,2026-12-19 17:12:34
+sies_F1227,SIES,female,hindi,good,either,18-30,,,5,sies_F1179,0.64,2026-12-19 17:13:12
+sies_F2093,SIES,female,malayalam,usable,either,18-30,accent,,5,sies_F1227,0.59,2026-12-19 17:13:41
+sies_F963,SIES,female,marathi,reject,either,18-30,noisy,,5,sies_F2093,0.58,2026-12-19 20:52:13
+sies_F938,SIES,female,urdu,reject,customer,30-45,,some static in the voice,6,sies_F1179,0.58,2026-12-19 19:34:54
+sies_F1764,SIES,female,marathi,usable,either,18-30,noisy,,6,sies_F1218,0.54,2026-12-19 17:26:51
+sies_F2123,SIES,female,tamil,reject,,,flat; read-out; dragging; abrupt emotion,,7,sies_F1215,0.6,2026-12-19 17:27:37
+sies_F1215,SIES,female,odia,reject,,,too loud; noisy,,7,sies_F2123,0.6,2026-12-19 20:52:26
+sies_F38,SIES,female,telugu,usable,either,18-30,abrupt emotion,,8,sies_F271,0.55,2026-12-19 17:31:47
+sies_F190,SIES,female,telugu,good,customer,30-45,,,8,sies_F1952,0.63,2026-12-19 17:32:20
+sies_F1952,SIES,female,hindi,reject,,,robotic,,8,sies_F190,0.63,2026-12-19 17:32:46
+sies_F83,SIES,female,hindi,usable,agent,18-30,accent,,9,sies_F783,0.62,2026-12-19 17:33:16
+sies_F783,SIES,female,tamil,reject,either,30-45,read-out,"static is there, review once",9,sies_F83,0.62,2026-12-19 19:35:04
+sies_F1218,SIES,female,tamil,usable,agent,18-30,,end of the clip is a bit abrupt,9,sies_F783,0.57,2026-12-19 17:56:26
+sies_F751,SIES,female,kannada,good,either,18-30,,,,sies_F2093,0.53,2026-12-19 19:13:35
+sies_F1781,SIES,female,other,reject,,,noisy,wind noises,10,sies_F1934,0.58,2026-12-19 19:13:52
+sies_F1934,SIES,female,marathi,usable,either,18-30,read-out; slow,,10,sies_F1415,0.6,2026-12-19 19:14:17
+sies_F1415,SIES,female,bengali,usable,either,18-30,read-out,,10,sies_F1203,0.62,2026-12-19 19:14:34
+sies_F1203,SIES,female,malayalam,reject,,,dragging,,10,sies_F1415,0.62,2026-12-19 20:52:52
+sies_F1921,SIES,female,malayalam,reject,,,,"low volume, unintelligible",10,sies_F754,0.65,2026-12-19 19:15:47
+sies_F754,SIES,female,kannada,reject,either,30-45,,microphone too close to the mouth,10,sies_F1921,0.65,2026-12-19 19:35:24
+sies_F1558,SIES,female,telugu,usable,either,18-30,read-out,"unintelligible at the beginning, progressively get's better",,sies_F754,0.5,2026-12-19 19:22:40
+sies_F1942,SIES,female,odia,usable,customer,18-30,,,,sies_F964,0.47,2026-12-19 19:23:15
+sies_F207,SIES,female,telugu,reject,either,30-45,too loud; read-out,static present,,sies_F2053,0.44,2026-12-19 19:35:01
+sies_F268,SIES,female,sindhi,good,customer,30-45,,,11,sies_F421,0.54,2026-12-19 19:24:10
+sies_F421,SIES,female,tamil,reject,,,slow; dragging,,11,sies_F1415,0.54,2026-12-19 19:24:26
+sies_F930,SIES,female,telugu,reject,,,noisy; creaky,,,sies_F421,0.51,2026-12-19 19:27:16
+sies_F964,SIES,female,marathi,good,either,18-30,read-out,,12,sies_F2123,0.58,2026-12-19 19:27:40
+sies_F984,SIES,female,hindi,reject,,,slow; flat; read-out,,12,sies_F583,0.58,2026-12-19 19:28:00
+sies_F1232,SIES,female,bengali,reject,either,18-30,slow,static in the audio,13,sies_F1415,0.59,2026-12-19 19:34:49
+sies_F583,SIES,female,hindi,reject,,,slow; dragging,unintelligible at places,13,sies_F7,0.62,2026-12-19 19:29:34
+sies_F7,SIES,female,telugu,good,agent,18-30,,,13,sies_F583,0.62,2026-12-19 19:30:00
+sies_F406,SIES,female,gujarati,good,agent,18-30,,,,sies_F1390,0.53,2026-12-19 19:30:20
+sies_F388,SIES,female,urdu,reject,,,robotic,,,sies_F1200,0.54,2026-12-19 19:30:38
+sies_F260,SIES,female,marathi,good,customer,30-45,,,,sies_F1200,0.54,2026-12-19 19:30:55
+sies_F779,SIES,female,bengali,reject,,,robotic,,14,sies_F582,0.58,2026-12-19 19:31:16
+sies_F582,SIES,female,maithili,reject,customer,30-45,slow,static,14,sies_F779,0.58,2026-12-19 19:35:58
+sies_F250,SIES,female,malayalam,good,customer,30-45,,,15,sies_F1200,0.54,2026-12-19 19:36:16
+sies_F1200,SIES,female,malayalam,usable,customer,18-30,,,15,sies_F1598,0.63,2026-12-19 19:36:47
+sies_F1598,SIES,female,hindi,good,customer,18-30,,,15,sies_F1200,0.63,2026-12-19 20:33:09
+sies_F1585,SIES,female,odia,reject,,,,static,15,sies_F1963,0.58,2026-12-19 20:33:25
+sies_F1963,SIES,female,hindi,good,agent,18-30,,,15,sies_F1585,0.58,2026-12-19 20:33:56
+sies_F942,SIES,female,kannada,reject,,,noisy,,,sies_F1200,0.6,2026-12-19 20:34:06
+sies_F1390,SIES,female,odia,usable,either,18-30,too loud,,16,sies_F2135,0.57,2026-12-19 20:34:34
+sies_F2135,SIES,female,bengali,good,agent,30-45,,,16,sies_F1390,0.57,2026-12-19 20:34:45
+sies_F766,SIES,female,malayalam,reject,,,,static,17,sies_F779,0.53,2026-12-19 20:35:00
+sies_F948,SIES,female,other,usable,customer,30-45,slow,,17,sies_F766,0.53,2026-12-19 20:35:18
+sies_F734,SIES,female,telugu,good,either,18-30,,,,sies_F1598,0.55,2026-12-19 20:35:40
+sies_F587,SIES,female,konkani,good,either,18-30,slow,,18,sies_F1907,0.51,2026-12-19 20:35:59
+sies_F1907,SIES,female,hindi,reject,,,noisy,,18,sies_F587,0.51,2026-12-19 20:36:10
+sies_F949,SIES,female,tamil,reject,,,,very low volume,,sies_F1907,0.49,2026-12-19 20:36:23
+sies_F1366,SIES,female,konkani,reject,,,slow,"microphone too close, static is also there",,sies_F938,0.37,2026-12-19 20:36:52
+sies_F1927,SIES,female,malayalam,reject,,,,loud breathy audio,,sies_F268,0.4,2026-12-19 20:37:18
+sies_F1373,SIES,female,malayalam,reject,,,robotic,,,sies_F754,0.48,2026-12-19 20:37:27
+sies_M2232,SIES,male,bengali,reject,,,,breathy audio,,sies_M1490,0.47,2026-12-19 20:37:45
+sies_M1490,SIES,male,tamil,reject,,,read-out; flat; slow,,,sies_M2232,0.47,2026-12-19 20:38:21
+sies_M679,SIES,male,marathi,reject,,,too loud; read-out; dragging,,19,sies_M118,0.53,2026-12-19 20:38:38
+sies_M118,SIES,male,kannada,good,agent,18-30,,,19,sies_M679,0.53,2026-12-19 20:38:55
+sies_M2013,SIES,male,odia,good,either,18-30,,,,sies_M118,0.52,2026-12-19 20:39:11
+sies_M333,SIES,male,nepali,reject,,,,background noise in between the clip,,sies_M851,0.44,2026-12-19 20:39:40
+sies_M1273,SIES,male,kannada,reject,,,,static is there,,sies_M1986,0.44,2026-12-19 20:39:56
+sies_M1626,SIES,male,kannada,reject,,,,breathy voice,,sies_M851,0.47,2026-12-19 20:40:14
+sies_M1088,SIES,male,hindi,good,agent,18-30,,,,sies_M1626,0.47,2026-12-19 20:40:34
+sies_M485,SIES,male,malayalam,reject,,,,breathy audio,,sies_M348,0.4,2026-12-19 20:40:50
+sies_M348,SIES,male,tamil,good,either,18-30,,,,sies_M1088,0.44,2026-12-19 20:41:06
+sies_M1431,SIES,male,telugu,usable,agent,18-30,foreign accent; noisy,,,sies_F390,0.49,2026-12-19 20:41:27
+sies_M2148,SIES,male,telugu,usable,customer,18-30,,,,sies_M994,0.47,2026-12-19 20:42:06
+sies_M322,SIES,male,marathi,reject,,,,static audio,,sies_M522,0.42,2026-12-19 20:42:35
+sies_M1261,SIES,male,urdu,reject,,,noisy,,,sies_M1033,0.48,2026-12-19 20:42:43
+sies_M1033,SIES,male,malayalam,reject,,,noisy,,20,sies_M304,0.51,2026-12-19 20:42:52
+sies_M304,SIES,male,hindi,usable,customer,18-30,,some background noise towards the end,20,sies_M1033,0.51,2026-12-19 20:43:43
+sies_M1284,SIES,male,marathi,reject,,,read-out; flat,,21,sies_M1278,0.56,2026-12-19 20:44:02
+sies_M1278,SIES,male,konkani,reject,,,noisy,static audio,21,sies_M1284,0.56,2026-12-19 20:44:27
+sies_M1799,SIES,male,telugu,reject,,,,static audio and breathy voice,,sies_M1999,0.5,2026-12-19 20:44:41
+sies_M805,SIES,male,telugu,reject,,,noisy,,22,sies_M344,0.53,2026-12-19 20:45:04
+sies_M344,SIES,male,tamil,good,either,18-30,,,22,sies_M805,0.53,2026-12-19 20:45:21
+sies_M654,SIES,male,other,reject,,,,static audio ,,sies_M672,0.52,2026-12-19 20:45:42
+sies_M872,SIES,male,tamil,reject,,,,echo is there,,sies_M654,0.49,2026-12-19 20:46:02
+sies_M323,SIES,male,marathi,good,either,18-30,,,,sies_M872,0.48,2026-12-19 20:46:17
+sies_M1243,SIES,male,telugu,usable,either,18-30,,,23,sies_M851,0.55,2026-12-19 20:46:39
+sies_M851,SIES,male,marathi,good,either,18-30,,,23,sies_M1243,0.55,2026-12-19 20:46:57
+sies_M1847,SIES,male,tamil,reject,,,noisy,wind noises,,sies_M851,0.45,2026-12-19 20:47:17
+sies_M653,SIES,male,other,reject,,,too loud,,,sies_M167,0.48,2026-12-19 20:47:44
+sies_M167,SIES,male,tamil,good,either,18-30,,,,sies_M2194,0.49,2026-12-19 20:48:03
+sies_M2194,SIES,male,marathi,reject,,,noisy,static,,sies_M167,0.49,2026-12-19 20:48:24
+sies_M1292,SIES,male,other,usable,agent,18-30,accent; foreign accent,a little unsure on this one,,sies_M2014,0.47,2026-12-19 20:49:17
+sies_M2161,SIES,male,kannada,reject,,,,"microphone too close, static is there",,sies_M2014,0.48,2026-12-19 20:49:47
+sies_M1986,SIES,male,kannada,usable,either,18-30,,,24,sies_M892,0.55,2026-12-19 20:50:06
+sies_M892,SIES,male,bengali,good,either,18-30,,,24,sies_M1986,0.55,2026-12-20 13:32:35
+sies_M672,SIES,male,marathi,reject,,,robotic,,25,sies_M287,0.58,2026-12-20 13:32:52
+sies_M287,SIES,male,telugu,usable,,,too loud,,25,sies_M672,0.58,2026-12-20 13:33:10
+sies_M2014,SIES,male,odia,good,either,18-30,,,25,sies_M287,0.58,2026-12-20 13:33:29
+sies_M1275,SIES,male,kannada,reject,,,,"review once, it doesn't sound good to the ears",,sies_M994,0.45,2026-12-20 13:34:41
+sies_M994,SIES,male,telugu,reject,,,read-out,static in the audio,26,sies_M1995,0.6,2026-12-20 13:36:24
+sies_M1995,SIES,male,malayalam,usable,customer,18-30,too loud,,26,sies_M994,0.6,2026-12-20 13:37:41
+sies_M825,SIES,male,gujarati,reject,,,too loud; noisy,,,sies_M1995,0.44,2026-12-20 13:40:27
+sies_M2185,SIES,male,marathi,reject,,,noisy; slow,background noise gets louder towards the end,,sies_M1265,0.44,2026-12-20 13:44:27
+sies_M1265,SIES,male,punjabi,usable,agent,18-30,slow,,,sies_M1070,0.45,2026-12-20 13:52:58
+sies_M307,SIES,male,kannada,reject,,,foreign accent,,,sies_M1847,0.39,2026-12-20 13:53:10
+sies_M836,SIES,male,kannada,reject,,,noisy,static too,,sies_M500,0.42,2026-12-20 13:53:36
+sies_M500,SIES,male,tamil,reject,,,,breathy voice,,sies_M805,0.52,2026-12-20 13:54:02
+sies_M528,SIES,male,bengali,reject,,,,static present,27,sies_M1070,0.52,2026-12-20 13:54:21
+sies_M1070,SIES,male,telugu,usable,either,18-30,,breathy voice at places,27,sies_M528,0.52,2026-12-20 13:55:00
+sies_M356,SIES,male,hindi,reject,,,noisy,,28,sies_M360,0.73,2026-12-20 13:55:09
+sies_M360,SIES,male,hindi,reject,,,noisy,,28,sies_M356,0.73,2026-12-20 13:55:24
+sies_M367,SIES,male,bengali,usable,either,18-30,dragging,,,sies_M360,0.48,2026-12-20 13:55:49
+sies_M522,SIES,male,bengali,reject,,,noisy,,,sies_M1828,0.47,2026-12-20 13:56:10
+sies_M1828,SIES,male,malayalam,reject,,,noisy,,,sies_M1999,0.51,2026-12-20 13:56:24
+sies_M1999,SIES,male,tamil,good,either,18-30,,,29,sies_M1455,0.55,2026-12-20 13:56:51
+sies_M1455,SIES,male,konkani,reject,,,read-out; flat,echo,29,sies_M1999,0.55,2026-12-20 13:57:01
+sies_M1089,SIES,male,hindi,usable,agent,18-30,too loud,,,sies_M1455,0.55,2026-12-20 13:57:31
+sies_M1683,SIES,male,hindi,reject,,,dragging; slow,,,sies_M1089,0.49,2026-12-20 13:58:09
+sies_M2002,SIES,male,marathi,usable,customer,30-45,too loud,,,sies_M1089,0.44,2026-12-20 13:58:37
+sies_M1820,SIES,male,malayalam,reject,,,,"glottal scratchy voice, unpleasant to the ears",,sies_M1070,0.47,2026-12-20 13:59:33
+sies_M1650,SIES,male,marathi,good,agent,18-30,,,,sies_M344,0.46,2026-12-20 13:59:48
+sies_M1823,SIES,male,malayalam,usable,customer,30-45,too loud,,,sies_M1650,0.42,2026-12-20 14:00:11
+sies_M886,SIES,male,bengali,usable,customer,30-45,,,,sies_M717,0.43,2026-12-20 14:00:32
+sies_M717,SIES,male,bengali,usable,either,18-30,dragging,,,sies_M1243,0.5,2026-12-20 14:01:27
+sies_M843,SIES,male,malayalam,reject,,,accent,,,sies_M1995,0.31,2026-12-20 14:01:46
+sies_M2149,SIES,male,urdu,usable,agent,30-45,abrupt emotion; read-out,,,sies_F582,0.39,2026-12-20 14:02:07
+sies_M1300,SIES,male,tamil,reject,,,read-out; flat,static audio,,sies_F390,0.42,2026-12-20 14:02:29
+sies_M335,SIES,male,odia,reject,,,dragging; creaky,,,sies_M1300,0.36,2026-12-20 14:02:50
+sies_M710,SIES,male,hindi,good,either,18-30,,some background noise is present towards the end of the clip,,sies_M1493,0.36,2026-12-20 14:03:58
+sies_M1493,SIES,male,tamil,usable,agent,30-45,too loud,,,sies_M323,0.37,2026-12-20 14:04:18

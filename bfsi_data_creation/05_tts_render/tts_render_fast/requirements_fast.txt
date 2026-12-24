@@ -1,0 +1,26 @@
+# tts_render_fast (24 Dec 2026): what each of the three Python environments needs. Versions are the ones the
+# measured runs used. All three run in the image pytorch/pytorch:2.6.0-cuda12.6-cudnn9-devel (Python 3.12 venvs via uv).
+
+# --- 1. Drama 3 server and the render scripts: one venv ($ROOT/venv), made by 04_hosting/run_node.sh setup ---
+# vllm==0.33.0                     (uv pip install 'vllm==0.33.0' --torch-backend=cu130)
+# vllm-omni @ git+https://github.com/vllm-project/vllm-omni.git@v0.33.0rc1
+# numpy, scipy, soundfile, pyarrow, pandas
+# model: fishaudio/drama-3 (hf download fishaudio/drama-3, about 39 GB, 15 shards)
+
+# --- 2. Praat for the prosody step (comma_rule.py, reassemble.py): needed for rendering only ---
+# Installed once on the shared disk and put on PYTHONPATH:  pip install --target <dir>/_pylib praat-parselmouth==0.4.7
+praat-parselmouth==0.4.7
+
+# --- 3. Whisper service (whisper_server.py): its own venv ($ROOT/fw_venv) ---
+# model: Systran/faster-whisper-small.en (downloaded on first use into HF_HOME)
+# Put nvidia/cublas/lib and nvidia/cudnn/lib of this venv on LD_LIBRARY_PATH.
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+nvidia-cublas-cu12==12.9.3.13
+nvidia-cudnn-cu12==9.29.0.40
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+
+# Not needed on this path: openai-whisper and torch. The take picker uses them only when WHISPER_URL is unset
+# (the original CPU path; see requirements.txt, which is the original render's list).
