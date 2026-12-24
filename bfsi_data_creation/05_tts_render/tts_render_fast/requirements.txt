@@ -1,0 +1,13 @@
+# tts_render: voicing tool (22 Dec 2026). Runs inside the docker image moshi-ablation:torch211-cu126-flex-fa3
+# (Python 3.12) through in_container.sh; the lines are sent to the Drama 3 server (node 9, GPU 3, port 8023).
+# Versions are those in the image on 22 Dec 2026.
+numpy==2.2.6
+scipy==1.17.1
+soundfile==0.13.1
+pyarrow==24.0.0
+openai-whisper==20250625     # word times for the take picker (choose_takes.py) and comma_rule.py
+torch==2.11.0                # +cu126 in the image
+# NEW 22 Dec 2026, NOT in the image: Praat for the comma rise, gentle Hello and mumbled read-back (comma_rule.py,
+# called by reassemble.py). reassemble.py stops with an error if it is missing; PROSODY=0 voices without the rules.
+# Our runs read an unpacked copy via PYTHONPATH (in_container.sh sets it); elsewhere: pip install praat-parselmouth
+praat-parselmouth==0.4.7

@@ -1,0 +1,109 @@
+{
+ "Agent/calm": {
+  "mapping": "loudness Steady (0 dB)",
+  "range_db": [
+   0.0
+  ],
+  "gain_db": 0.0
+ },
+ "Agent/empathetic": {
+  "mapping": "loudness About 2 dB softer (-2 dB)",
+  "range_db": [
+   -2.0
+  ],
+  "gain_db": -2.0
+ },
+ "Agent/reassuring": {
+  "mapping": "loudness Slightly softer (-1 to -2 dB)",
+  "range_db": [
+   -1.0,
+   -2.0
+  ],
+  "gain_db": -1.5
+ },
+ "Customer/angry": {
+  "mapping": "loudness 3-4 dB louder (+3 to +4 dB)",
+  "range_db": [
+   3.0,
+   4.0
+  ],
+  "gain_db": 3.5
+ },
+ "Customer/anxious": {
+  "mapping": "loudness 2-4 dB lower (-2 to -4 dB)",
+  "range_db": [
+   -2.0,
+   -4.0
+  ],
+  "gain_db": -3.0
+ },
+ "Customer/confused": {
+  "mapping": "loudness Baseline (0 dB)",
+  "range_db": [
+   0.0
+  ],
+  "gain_db": 0.0
+ },
+ "Customer/curious": {
+  "mapping": "loudness Baseline (0 to +1 dB)",
+  "range_db": [
+   0.0,
+   1.0
+  ],
+  "gain_db": 0.5
+ },
+ "Customer/disappointed": {
+  "mapping": "loudness 3-4 dB softer (-3 to -4 dB)",
+  "range_db": [
+   -3.0,
+   -4.0
+  ],
+  "gain_db": -3.5
+ },
+ "Customer/frustrated": {
+  "mapping": "loudness 1-2 dB louder (+1 to +2 dB)",
+  "range_db": [
+   1.0,
+   2.0
+  ],
+  "gain_db": 1.5
+ },
+ "Customer/happy": {
+  "mapping": "loudness 2-3 dB louder (+2 to +3 dB)",
+  "range_db": [
+   2.0,
+   3.0
+  ],
+  "gain_db": 2.5
+ },
+ "Customer/neutral": {
+  "mapping": "loudness Baseline (0 dB (reference))",
+  "range_db": [
+   0.0
+  ],
+  "gain_db": 0.0
+ },
+ "Customer/relieved": {
+  "mapping": "loudness Baseline (0 dB)",
+  "range_db": [
+   0.0
+  ],
+  "gain_db": 0.0
+ },
+ "Customer/satisfied": {
+  "mapping": "loudness Baseline (0 to +1 dB)",
+  "range_db": [
+   0.0,
+   1.0
+  ],
+  "gain_db": 0.5
+ },
+ "Customer/worried": {
+  "mapping": "loudness 1-2 dB lower (-1 to -2 dB)",
+  "range_db": [
+   -1.0,
+   -2.0
+  ],
+  "gain_db": -1.5
+ }
+}

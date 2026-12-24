@@ -223,6 +223,8 @@ render/Dockerfile          renderer runtime image
 sft/package.py             stage 4: packaging, QC, final checks, report
 sft/personas.py            builds the persona pool from Nemotron parquet files
 sft/common.py              config loading, LLM client, JSON parsing
+bfsi_data_creation/05_tts_render/tts_render_fast/
+                           BFSI 8-take Drama 3 render with GPU Whisper; Drama 3 + Whisper setup in its README
 ```
 
 ## Troubleshooting
