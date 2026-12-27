@@ -1,0 +1,60 @@
+{
+ "note": "Own emotion transition map for all domains (27 Dec 2026), after the idea in Priti's BFSI Dialogue Mapping: the listener's emotion moves only when the other speaker's act triggers it. Rules: no trigger, no change (an apology alone is no trigger); up one step at once after an unwelcome fact or a mistake; a raised emotion holds for two of the speaker's turns before it comes down; down one step per helpful turn, two for good news; the agent's tone never rises with the caller's; at most two twists per conversation.",
+ "ladders": {
+  "upset":   ["satisfied", "relieved", "neutral", "worried", "anxious", "frustrated", "angry"],
+  "doubt":   ["convinced", "satisfied", "neutral", "curious", "confused", "sceptical", "annoyed"],
+  "sad":     ["grateful", "relieved", "neutral", "sad", "upset"],
+  "joy":     ["neutral", "curious", "amused", "happy", "excited"]
+ },
+ "start_ladder": {"angry": "upset", "frustrated": "upset", "anxious": "upset", "worried": "upset", "impatient": "upset", "alarmed": "upset", "concerned": "upset", "stressed": "upset",
+                  "confused": "doubt", "sceptical": "doubt", "unsure": "doubt", "curious": "doubt", "doubtful": "doubt",
+                  "sad": "sad", "disappointed": "sad", "hurt": "sad", "lonely": "sad", "grieving": "sad",
+                  "happy": "joy", "excited": "joy", "amused": "joy", "proud": "joy", "playful": "joy", "nostalgic": "joy", "neutral": "joy", "calm": "joy"},
+ "acts_service": [
+  {"code": "A1", "group": "helpful", "act": "gives a clear, specific answer", "move": -1, "agent_tone": "calm"},
+  {"code": "A2", "group": "helpful", "act": "brings good news or a fix that works", "move": -2, "agent_tone": "warm"},
+  {"code": "A3", "group": "helpful", "act": "gives the next steps and a time frame", "move": -1, "agent_tone": "reassuring"},
+  {"code": "A4", "group": "helpful", "act": "acknowledges the specific problem, then answers", "move": -1, "agent_tone": "empathetic"},
+  {"code": "A5", "group": "helpful", "act": "offers an alternative or a goodwill gesture", "move": -1, "agent_tone": "warm"},
+  {"code": "B1", "group": "unwelcome", "act": "gives an unwelcome fact", "move": 1, "agent_tone": "calm"},
+  {"code": "B2", "group": "unwelcome", "act": "states a rule or limit that blocks what was asked", "move": 1, "agent_tone": "firm"},
+  {"code": "B3", "group": "unwelcome", "act": "says it will take longer or needs more documents", "move": 1, "agent_tone": "apologetic"},
+  {"code": "C1", "group": "mistake", "act": "gets a detail wrong, then corrects it", "move": 1, "agent_tone": "apologetic"},
+  {"code": "C2", "group": "mistake", "act": "asks again for something already given", "move": 1, "agent_tone": "neutral"},
+  {"code": "F1", "group": "flow", "act": "greets or asks what happened", "move": 0, "agent_tone": "warm"},
+  {"code": "F2", "group": "flow", "act": "asks a clarifying question", "move": 0, "agent_tone": "calm"},
+  {"code": "F3", "group": "flow", "act": "puts on hold to check", "move": 0, "agent_tone": "calm"},
+  {"code": "F4", "group": "flow", "act": "apologises only", "move": 0, "agent_tone": "apologetic"},
+  {"code": "F5", "group": "flow", "act": "closes the call", "move": 0, "agent_tone": "warm"}
+ ],
+ "acts_peer": [
+  {"code": "H1", "group": "helpful", "act": "agrees or backs them up", "move": -1, "agent_tone": "warm"},
+  {"code": "H2", "group": "helpful", "act": "shares a useful tip or good news", "move": -2, "agent_tone": "cheerful"},
+  {"code": "H3", "group": "helpful", "act": "makes a joke that lands", "move": -1, "agent_tone": "amused"},
+  {"code": "H4", "group": "helpful", "act": "offers to help or makes a concrete plan", "move": -1, "agent_tone": "warm"},
+  {"code": "U1", "group": "unwelcome", "act": "disagrees or challenges their view", "move": 1, "agent_tone": "sceptical"},
+  {"code": "U2", "group": "unwelcome", "act": "brings up a worry or bad news", "move": 1, "agent_tone": "concerned"},
+  {"code": "U3", "group": "mistake", "act": "teases a bit too far or misreads them", "move": 1, "agent_tone": "playful"},
+  {"code": "N1", "group": "flow", "act": "small talk or asks how things are", "move": 0, "agent_tone": "warm"},
+  {"code": "N2", "group": "flow", "act": "asks a question to understand", "move": 0, "agent_tone": "curious"},
+  {"code": "N3", "group": "flow", "act": "wraps up the chat", "move": 0, "agent_tone": "warm"}
+ ],
+ "patterns_service": [
+  {"id": "P1", "name": "Steady resolve", "shape": ["F1", "F2", "A1", "A3", "A1", "F5"], "share": 22},
+  {"id": "P2", "name": "Bad-news drop", "shape": ["F1", "F2", "A1", "B1", "A4", "A3", "F5"], "share": 13},
+  {"id": "P3", "name": "Rebound", "shape": ["F1", "F2", "A2", "B2", "A4", "A1", "F5"], "share": 12},
+  {"id": "P4", "name": "Agent-caused agitation", "shape": ["F1", "C2", "F2", "C1", "A4", "A2", "F5"], "share": 8},
+  {"id": "P5", "name": "Calm-down", "shape": ["F1", "A4", "F2", "A1", "A3", "A1", "F5"], "share": 13},
+  {"id": "P6", "name": "Honest no", "shape": ["F1", "F2", "B2", "A4", "B3", "A5", "F5"], "share": 10},
+  {"id": "P7", "name": "Plain enquiry", "shape": ["F1", "A1", "F2", "A1", "F5"], "share": 12},
+  {"id": "P8", "name": "Escalation", "shape": ["F1", "F2", "B1", "F4", "B2", "A4", "A3", "A5", "F5"], "share": 10}
+ ],
+ "patterns_peer": [
+  {"id": "Q1", "name": "Easy catch-up", "shape": ["N1", "N2", "H2", "H3", "H1", "N3"], "share": 20},
+  {"id": "Q2", "name": "Friendly debate", "shape": ["N1", "U1", "N2", "U1", "H3", "H1", "N3"], "share": 18},
+  {"id": "Q3", "name": "Support", "shape": ["N1", "N2", "H1", "U2", "H4", "H1", "N3"], "share": 17},
+  {"id": "Q4", "name": "Planning with a hitch", "shape": ["N1", "H4", "N2", "U2", "H4", "H2", "N3"], "share": 17},
+  {"id": "Q5", "name": "Story and reactions", "shape": ["N1", "N2", "H3", "U3", "H1", "H2", "N3"], "share": 13},
+  {"id": "Q6", "name": "Advice met with doubt", "shape": ["N1", "N2", "H2", "U1", "H2", "H1", "N3"], "share": 15}
+ ]
+}

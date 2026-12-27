@@ -1,0 +1,60 @@
+K1: No speaker uses a name, number, address, order ID or other detail before it has been said in the dialogue. Exceptions: **outbound** calls; the agent confirming a CRM match after the number is given ("am I speaking with Mr. Rao?"); EV speakers who already know each other.
+K2: (only for causes inside a company, system or office) A caller doesn't know the hidden cause the scenario assigns (e.g. "the code expired a few minutes ago"). They describe symptoms; the agent discovers the cause
+K3: No meta-text: scenario card fragments ("Cause:", "ause: She tried…"), stage directions describing emotions, speaker tags fused with emotion ("Deepthifrustrated:")
+K4: The premise is coherent and the request makes sense for this kind of call (no "neighbour's singles player broke his wrist, how do I get a doubles partner?" put to a helpline)
+K5: Facts are plausible for India: real-looking processes (OTP, UPI, KYC, registered mobile number, IFSC, PNR), realistic timelines (refund "5–7 working days"), no invented regulations
+K6: Each speaker's facts stay consistent: amounts, dates, names and counts don't change silently mid-call (2 tickets stays 2)
+K7: A phone call has no visual deixis ("see?", "look at this", "as you can see") unless screen-share or WhatsApp is set up in the dialogue
+K8: Agent actions take time and leave traces: checking means a hold or a filler ("one sec… haan, I can see…"), not instant omniscience
+R1: The agent stays in role: no personal opinions, no off-policy promises ("I'll personally refund you"), no handing over control of the call
+R2: The caller/customer doesn't talk like an agent: no "I understand your concern", no summarising the call, no steering it
+R3: Distinct voices: the two speakers differ in turn length, formality and particle use. Persona traits (age, region, mood) show and stay consistent
+R4: Register fits the relationship. An agent never says "yaar/bro/dude". Friends don't say "kindly", "may I know" or "I apologise for the inconvenience"
+R5: Asymmetric politeness in CC: the agent is formal; the caller is less formal and can be curt, impatient or blunt. Caller politeness markers in ≤ ~20–30% of turns
+R6: Doctor/officer calls: the professional asks targeted questions (symptoms, duration, medicines; Aadhaar or FIR number), gives bounded advice, and refers onward ("come to OPD", "visit the station") rather than diagnosing everything on the phone
+R7: An outbound call (agent calls customer) opens differently: the agent asks for the person by name, the customer may be wary ("who is this? from where?"), and there's a time-check ("is this a good time?")
+I1: Callers address agents with "sir/ma'am/madam" or nothing; never "arre", "yaar", "bhai", "boss" or a nickname
+I2: "Arre" appears only as a self-directed or frustration interjection, or between intimates (EV). Never as a greeting or vocative to a stranger
+I3: Agents use "sir/ma'am" often but not in every turn (target roughly 30–60% of agent turns), with the gender matched to the caller once known. "Madam" is more common than "ma'am" on domestic lines
+I4: Kinship terms follow age and relationship: aunty/uncle for a friend's or neighbour's parents and older neighbours; bhaiya/didi for slightly older peers, a sibling's friends or service people; beta from elders to the young. Never "uncle" to an agent
+I5: "-ji" is used with names, titles and kin terms ("Sharma-ji", "aunty-ji", "haan ji") mostly in north/west personas, not as a universal suffix
+I6: Friends and family use names, short forms and nicknames ("Rahul" → "Rahu", "Pinky", "Bunty", "da/ra/re" by region), teasing and mild insults; they don't say each other's full names
+I7: Code-switching matches region × relationship. CC lines are mostly English with sparse Hindi fillers. EV in the north and west can be heavy Hinglish. South Indian personas use local particles (seri, aama, enna, macha) or English, not Hindi "yaar/arre" by default
+I8: Code-switched words are the ones people actually switch: fillers, discourse markers, kinship terms, food, family, emotion ("tension mat lo", "bas", "chalo", "matlab", "theek hai"). Not random content words
+I9: Indian-English service phrasing is allowed and expected from agents ("kindly", "may I know", "please be on hold", "inconvenience caused", "do one thing", "I will revert/get back"), each used ≤2× per call
+I10: Domain nouns are Indian: OTP, UPI ID, registered mobile number, Aadhaar (masked), PAN, IFSC, PNR, pin code, society/colony, landmark ("near the Hanuman temple")
+I11: Addresses are given with a landmark and a locality, not a street-number-first Western format ("flat 302, Sai Krupa apartments, near D-Mart, Kothrud")
+I12: Names, festivals, foods and places are consistent with the persona's region (a Bengali family isn't eating Onam sadya by default)
+S1: Turn lengths vary: many short turns (1–5 words), occasional long turns. Median caller turn ≤ ~12 words; no run of 5+ turns of similar length
+S2: Natural disfluency: "um/uh/matlab/like", restarts ("I— I tried"), repetitions, trailing off. Rate varies by speaker, not one per turn
+S3: Ellipsis and fragments: "Two tickets." "Since when?" "Yesterday only." Not every turn is a full sentence
+S4: Not every turn ends in a question. Agent questions are interleaved with statements, actions and acknowledgements. A caller turn ending in "?" more than ~40% of the time is suspicious
+S5: Grounding acts are present: acknowledgements ("okay", "achha", "got it"), confirmations by repetition ("nine-eight-four-five?" "haan"), clarification requests ("sorry, which date?") at human-like rates
+S6: Backchannels ("hmm", "haan", "achha", "ji", "right") appear mostly during the other speaker's long turns and pauses, and vary per speaker. The same token doesn't repeat at fixed intervals
+S7: No written-only forms: no bullet lists, parentheses read aloud, "e.g.", "i.e.", "etc." spoken as text, semicolons, or emoji
+S8: Stock empathy phrases are rare and varied. "I completely understand your frustration", "I'm so sorry to hear that" and "Rest assured" appear at most once per call, and in <~20% of calls across the corpus
+S9: No sycophancy or over-thanking: no "Great question!", and not thanking each other every turn. The caller can be curt; "thank you" ≤2× per speaker per call
+S10: No info dumps: a speaker gives at most ~2 new facts per turn, unless they're reading out a number or address on request
+S12: Local Indian-English grammar appears occasionally where the persona fits ("I'm having two tickets", "yesterday itself", "he only told me", "what is your good name" for older speakers). Not stereotyped, not in every line
+O1: CC opening follows the real sequence: the agent answers with company + name + offer of help. The caller states the problem, often before giving their name. The agent asks for the name or registered number once the problem is known
+O2: Verification comes before account specifics. The agent explains why ("for verification") and asks for partial data (last 4 digits, DOB, registered number), never the full card number, CVV or OTP
+O3: EV phone openings include recognition work: "Hello?" "Haan, bol." / "Hi aunty, Riya bol rahi hoon". Known callers skip self-ID; recognition by voice is often taken for granted or checked ("who's this?")
+O4: A HowAreYou or small talk exchange appears in EV calls (and sometimes with older callers in HL), but rarely in CC
+O5: Holds are realistic: permission or announcement, reason, a duration, actual elapsed time (filler or "[hold]"), a return line, and a periodic check-in on long holds. The caller's reply to a hold varies ("okay", "haan", silence, "how long?") and isn't always "Um, okay."
+O6: Repair happens: at least some calls include a mishearing, a correction ("no no, 4-5, not 4-9"), a repeated number, or a misunderstanding cleared up
+O7: Preference organisation: refusals and bad news come with delay, hedges and a reason ("Actually sir… that offer has expired, so unfortunately…"); agreement is quick and plain
+O8: The topic isn't resolved instantly. The problem takes several exchanges (clarify → check → explain → option → caller reaction). The caller pushes back at least once in complaint calls
+O9: Closings are negotiated: pre-closing ("okay, anything else?" / "chalo then") → final thanks → bye. EV closings can drag ("okay, okay, chal, rakhti hoon… haan bye… bye"). Not a one-line "Goodbye!"
+O10: CC closings include the real end matter where relevant: ticket/complaint number, timeline, "you'll get an SMS", feedback request, "Thank you for calling X". Not on every call, and not identically worded
+O12: Escalation is realistic: supervisor or senior requested, a warm transfer or callback promised, a reference number given. The supervisor doesn't magically appear on every call
+N1: Rupee amounts above ₹99,999 use lakh/crore ("one point two lakh", "ek lakh twenty thousand"), never "120 thousand" or "1.2 million"
+N2: All numbers are written as words the way they'd be spoken (TTS-ready). "Rs.", "₹", "%", "/-" and digits are normalised. "₹1,500" → "fifteen hundred rupees" or "one thousand five hundred", both common
+N3: Phone, account and OTP-like numbers are read digit by digit in groups, with "double/triple" for repeats, and often confirmed back with partial repeats
+N4: Dates and times sound natural ("fifth of March", "on the 5th", "day after tomorrow", "around 4 in the evening", "by Monday"), not ISO or written forms ("03/05/2026")
+N5: Card and account numbers are masked by the agent ("ending in 4-3-2-1"). Agents never read a full number back
+N6: Amounts and quantities are sometimes approximate in caller speech ("around two thousand", "some 3-4 days back")
+E1: Emotion follows the events: frustration rises after a failure or refusal, eases after a solution, and doesn't flip to gratitude immediately
+E2: Frustrated callers sound frustrated: shorter turns, repetition, interruptions, mild blame ("this is the third time I'm calling"). They aren't politely articulate
+E3: Agents show empathy through action and a specific apology, not a stack of empathy phrases. At most one explicit empathy statement plus one apology per call
+E4: Emotion labels in metadata match the text. A "frustrated" speaker's lines show it; an "angry" speaker doesn't stay perfectly polite
+E6: No over-the-top cultural flavour: not every line has "arre", "yaar", "ji" or a food or festival mention. Indian markers are spread naturally

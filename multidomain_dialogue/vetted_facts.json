@@ -1,0 +1,78 @@
+{
+ "ALL": [
+  "Agents never ask for OTP, PIN, CVV or passwords and never ask for a full Aadhaar number; at most the last four digits.",
+  "Real official channels are a toll-free helpline, the official portal or app, an email listed on the portal, or the nearest office; government offices do not handle cases on personal WhatsApp numbers.",
+  "Cyber fraud: call the national cyber crime helpline one nine three zero quickly and report on the national cyber crime reporting portal; the bank should be told at once to block the card or account.",
+  "Emergency numbers: one one two for any emergency, one zero eight for an ambulance."
+ ],
+ "BFSI": [
+  "A failed UPI transaction where money was debited is usually auto-reversed within a few working days; if not, the customer raises a complaint in the UPI app or with the bank, and can escalate to the RBI Ombudsman through the RBI complaint portal if the bank does not resolve it within thirty days.",
+  "Before going to the RBI Ombudsman, the customer must first complain to the bank or company.",
+  "Recovery agents must not harass borrowers or call relatives and friends to shame them; RBI rules restrict calling hours and abusive behaviour, and the borrower can complain to the bank's grievance officer.",
+  "A credit score (CIBIL or another bureau) can be checked free once a year; wrong entries are disputed with the bureau, which checks with the lender.",
+  "Health insurance claims: cashless needs pre-authorisation from the insurer or TPA through the network hospital; reimbursement needs the discharge summary, bills, reports and the claim form.",
+  "Pre-existing diseases have a waiting period set in the policy; the exact period depends on the policy wording.",
+  "Insurance grievances go first to the insurer's grievance cell, then the Bima Bharosa portal or the Insurance Ombudsman.",
+  "A free-look period lets a new policyholder return a policy within a set number of days of receiving it; the exact period is in the policy document.",
+  "Exact interest rates, fees, penalties and limits depend on the product and must be checked in the customer's own account or agreement."
+ ],
+ "Telecom": [
+  "Number porting starts by sending an SMS to request a unique porting code; the new operator completes the port in a few working days.",
+  "Unwanted promotional calls: the customer can register on the Do Not Disturb service by SMS or the operator app, and report spam; fraud calls can be reported on the Sanchar Saathi portal's Chakshu facility.",
+  "Sanchar Saathi lets people see how many SIMs are registered in their name and block a lost or stolen phone.",
+  "A SIM swap or replacement needs identity verification at a store; outgoing SMS may be restricted for a short time after a swap as a safety step.",
+  "Complaints go first to the operator's customer care, then the operator's appellate authority if unresolved.",
+  "Exact plan prices, data limits and roaming rates depend on the current plan and must be checked in the operator app.",
+  "Do Not Disturb: the customer registers by sending START to one nine zero nine, by calling one nine zero nine, or in the operator app; preferences can be full block or by category.",
+  "Spam or fraud calls and SMS can be reported to the operator on one nine zero nine, and suspected fraud communication on the Sanchar Saathi portal (Chakshu).",
+  "Porting: the customer sends PORT followed by the mobile number to one nine zero zero to get a unique porting code; the code is valid for a limited number of days; a porting code is not given for a few days right after a SIM swap or replacement.",
+  "Porting needs the number to be active, bills cleared for postpaid, and the minimum period on the current operator completed; the new operator handles the port request.",
+  "Individual complaints go to the operator's customer care first and then to the operator's appellate authority; TRAI does not handle individual complaints but sets the rules.",
+  "Prepaid balance, data and validity are checked in the operator app or by the operator's balance code; codes differ by operator, so the agent says 'the balance code for your network' or 'the app'.",
+  "A recharge debited but not credited is usually auto-reversed by the bank or payment app if it failed; if it succeeded, the operator can credit it after checking the transaction reference.",
+  "Value-added services must not be activated without consent; the customer can deactivate them and ask for a refund of wrongly charged amounts through customer care.",
+  "Call drops and weak signal at home are reported with the location; the operator raises a network complaint for the area; indoor coverage can also depend on the building and the phone's network settings.",
+  "Porting does not use an OTP: the customer gets a unique porting code by sending PORT and the number by SMS to one nine zero zero, and gives that code to the new operator; the new operator then confirms by SMS."
+ ],
+ "Healthcare": [
+  "Ayushman Bharat PM-JAY gives eligible families cashless treatment at empanelled hospitals; the hospital's Ayushman Mitra helps with the card and pre-authorisation, and the patient should not be asked to pay for a covered package.",
+  "PM-JAY grievances can be raised on the official helpline or portal, or with the district grievance officer.",
+  "A child's high fever: give fluids, light clothing, and paracetamol only as per the label dose for the child's weight or as a doctor advised; go to a hospital at once for fits, breathing trouble, unusual drowsiness, rash, or a baby under three months with fever.",
+  "Chest pain, breathlessness, sudden weakness on one side or confusion need emergency care immediately.",
+  "Fasting blood sugar needs eight to twelve hours without food; only water is allowed.",
+  "Antibiotics should be taken exactly as prescribed; for a missed dose the patient should check the label or ask the doctor or pharmacist.",
+  "Tele-MANAS is the free national mental health helpline; a person with thoughts of self-harm should be connected to urgent help at once.",
+  "Doctors on a teleconsultation do not prescribe strong or restricted medicines without examination, and refer to in-person care when needed."
+ ],
+ "Government services": [
+  "EPF claims are filed online on the EPFO member portal using the UAN, which must be activated and linked with Aadhaar, bank account and KYC; mismatched name or date of birth is a common rejection reason and is corrected through a joint declaration.",
+  "EPFO grievances can be raised on the EPFiGMS portal.",
+  "Aadhaar address or mobile updates: mobile number changes need a visit to an Aadhaar centre with biometrics; address can be updated online with a valid proof of address; rejected requests show a reason in the update status.",
+  "PAN and Aadhaar linking is done on the income tax e-filing portal; a fee applies when linking after the deadline; the exact fee is shown on the portal.",
+  "Passport police verification is done by the local police station after the application; the status can be tracked on the Passport Seva portal and the applicant can contact the police station or the passport office if it is delayed.",
+  "Grievances against central government departments can be filed on CPGRAMS, which gives a registration number for tracking.",
+  "Ration card corrections and additions are done through the state food and civil supplies department or portal.",
+  "Income and caste certificates are issued by the tehsil or revenue office, often through the state e-district portal or a common service centre."
+ ],
+ "Agriculture": [
+  "PM-KISAN instalments stop most often because of incomplete e-KYC, bank account not linked with Aadhaar, or land records not verified; the farmer can check status on the PM-KISAN portal and do e-KYC by OTP or at a common service centre.",
+  "Crop insurance under PMFBY: crop loss from localised calamities should be reported to the insurer, bank or agriculture department within seventy-two hours, and a survey is done.",
+  "Kisan Credit Card loans are applied for at the bank with land records, ID and address proof; interest subvention is available for prompt repayment; exact rates depend on the bank.",
+  "Pesticide and fertiliser doses must follow the label or the local agriculture officer or Krishi Vigyan Kendra; spraying is avoided just before rain and in strong wind.",
+  "The soil health card shows nutrient levels and the recommended fertiliser for the crop.",
+  "Mandi prices change daily and can be checked on the eNAM portal or with the local mandi.",
+  "Sick cattle should be seen by the government veterinary hospital or a veterinarian; the farmer should isolate the animal and not give human medicines."
+ ],
+ "Legal": [
+  "Since 1 July 2024 the IPC, CrPC and Evidence Act are replaced by the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita and the Bharatiya Sakshya Adhiniyam.",
+  "Police must register an FIR for a cognisable offence; a Zero FIR can be filed at any police station; if police refuse, the person can write to the Superintendent of Police or approach the magistrate.",
+  "Free legal aid is available through the District Legal Services Authority for women, children, SC and ST persons, persons in custody, people with disabilities and others below the state income limit.",
+  "Consumer complaints can be filed online on the e-Daakhil portal before the district consumer commission; the National Consumer Helpline helps settle disputes first.",
+  "A security deposit dispute with a landlord is a civil matter: first a written request or legal notice, then a civil suit or the state rent authority where one exists.",
+  "Unpaid salary: the worker can complain to the labour commissioner or labour department of the state.",
+  "A cheque bounce case starts with a written notice to the drawer within thirty days of the bank's return memo.",
+  "Motor accident compensation claims are filed before the Motor Accident Claims Tribunal; an FIR and medical records help the claim.",
+  "Maintenance can be claimed by a wife, children or parents through the family court; protection from domestic violence is under the Protection of Women from Domestic Violence Act, through a protection officer or magistrate.",
+  "Lawyers on a helpline give general guidance and say the exact steps depend on the documents and facts."
+ ]
+}

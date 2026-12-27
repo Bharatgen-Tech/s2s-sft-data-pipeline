@@ -1,0 +1,784 @@
+{
+ "BFSI": [
+  [
+   "Cancel the policy and get a refund",
+   "Neutral",
+   "Sad"
+  ],
+  [
+   "Will the company definitely pay my claim",
+   "Anxious",
+   "Sad"
+  ],
+  [
+   "Is diabetes / a pre-existing illness covered",
+   "Anxious",
+   "Neutral"
+  ],
+  [
+   "Which of two policies covers the bill",
+   "Confused",
+   "Sad"
+  ],
+  [
+   "How much is paid if hospitalised",
+   "Anxious",
+   "Happy"
+  ],
+  [
+   "Accident happened, what to do now",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Does a fall at home count as an accident",
+   "Neutral",
+   "Happy"
+  ],
+  [
+   "Missed premium date, is the policy gone",
+   "Anxious",
+   "Happy"
+  ],
+  [
+   "Nominee: who is it, can I change it",
+   "Anxious",
+   "Happy"
+  ],
+  [
+   "UPI payment debited but not received by the shop",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Shared OTP on a fraud call, money gone",
+   "Anxious",
+   "Sad"
+  ],
+  [
+   "Credit card annual fee or hidden charge",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Loan recovery agent calling relatives",
+   "Angry"
+  ],
+  [
+   "Home loan sanctioned",
+   "Excited"
+  ],
+  [
+   "Understanding EMI, interest or prepayment",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Account frozen for pending KYC",
+   "Frustrated",
+   "Relieved / grateful"
+  ],
+  [
+   "CIBIL score dropped, loan rejected",
+   "Sad",
+   "Confused"
+  ],
+  [
+   "ATM did not give cash but account debited",
+   "Anxious",
+   "Frustrated"
+  ],
+  [
+   "Health insurance claim stuck for weeks",
+   "Anxious",
+   "Angry"
+  ],
+  [
+   "Starting a SIP or PPF for a child",
+   "Excited",
+   "Neutral"
+  ],
+  [
+   "FD renewal or gold loan",
+   "Neutral"
+  ]
+ ],
+ "Healthcare": [
+  [
+   "Ayushman card refused for cashless treatment",
+   "Angry"
+  ],
+  [
+   "Hospital asking for a deposit despite approval",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Insurance paid less than the bill after discharge",
+   "Angry"
+  ],
+  [
+   "Child has high fever at night",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Booking OPD at a government hospital",
+   "Neutral"
+  ],
+  [
+   "Confused by a sugar or thyroid report",
+   "Confused",
+   "Anxious"
+  ],
+  [
+   "Medicine not available at the pharmacy",
+   "Frustrated"
+  ],
+  [
+   "Scheduling dialysis or surgery for a parent",
+   "Anxious"
+  ],
+  [
+   "Teleconsultation with a doctor",
+   "Neutral",
+   "Relieved / grateful"
+  ],
+  [
+   "Pregnancy check-ups and vaccination schedule",
+   "Happy"
+  ],
+  [
+   "Stress and not sleeping well",
+   "Sad",
+   "Relieved / grateful"
+  ],
+  [
+   "Recovery follow-up after surgery",
+   "Happy"
+  ]
+ ],
+ "Travel & hospitality": [
+  [
+   "Flight cancelled, refund given only as credit shell",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Train ticket stuck on waitlist, Tatkal failed",
+   "Anxious",
+   "Frustrated"
+  ],
+  [
+   "Railway refund for cancelled ticket not received",
+   "Frustrated"
+  ],
+  [
+   "Lost baggage at the airport",
+   "Anxious",
+   "Frustrated"
+  ],
+  [
+   "Planning a Goa or Kashmir trip",
+   "Excited"
+  ],
+  [
+   "Booking a Char Dham or Vaishno Devi yatra",
+   "Excited",
+   "Happy"
+  ],
+  [
+   "Hotel room nothing like the photos",
+   "Angry"
+  ],
+  [
+   "Cab cancelled, about to miss the train",
+   "Anxious"
+  ],
+  [
+   "Passport or visa appointment before a trip",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Bus operator changed the boarding point",
+   "Confused",
+   "Frustrated"
+  ],
+  [
+   "Changing hotel dates",
+   "Neutral"
+  ]
+ ],
+ "Retail & e-commerce": [
+  [
+   "Refund not received weeks after return",
+   "Angry"
+  ],
+  [
+   "Wrong or damaged item delivered",
+   "Frustrated",
+   "Relieved / grateful"
+  ],
+  [
+   "Fake product received in a sale",
+   "Angry"
+  ],
+  [
+   "Return pickup missed again",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Seller cancelled a cash-on-delivery order",
+   "Frustrated"
+  ],
+  [
+   "Warranty claim for AC or fridge refused",
+   "Angry"
+  ],
+  [
+   "Choosing a phone for parents",
+   "Confused",
+   "Happy"
+  ],
+  [
+   "Diwali sale offers and bank discounts",
+   "Excited"
+  ],
+  [
+   "Subscription auto-debit not cancelled",
+   "Frustrated"
+  ],
+  [
+   "Changing the delivery address",
+   "Neutral"
+  ],
+  [
+   "Order arrived early",
+   "Happy"
+  ]
+ ],
+ "Telecom": [
+  [
+   "Call drops and no signal at home",
+   "Frustrated"
+  ],
+  [
+   "Bill higher than the plan",
+   "Angry"
+  ],
+  [
+   "Recharge done but data not credited",
+   "Frustrated",
+   "Relieved / grateful"
+  ],
+  [
+   "Number porting stuck",
+   "Frustrated"
+  ],
+  [
+   "Spam and fraud calls every day",
+   "Angry"
+  ],
+  [
+   "Service charged without consent",
+   "Angry"
+  ],
+  [
+   "SIM blocked after KYC issue",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Broadband installation delayed",
+   "Frustrated"
+  ],
+  [
+   "Choosing a 5G or family plan",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "International roaming for a trip",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Recharge or SIM activation",
+   "Neutral"
+  ]
+ ],
+ "Education": [
+  [
+   "Board exam results day",
+   "Anxious",
+   "Happy / Sad"
+  ],
+  [
+   "JEE or NEET counselling rounds",
+   "Confused",
+   "Anxious"
+  ],
+  [
+   "College fee refund after withdrawal",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Scholarship not credited",
+   "Frustrated"
+  ],
+  [
+   "School admission under RTE quota",
+   "Anxious"
+  ],
+  [
+   "Fee deadline missed",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Choosing a course after Class 12",
+   "Confused",
+   "Excited"
+  ],
+  [
+   "Online coaching stopped, wants refund",
+   "Angry"
+  ],
+  [
+   "Education loan and visa for study abroad",
+   "Excited",
+   "Anxious"
+  ],
+  [
+   "Worried about child’s marks",
+   "Anxious",
+   "Neutral"
+  ],
+  [
+   "Got a campus placement offer",
+   "Excited"
+  ]
+ ],
+ "QnA education": [
+  [
+   "Stuck on a maths word problem",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Percentage or algebra doubt, wants the steps",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Physics numerical on motion or forces",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Chemistry reaction or molecule question",
+   "Neutral"
+  ],
+  [
+   "Biology process explained simply",
+   "Neutral",
+   "Excited"
+  ],
+  [
+   "Computer networks or coding concept",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Setting up software or fixing a command",
+   "Frustrated",
+   "Relieved / grateful"
+  ],
+  [
+   "History project help before a deadline",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "General knowledge question out of curiosity",
+   "Neutral",
+   "Happy"
+  ],
+  [
+   "Help writing a letter, note or article",
+   "Neutral",
+   "Happy"
+  ],
+  [
+   "Follow-up doubt after the first explanation",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Checking an answer before an exam",
+   "Anxious",
+   "Happy"
+  ]
+ ],
+ "Government services": [
+  [
+   "Pension not credited this month",
+   "Anxious",
+   "Frustrated"
+  ],
+  [
+   "EPF withdrawal claim rejected",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Aadhaar address or mobile update rejected",
+   "Frustrated"
+  ],
+  [
+   "Name missing from ration card",
+   "Anxious",
+   "Frustrated"
+  ],
+  [
+   "Passport police verification pending",
+   "Anxious"
+  ],
+  [
+   "PAN–Aadhaar linking and late fee",
+   "Confused",
+   "Frustrated"
+  ],
+  [
+   "Income or caste certificate for admission",
+   "Anxious",
+   "Relieved / grateful"
+  ],
+  [
+   "Eligibility for PM Awas or Ujjwala",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Property tax or mutation at municipal office",
+   "Frustrated"
+  ],
+  [
+   "Driving licence test slot",
+   "Neutral"
+  ],
+  [
+   "Birth certificate finally issued",
+   "Relieved / grateful"
+  ]
+ ],
+ "Legal": [
+  [
+   "Received a legal notice",
+   "Anxious"
+  ],
+  [
+   "Landlord keeps the security deposit",
+   "Angry"
+  ],
+  [
+   "Filing a consumer complaint online",
+   "Frustrated",
+   "Neutral"
+  ],
+  [
+   "Road accident compensation claim",
+   "Sad",
+   "Anxious"
+  ],
+  [
+   "Property dispute among siblings after a death",
+   "Sad",
+   "Angry"
+  ],
+  [
+   "Domestic violence or maintenance",
+   "Sad",
+   "Anxious"
+  ],
+  [
+   "Police not registering a cyber fraud FIR",
+   "Angry"
+  ],
+  [
+   "Employer has not paid salary",
+   "Angry",
+   "Anxious"
+  ],
+  [
+   "Cheque bounce case",
+   "Anxious"
+  ],
+  [
+   "Drafting a rent agreement",
+   "Neutral"
+  ],
+  [
+   "Eligibility for free legal aid",
+   "Confused",
+   "Relieved / grateful"
+  ]
+ ],
+ "Agriculture": [
+  [
+   "Will it rain this week, should I spray",
+   "Anxious",
+   "Neutral"
+  ],
+  [
+   "Pink bollworm attack on cotton",
+   "Anxious"
+  ],
+  [
+   "Paddy leaves turning yellow",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Unseasonal rain destroyed wheat",
+   "Sad"
+  ],
+  [
+   "PM-Kisan instalment not received",
+   "Frustrated"
+  ],
+  [
+   "Crop insurance claim pending",
+   "Angry"
+  ],
+  [
+   "Urea or DAP not available at the shop",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "Good mandi price for onion",
+   "Happy"
+  ],
+  [
+   "Which seed variety for kharif",
+   "Neutral"
+  ],
+  [
+   "Kisan Credit Card loan",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Reading the soil health card",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "Cattle fell sick",
+   "Anxious"
+  ]
+ ],
+ "News & current affairs": [
+  [
+   "Flood or cyclone in the home state",
+   "Sad",
+   "Anxious"
+  ],
+  [
+   "Petrol and vegetable prices rising",
+   "Frustrated"
+  ],
+  [
+   "Budget explained: income tax changes",
+   "Confused",
+   "Happy"
+  ],
+  [
+   "Election results discussion",
+   "Excited"
+  ],
+  [
+   "New RBI or UPI rule",
+   "Confused",
+   "Neutral"
+  ],
+  [
+   "India wins a cricket match",
+   "Excited"
+  ],
+  [
+   "Train accident news",
+   "Sad"
+  ],
+  [
+   "Checking a WhatsApp forward",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Exam paper leak",
+   "Angry"
+  ],
+  [
+   "Monsoon forecast",
+   "Neutral"
+  ],
+  [
+   "ISRO mission launch",
+   "Excited",
+   "Happy"
+  ]
+ ],
+ "Daily life & household": [
+  [
+   "Electricity bill doubled",
+   "Angry"
+  ],
+  [
+   "Power cut in peak summer",
+   "Frustrated"
+  ],
+  [
+   "Water tanker not coming",
+   "Frustrated",
+   "Angry"
+  ],
+  [
+   "LPG cylinder booking delayed",
+   "Frustrated",
+   "Relieved / grateful"
+  ],
+  [
+   "Society maintenance dispute",
+   "Angry"
+  ],
+  [
+   "Packers and movers delayed",
+   "Frustrated"
+  ],
+  [
+   "Parent unwell back home",
+   "Anxious"
+  ],
+  [
+   "Planning Diwali or wedding shopping",
+   "Excited"
+  ],
+  [
+   "Weekend plans with friends",
+   "Happy"
+  ],
+  [
+   "Child’s birthday party",
+   "Happy"
+  ],
+  [
+   "Booking AC or gas stove repair",
+   "Neutral"
+  ]
+ ],
+ "Food & cooking": [
+  [
+   "Delivery missing items",
+   "Angry"
+  ],
+  [
+   "Late, cold delivery",
+   "Frustrated"
+  ],
+  [
+   "Got veg order mixed with non-veg",
+   "Angry"
+  ],
+  [
+   "Fell ill after a restaurant meal",
+   "Anxious",
+   "Angry"
+  ],
+  [
+   "Tiffin service quality dropped",
+   "Frustrated"
+  ],
+  [
+   "Diabetic-friendly food for a parent",
+   "Confused",
+   "Relieved / grateful"
+  ],
+  [
+   "Fasting recipes for Navratri",
+   "Neutral",
+   "Happy"
+  ],
+  [
+   "Trying biryani at home for the first time",
+   "Excited"
+  ],
+  [
+   "Anniversary dinner booking",
+   "Excited"
+  ],
+  [
+   "Child refuses to eat vegetables",
+   "Frustrated",
+   "Happy"
+  ],
+  [
+   "Restaurant suggestion nearby",
+   "Neutral",
+   "Happy"
+  ]
+ ],
+ "Entertainment & sports": [
+  [
+   "India lost the final",
+   "Sad",
+   "Frustrated"
+  ],
+  [
+   "IPL ticket booking failed",
+   "Frustrated"
+  ],
+  [
+   "Concert cancelled, refund pending",
+   "Angry"
+  ],
+  [
+   "OTT subscription charged twice",
+   "Frustrated"
+  ],
+  [
+   "Favourite actor’s film flopped",
+   "Sad"
+  ],
+  [
+   "Movie suggestion for the weekend",
+   "Excited"
+  ],
+  [
+   "Discussing a web series",
+   "Happy"
+  ],
+  [
+   "Fantasy cricket team advice",
+   "Excited"
+  ],
+  [
+   "Child wants to join a cricket academy",
+   "Excited",
+   "Confused"
+  ],
+  [
+   "Booking movie tickets for the family",
+   "Neutral",
+   "Happy"
+  ],
+  [
+   "Starting guitar or dance classes",
+   "Excited"
+  ]
+ ]
+}
