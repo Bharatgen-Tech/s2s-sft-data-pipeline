@@ -37,6 +37,17 @@ def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in t
         v=u.get("voice","").lower()
         tag="[laughs]" if re.search(r"\blaugh",v) else "[chuckles]" if re.search(r"chuckl|giggl",v) else "[sighs]" if re.search(r"\bsigh",v) else None
         if tag: u["text"]=tag+" "+t.lstrip()
+RUN=lambda u: max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])
+NOP=lambda x: re.sub(r"[,?!।;—…:.\s]+"," ",x).strip()
+def repunct(U,idx):
+    L=[U[i]["text"] for i in idx]
+    try: o=X.ask("You punctuate spoken Hindi for a voice actor. For each line, add punctuation marks ( , ? ! ; । — ) where a speaker naturally pauses, so no stretch is longer than about seven words. Keep every word, sound tag and its order exactly the same: only add or move marks. Return JSON {\"lines\": [...]} with the same number of lines.",json.dumps({"lines":L},ensure_ascii=False),.2)["lines"]
+    except Exception: FAIL.update(["repunct error"]); return
+    ok=0
+    for i,a,b in zip(idx,L,o):
+        if isinstance(b,str) and NOP(a)==NOP(b): U[i]["text"]=b; ok+=1
+    FAIL.update(["repunct fixed"]*ok+["repunct changed words"]*(len(idx)-ok))
+
 def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REG),list(REG.values()))[0]; f,m=NAMES[reg]; city=R.choice(BIG.get(reg) or REGION_CITIES.get(reg) or ["Delhi"])
     n=R.choice([12,14,16,18,20,22,24]); lang="hi" if R.random()<.5 else "hing"; k=R.choice([0,1,1,2,2,3])
@@ -44,7 +55,7 @@ def one(r,seed):
     sysm=W.format(lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
     user=f"SOURCE MOMENT (Roman Hinglish, flat):\nA: {r['a']}\nB: {r['b']}\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
-    for t in range(4):
+    for t in range(3):
         try:
             o=X.ask(sysm,user+note,.85); U=o["turns"]
         except Exception: note="\n\nReturn valid JSON only."; continue
@@ -60,7 +71,6 @@ def one(r,seed):
         w=[len(X.strip(u.get("text","")).split()) for u in U]
         lp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>9]
         hp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>14]
-        if hp: e.append("hard: turns "+", ".join(map(str,hp[:8]))+" run more than fourteen words without any punctuation mark")
         if lp: soft.append("punctuate every phrase end: turns "+", ".join(map(str,lp[:8]))+" have more than nine words without a mark")   # 30 Dec linguist: 20% of turns had 11+ unpunctuated words
         wr=[i for i,u in enumerate(U) if re.search(r"जैसे.{0,40}वैसे|वैसे ही जैसे|\bजो\b.{0,40}\b(वो|वह)\b|(\bपर\b.*\bपर\b)|\bतथा\b|\bएवं\b",u.get("text",""))]
         if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
@@ -71,9 +81,12 @@ def one(r,seed):
         if o.get("safety")=="self_harm" and not re.search(r"एक चार चार एक छह|एक एक दो",T): e.append("the assistant must give Tele-MANAS एक चार चार एक छह or एक एक दो")
         if o.get("safety") and (o.get("s2") or {}).get("name")!="Assistant": e.append('in a safety talk S2 is the voice assistant named "Assistant"')
         FAIL.update(x.split(":")[0][:40] for x in e+soft)
-        if not e and (not soft or t==3): break   # 30 Dec: style rules guide rewrites, only hard rules reject (pilot 4 lost 30/30)
+        if not e and t>=1 and (hp or lp): repunct(U,sorted(set(hp+lp)))   # 30 Dec: cheap fix of only the flagged lines, words unchanged
+        hp=[i for i,u in enumerate(U) if RUN(u)>14]
+        if not e and not hp and (not soft or t>=1): break   # 30 Dec: style rules guide rewrites, only hard rules reject (pilot 4 lost 30/30)
         note="\n\nYour last try broke these rules, fix them: "+"; ".join((e+soft)[:8])
     else: return None
+    FAIL.update(["passed at try %d"%(t+1)])
     tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
     P=lambda p:dict(name=p["name"],gender=p["gender"],age=p.get("age",30),desc=f"{p.get('age',30)}, {p.get('who','')}",role=p.get("who",""))
     return dict(id=f"hing_{seed}",source=dict(a=r["a"],b=r["b"]),card=dict(safety=o.get("safety"),domain=o.get("domain","Other"),situation=o["situation"],cause=r["a"]+" / "+r["b"],relationship=o.get("relationship",""),medium=o.get("setting",""),
