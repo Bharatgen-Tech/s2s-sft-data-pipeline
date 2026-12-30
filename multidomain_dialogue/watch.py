@@ -55,8 +55,13 @@ while True:
         if u not in keep: A.append(f"judge {u} dead >30 min -> removed from list")
     R.append(f"judges up {len(up)}: {', '.join(up)}")
     gens = int(sh("pgrep -fa '[g]en_dom.py' | grep -c out_judged").strip() or 0); R.append(f"generators running {gens}")
-    if gens < 12: A.append(f"only {gens} generators running")
-    if not sh("pgrep -f '[o]vernight.py'").strip(): A.append("overnight.py NOT running")
+    ENGDONE = "OVERNIGHT_DONE" in open(H + "/overnight.log").read()[-20000:]   # 30 Dec: English finished on purpose at 1,000 h/domain; watch the rewrite and SODA instead
+    if not ENGDONE:
+        if gens < 12: A.append(f"only {gens} generators running")
+        if not sh("pgrep -f '[o]vernight.py'").strip(): A.append("overnight.py NOT running")
+    else:
+        if int(sh("pgrep -fc '[s]oda_mass.py'").strip() or 0) < 24: A.append("SODA shards below 24")
+        if os.path.exists(H + "/express_run.sh") and len(open(H + "/export/keep.txt").read().split()) > sum(len(f) for _, _, f in os.walk(H + "/out_express")) and int(sh("pgrep -fc '[e]xpress_mass.py'").strip() or 0) < 24: A.append("rewrite shards below 24 before finishing")
     # crashes from generator logs (lines since last check)
     errs = lines = 0; ec = collections.Counter()
     for f in glob.glob(H + "/logs/*.log"):
