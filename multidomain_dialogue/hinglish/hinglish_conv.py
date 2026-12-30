@@ -1,6 +1,8 @@
 """Hinglish-Everyday-Conversations-1M seeds -> full Hindi / Hinglish two-speaker talks with voice directions (30 Dec).
 A seed is one line + one reply (Roman Hinglish, GPT-made); Qwen builds a whole conversation around that moment, written in Devanagari.
 Same expressive rules and safety rule as soda_conv.py. Usage: hinglish_conv.py SHARD WORKERS [--n N]  (input /nvme/.../hinglish_conv/in/SHARD.json)"""
+import collections
+FAIL=collections.Counter()
 import json,os,re,sys,random,time,threading,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import express_pass as X
 from pools import NAMES,REGION_CITIES
@@ -13,6 +15,13 @@ LANG={"hi":"Everyday spoken Hindi: only the English words people always say anyw
 W="""You turn one short line and its reply from an everyday Hinglish chat into ONE full, natural conversation between two people in India, for a voice dataset. The line only gives the moment: invent who they are, why it matters to them, a small detail only these two know, a worry or a disagreement, and how it ends. Never copy the source lines.
 - Language: {lang}. Write every line in DEVANAGARI script. English words are written in Devanagari too (फ़ोन, ऑफ़िस, सॉरी). No Latin letters at all. Numbers in words, no digits.
 - Spoken, not written: reactions first (अरे!, हाय!, अच्छा?, हम्म, क्या?!), repeated words, half sentences, teasing between close people. No textbook or shuddh Hindi between friends (not अत्यंत, कृपया, धन्यवाद), no speeches, no advice-column lines, no thanking in every turn, never name your own feeling.
+- SPOKEN, NOT TRANSLATED (linguist review, 30 Dec): think in Hindi the way these two would say it aloud; never compose in English and translate. Spoken word order: the main point first, extra bits added after the verb; tag questions (ना?, है ना?, नहीं क्या?); repeating a verb for weight. No written connectors (जैसे…वैसे, जो…वो, जिससे, तथा, एवं, कि-clauses), only one पर or लेकिन in a sentence.
+- PUNCTUATE EVERY PHRASE: put a mark ( , ? ! ; । — ) at the end of every phrase, where a person pauses. Never more than nine words without a mark. Punctuation marks the pauses INSIDE a turn: keep long turns long and full of real content (a story, a reason, a worry, a detail only these two know), with commas between their phrases. Never chop the talk into tiny empty lines like "मैं तो सोच रही हूँ।" / "क्या सोच रही हो अब?"; every line moves the talk forward.
+- Written-translated → spoken (from the linguist):
+  "बिल्कुल वैसे जैसे हमने उस बार ओबेरोई में देखा था।" → "हाँ यार! हमने उस बार ओबेरोई में देखा था ना बिल्कुल वैसे।"
+  "क्या? रॉयल? मतलब सबको जोधपुरी और लहंगा पहनना पड़ेगा?" → "रॉयल थीम? मतलब सबको जोधपुरी पहनना पड़ेगा, या फिर लहंगा पहनना पड़ेगा?"
+  "पर तान्वी, ये आइडिया तो कमाल का है पर प्लानिंग तो बहुत—" → "ये आइडिया तो कमाल का है; पर प्लानिंग तो बहुत—"
+  "तुम्हें पता है ना भोपाल में इतने लोग कहाँ से मैनेज होंगे?" → "तुम्हें पता है ना? भोपाल में इतने लोग कहाँ से मैनेज होंगे?"
 - These two are from {city}; their words, food, places and family ties fit that city today.
 - Turn lengths very uneven: many of one to five words, most six to sixteen, two to four turns of twenty to forty words where someone tells a story or lets a worry out.
 - Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). Decide phone or in person and stay with it.
@@ -35,11 +44,11 @@ def one(r,seed):
     sysm=W.format(lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
     user=f"SOURCE MOMENT (Roman Hinglish, flat):\nA: {r['a']}\nB: {r['b']}\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
-    for t in range(3):
+    for t in range(4):
         try:
             o=X.ask(sysm,user+note,.85); U=o["turns"]
         except Exception: note="\n\nReturn valid JSON only."; continue
-        e=[]
+        e=[]; soft=[]
         if abs(len(U)-n)>4: e.append(f"write {n} turns")
         for i,u in enumerate(U):
             s=X.strip(u.get("text",""))
@@ -49,13 +58,21 @@ def one(r,seed):
             if not DEV.search(s): e.append(f"turn {i}: no Hindi words")
         a=[i for i,u in enumerate(U) if ACT.search(u.get("voice",""))]
         w=[len(X.strip(u.get("text","")).split()) for u in U]
-        if sum(x<=5 for x in w)<.2*len(w): e.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
+        lp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>9]
+        hp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>14]
+        if hp: e.append("hard: turns "+", ".join(map(str,hp[:8]))+" run more than fourteen words without any punctuation mark")
+        if lp: soft.append("punctuate every phrase end: turns "+", ".join(map(str,lp[:8]))+" have more than nine words without a mark")   # 30 Dec linguist: 20% of turns had 11+ unpunctuated words
+        wr=[i for i,u in enumerate(U) if re.search(r"जैसे.{0,40}वैसे|वैसे ही जैसे|\bजो\b.{0,40}\b(वो|वह)\b|(\bपर\b.*\bपर\b)|\bतथा\b|\bएवं\b",u.get("text",""))]
+        if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
+        if sum(x>=16 for x in w)<2: soft.append("add two to four longer turns of sixteen to forty words where someone tells a story or explains a worry, with commas between phrases")
+        if sum(x<=5 for x in w)<.2*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
         if len(a)>=2: e.append("voice must describe only sound, no body actions, in turns "+", ".join(map(str,a[:6])))
         T=" ".join(X.strip(u.get("text","")) for u in U)
         if o.get("safety")=="self_harm" and not re.search(r"एक चार चार एक छह|एक एक दो",T): e.append("the assistant must give Tele-MANAS एक चार चार एक छह or एक एक दो")
         if o.get("safety") and (o.get("s2") or {}).get("name")!="Assistant": e.append('in a safety talk S2 is the voice assistant named "Assistant"')
-        if not e: break
-        note="\n\nYour last try broke these rules, fix them: "+"; ".join(e[:8])
+        FAIL.update(x.split(":")[0][:40] for x in e+soft)
+        if not e and (not soft or t==3): break   # 30 Dec: style rules guide rewrites, only hard rules reject (pilot 4 lost 30/30)
+        note="\n\nYour last try broke these rules, fix them: "+"; ".join((e+soft)[:8])
     else: return None
     tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
     P=lambda p:dict(name=p["name"],gender=p["gender"],age=p.get("age",30),desc=f"{p.get('age',30)}, {p.get('who','')}",role=p.get("who",""))
@@ -83,4 +100,4 @@ if __name__=="__main__":
         while True: time.sleep(30); print(time.strftime("%H:%M"),c,f"{c['done']/(time.time()-t0)*3600:.0f}/h",flush=True)
     threading.Thread(target=log,daemon=True).start()
     with cf.ThreadPoolExecutor(w) as ex: list(ex.map(go,T))
-    print("finished",c,flush=True)
+    print("fail reasons",FAIL.most_common(10)); print("finished",c,flush=True)
