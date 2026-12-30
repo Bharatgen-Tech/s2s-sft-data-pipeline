@@ -4,7 +4,7 @@ Originals are never changed; output goes to OUT/<domain>/<id>.json with card["ex
 Usage: express_pass.py OUT --n 25 [--judge-old] | --demo gen.json out.json"""
 import json,os,re,sys,random,time,urllib.request,collections,concurrent.futures as cf
 H="/nvme/dhruv.patil_text_data/multidomain_night/"; sys.path.insert(0,H+"code"); import judge as J
-URL="@"+H+"judge_urls.txt"
+URL="@"+os.environ.get("XURLS",H+"judge_urls.txt")   # 30 Dec: express run uses its own 2 nodes (express_urls.txt); SODA uses judge_urls.txt
 RULES="""FEELING MOVES LIKE IN REAL LIFE
 - Decide first how much feeling this talk really has. An ordinary booking, bill or information call stays mostly level: small human colour only (a relieved laugh, a tired sigh, mild irritation, a smile). Only talks with something at stake have a real peak. Friends and family are livelier than strangers. At most one or two peaks in a talk.
 - A person builds up to a peak over two or three of their own turns and comes down over two or three: worried, then upset, then shouting; shouting, then still sharp, then tired, then calm. Never from calm to shouting or from crying to cheerful in one step. Only real sudden news (a win, a shock, a joke landing) may jump, and what follows keeps a trace of it for some turns.

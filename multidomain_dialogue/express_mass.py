@@ -2,7 +2,8 @@
 import json,os,sys,time,threading,random,concurrent.futures as cf
 H="/nvme/dhruv.patil_text_data/multidomain_night/"; sys.path.insert(0,H+"code"); import express_pass as X
 s,n,w=map(int,sys.argv[1:4]); O=H+"out_express/"; C=json.load(open(H+"totals_cache.json"))
-T=[k for k,v in C.items() if v[1] and hash_(k)%n==s] if False else [k for i,k in enumerate(sorted(k for k,v in C.items() if v[1])) if i%n==s]
+K=sorted(l.split("/out_judged/")[1] for l in open(H+"export/keep.txt").read().split("\n") if l)   # 30 Dec: the cleaned list (295,227 talks), not every pass
+T=[k for i,k in enumerate(K) if i%n==s]
 random.Random(s).shuffle(T); c=dict(done=0,none=0,err=0); L=threading.Lock(); t0=time.time()
 for d in os.listdir(H+"out_judged"): os.makedirs(O+d,exist_ok=True)
 def go(k):
