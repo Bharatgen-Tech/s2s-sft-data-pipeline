@@ -43,11 +43,13 @@ def one(r,seed):
         if abs(len(U)-n)>4: e.append(f"write {n} turns")
         for i,u in enumerate(U):
             s=X.strip(u.get("text",""))
-            if re.search(r"[A-Za-z]",s): e.append(f"turn {i}: Latin letters, write it in Devanagari")
+            if any(ch.isalpha() and not "\u0900"<=ch<="\u097F" for ch in s): e.append(f"turn {i}: letters from another script (Latin, Cyrillic, Urdu...), write every word in Devanagari")   # 30 Dec: a name came out in Cyrillic ("Танви")
             if re.search(r"\d",s): e.append(f"turn {i}: digits")
             if re.search(r"\[(?!(?:laughs|chuckles|sighs|gasps|sniffs)\])",u.get("text","")): e.append(f"turn {i}: only the five listed sounds")
             if not DEV.search(s): e.append(f"turn {i}: no Hindi words")
         a=[i for i,u in enumerate(U) if ACT.search(u.get("voice",""))]
+        w=[len(X.strip(u.get("text","")).split()) for u in U]
+        if sum(x<=5 for x in w)<.2*len(w): e.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
         if len(a)>=2: e.append("voice must describe only sound, no body actions, in turns "+", ".join(map(str,a[:6])))
         T=" ".join(X.strip(u.get("text","")) for u in U)
         if o.get("safety")=="self_harm" and not re.search(r"एक चार चार एक छह|एक एक दो",T): e.append("the assistant must give Tele-MANAS एक चार चार एक छह or एक एक दो")
