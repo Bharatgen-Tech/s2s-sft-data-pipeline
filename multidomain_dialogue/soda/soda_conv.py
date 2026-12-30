@@ -12,7 +12,7 @@ W="""You turn a short American-style chat into ONE full Indian conversation for 
 - It is talk, not writing: contractions (don't, it's, I'll), simple words, small everyday grammar of Indian English; nobody explains things both already know, nobody speaks in complete tidy sentences all the time. "I had a bath", not "I washed my body".
 - Decide phone or in person and stay with it: on the phone nobody can see, point at or hand over anything. The end is a real goodbye on the phone, or a natural last word in person.
 - Most of the talk is ordinary; at most three exclamation marks in all.
-- Exactly {n} turns, {first} speaks first. {cuts} A real opening for this moment and a real ending.
+- Exactly {n} turns, {first} speaks first. At least {short} of them are only one to five words (a quick reaction, a one-word answer, a question back). {cuts} A real opening for this moment and a real ending.
 - {lang} Numbers in words, no digits.
 - SOUNDS inside a line, exactly where they happen, only these: [laughs] [chuckles] [sighs] [gasps] [sniffs]; never two in one line. {snd}
 - THE END: the last two to four turns really close the talk (what happens next, a goodbye, a last joke or a soft word); it never stops in the middle of the matter.
@@ -38,7 +38,7 @@ def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in t
         if tag: u["text"]=tag+" "+t.lstrip()
 def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REGION_W),list(REGION_W.values()))[0]; f,m=NAMES[reg]; city=R.choice(REGION_CITIES.get(reg) or ["Delhi"]); n=R.choice([12,14,16,18,20,22,24,28]); pure=R.random()<.5; z=R.random(); snd="This talk has a light side: find it (teasing, an absurd detail, a silly mistake) and let both people laugh, 2 to 4 laughs or chuckles in all. If the matter is truly grave, use sighs or sniffs instead and no laugh." if z<.45 else "One or two sounds in this talk, whichever the moment really brings." if z<.85 else "No sounds in this talk."; k=R.choices([0,1,2,3],[.08,.3,.37,.25])[0]   # 30 Dec: 0.7 cut-ins/talk vs 1.7 in multi-domain
-    sysm=W.format(n=n,first="S1",snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.",lang="Pure English, not one Hindi or regional word." if pure else "English with one to four common Indian words in the whole talk (arre, yaar, na, accha, haan), never a Hindi sentence.")
+    sysm=W.format(n=n,short=max(3,round(.22*n)),first="S1",snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.",lang="Pure English, not one Hindi or regional word." if pure else "English with one to four common Indian words in the whole talk (arre, yaar, na, accha, haan), never a Hindi sentence.")
     user=f"SOURCE\nWhat happens: {r['narrative']}\n"+"\n".join(f"{a}: {u}" for a,u in zip(r["speakers"],r["dialogue"]))+f"\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
     for t in range(3):
@@ -69,7 +69,7 @@ def one(r,seed):
         w=[len(X.strip(u["text"]).split()) for u in U]
         if sum(x<=5 for x in w)<.18*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.22*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back)")   # 30 Dec: SODA had 5% vs 22% in multi-domain
         if k and sum(X.strip(u["text"]).endswith("—") for u in U)<k: soft.append(f"{k} line(s) must break off mid-sentence with an em dash (—) and the other person cuts in at once")
-        if not e and (not soft or t==2): break
+        if not e and (not soft or t>=1): break   # 30 Dec: counts now in the prompt; accept after one rewrite (3 tries for 68% of talks cost 2.8x)
         note="\n\nYour last try broke these rules, fix them: "+"; ".join((e+soft)[:8])
     else: return None
     tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
