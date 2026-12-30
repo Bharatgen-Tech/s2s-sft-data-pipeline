@@ -37,7 +37,7 @@ def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in t
         tag="[laughs]" if re.search(r"\blaugh",v) else "[chuckles]" if re.search(r"chuckl|giggl",v) else "[sighs]" if re.search(r"\bsigh",v) else None
         if tag: u["text"]=tag+" "+t.lstrip()
 def one(r,seed):
-    R=random.Random(seed); reg=R.choices(list(REGION_W),list(REGION_W.values()))[0]; f,m=NAMES[reg]; city=R.choice(REGION_CITIES.get(reg) or ["Delhi"]); n=R.choice([12,14,16,18,20,22,24,28]); pure=R.random()<.5; z=R.random(); snd="This talk has a light side: find it (teasing, an absurd detail, a silly mistake) and let both people laugh, 2 to 4 laughs or chuckles in all. If the matter is truly grave, use sighs or sniffs instead and no laugh." if z<.45 else "One or two sounds in this talk, whichever the moment really brings." if z<.85 else "No sounds in this talk."; k=R.choices([0,1,2,3],[.25,.35,.25,.15])[0]
+    R=random.Random(seed); reg=R.choices(list(REGION_W),list(REGION_W.values()))[0]; f,m=NAMES[reg]; city=R.choice(REGION_CITIES.get(reg) or ["Delhi"]); n=R.choice([12,14,16,18,20,22,24,28]); pure=R.random()<.5; z=R.random(); snd="This talk has a light side: find it (teasing, an absurd detail, a silly mistake) and let both people laugh, 2 to 4 laughs or chuckles in all. If the matter is truly grave, use sighs or sniffs instead and no laugh." if z<.45 else "One or two sounds in this talk, whichever the moment really brings." if z<.85 else "No sounds in this talk."; k=R.choices([0,1,2,3],[.08,.3,.37,.25])[0]   # 30 Dec: 0.7 cut-ins/talk vs 1.7 in multi-domain
     sysm=W.format(n=n,first="S1",snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.",lang="Pure English, not one Hindi or regional word." if pure else "English with one to four common Indian words in the whole talk (arre, yaar, na, accha, haan), never a Hindi sentence.")
     user=f"SOURCE\nWhat happens: {r['narrative']}\n"+"\n".join(f"{a}: {u}" for a,u in zip(r["speakers"],r["dialogue"]))+f"\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
@@ -47,7 +47,7 @@ def one(r,seed):
             if o.get("skip"): return dict(skip=str(o["skip"])[:120])
             U=o["turns"]
         except Exception as e: note="\n\nReturn valid JSON only."; continue
-        e=[]
+        e=[]; soft=[]
         if abs(len(U)-n)>4: e.append(f"write {n} turns")
         for i,u in enumerate(U):
             s=X.strip(u["text"])
@@ -66,8 +66,11 @@ def one(r,seed):
         if o.get("safety"):
             e=[x for x in e if not x.startswith("use the given Indian names")]
             if (o.get("s2") or {}).get("name")!="Assistant": e.append('in a safety talk S2 is the voice assistant named "Assistant"')
-        if not e: break
-        note="\n\nYour last try broke these rules, fix them: "+"; ".join(e[:8])
+        w=[len(X.strip(u["text"]).split()) for u in U]
+        if sum(x<=5 for x in w)<.18*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.22*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back)")   # 30 Dec: SODA had 5% vs 22% in multi-domain
+        if k and sum(X.strip(u["text"]).endswith("—") for u in U)<k: soft.append(f"{k} line(s) must break off mid-sentence with an em dash (—) and the other person cuts in at once")
+        if not e and (not soft or t==2): break
+        note="\n\nYour last try broke these rules, fix them: "+"; ".join((e+soft)[:8])
     else: return None
     tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
     P=lambda p:dict(name=p["name"],gender=p["gender"],age=p["age"],desc=f"{p['age']}, {p['who']}",role=p["who"])
