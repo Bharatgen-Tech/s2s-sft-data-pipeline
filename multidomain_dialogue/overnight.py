@@ -86,7 +86,7 @@ while datetime.datetime.now() < DEADLINE:
     if want != state.get("workers", WORKERS) and (want > 2.2 * state.get("workers", WORKERS) or want < state.get("workers", WORKERS) / 2.2):
         sh(f"pkill -f '[g]en_dom.py {OUT}/[a-z_]* --url'"); time.sleep(10); state["workers"] = want; log("servers", len(U), "-> workers/domain", want)
     state.setdefault("workers", want); WORKERS = state["workers"]; save()   # 29 Dec: borrowed nodes come and go; keep the worker count unless the need changes >2.2x (a restart costs ~20 min of output)
-    R = progress(); done = {d for d, n, ok, h in R if h >= TARGET_H} | SKIP
+    R = progress(); TOP = json.load(open(H + "/export/topup.json")) if os.path.exists(H + "/export/topup.json") else {}; done = {d for d, n, ok, h in R if h >= TOP.get(d, TARGET_H)} | SKIP   # 30 Dec: raw hours needed so the CLEANED set has 1,000 h per domain
     # 30 Dec: first bring every domain to FIRST_H. Domains already there pause; the rest share all workers by how far behind they are (Retail alone would have needed 12 more hours)
     need = {d: FIRST_H - h for d, n, ok, h in R if d not in done and h < FIRST_H}
     if need:

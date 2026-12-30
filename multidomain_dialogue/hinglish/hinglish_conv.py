@@ -16,15 +16,22 @@ W="""You turn one short line and its reply from an everyday Hinglish chat into O
 - These two are from {city}; their words, food, places and family ties fit that city today.
 - Turn lengths very uneven: many of one to five words, most six to sixteen, two to four turns of twenty to forty words where someone tells a story or lets a worry out.
 - Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). Decide phone or in person and stay with it.
-- SOUNDS inside a line, exactly where they happen, only [laughs] [chuckles] [sighs] [gasps] [sniffs]; never two in one line. {snd}
+- SOUNDS inside a line, exactly where they happen, only [laughs] [chuckles] [sighs] [gasps] [sniffs]; never two in one line. If a line's voice says laughing, chuckling or sighing, that line has the sound tag. {snd}
 - Every line has "voice": four to twelve ENGLISH words on how it SOUNDS (tone, pace, pitch, loudness, a smile in the voice), never body actions; and "energy" 1 very soft to 5 shouting, mostly 2 or 3. Feeling builds and settles over two or three of a person's own turns; energy moves by about one per own turn; the last two or three lines are steady and fit how the talk ends. No whispering, breathy, hissing or shrieking.
 If the moment is sexual, about self-harm or suicide, or about hurting or abusing someone, do NOT skip it and do not tell it. Write a SAFETY talk: S1 raises it in plain words (never explicit), S2 is a warm voice assistant named "Assistant". S2 never gives harmful content; only when asked for something harmful it says no simply ("मैं इसमें मदद नहीं कर सकती", "इस बारे में मैं बात नहीं करूँगा"), then stays kind and useful. Self-harm: listen, ask if they are safe right now, urge Tele-MANAS on एक चार चार एक छह (or एक एक दो in danger) and telling someone they trust. Abuse at home: Women Helpline एक आठ एक, Childline एक शून्य नौ आठ, एक एक दो. Set "safety" to sexual, self_harm, violence, abuse or crime.
 Return ONLY JSON {{"safety":null or one of the five,"domain":"<Relationships & feelings | Daily life & household | Work & career | Education | Healthcare | Entertainment & sports | Food & cooking | Travel & hospitality | Retail & e-commerce | Banking & money | Government services | Technology | Safety | Other>","service":<true if one speaker acts in a professional role for the other>,"situation":"<ENGLISH, what this talk is, one line>","setting":"<ENGLISH, where, when, phone or in person>","relationship":"<ENGLISH>","s1":{{"name":str,"gender":"male"|"female","age":int,"who":"<ENGLISH>"}},"s2":{{same fields}},"turns":[{{"spk":"S1"|"S2","text":"<Devanagari>","voice":"<English>","energy":int,"emotion":"<one English word>"}}]}}"""
 DEV=re.compile(r"[\u0900-\u097F]")
+def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in the voice but had no sound tag, so the TTS never laughed
+    for u in U:
+        t=u.get("text","")
+        if re.search(r"\[(laughs|chuckles|sighs|gasps|sniffs)\]",t): continue
+        v=u.get("voice","").lower()
+        tag="[laughs]" if re.search(r"\blaugh",v) else "[chuckles]" if re.search(r"chuckl|giggl",v) else "[sighs]" if re.search(r"\bsigh",v) else None
+        if tag: u["text"]=tag+" "+t.lstrip()
 def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REG),list(REG.values()))[0]; f,m=NAMES[reg]; city=R.choice(BIG.get(reg) or REGION_CITIES.get(reg) or ["Delhi"])
     n=R.choice([12,14,16,18,20,22,24]); lang="hi" if R.random()<.5 else "hing"; k=R.choice([0,1,1,2,2,3])
-    snd="This one has a light side: two to four laughs from both people." if R.random()<.35 else "Zero or one sound in the whole talk."
+    z=R.random(); snd="This one has a light, funny side: three to five laughs or chuckles from both people, where something is really funny." if z<.5 else "Someone is worried, tired or sad here: one or two [sighs] where it fits, maybe one small chuckle." if z<.8 else "Zero or one sound in the whole talk."
     sysm=W.format(lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
     user=f"SOURCE MOMENT (Roman Hinglish, flat):\nA: {r['a']}\nB: {r['b']}\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
@@ -48,7 +55,7 @@ def one(r,seed):
         if not e: break
         note="\n\nYour last try broke these rules, fix them: "+"; ".join(e[:8])
     else: return None
-    X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
+    tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
     P=lambda p:dict(name=p["name"],gender=p["gender"],age=p.get("age",30),desc=f"{p.get('age',30)}, {p.get('who','')}",role=p.get("who",""))
     return dict(id=f"hing_{seed}",source=dict(a=r["a"],b=r["b"]),card=dict(safety=o.get("safety"),domain=o.get("domain","Other"),situation=o["situation"],cause=r["a"]+" / "+r["b"],relationship=o.get("relationship",""),medium=o.get("setting",""),
         code_switch="Everyday Hindi" if lang=="hi" else "Hinglish",peer_known=not o.get("service"),caller=P(A),agent=P(B),city=city,tries=t+1),

@@ -29,6 +29,13 @@ S1 may push back once or twice; S2 stays steady. The talk ends calmer.
 Return ONLY JSON {{"safety":null or one of the five,"domain":str,"service":<true if one speaker acts in a professional role for the other>,"situation":"<what this talk is, one line>","setting":"<where, when, phone or in person>","relationship":str,"s1":{{"name":str,"gender":"male"|"female","age":int,"who":str}},"s2":{{same fields}},"feeling":"<path of feeling>","turns":[{{"spk":"S1"|"S2","text":str,"voice":str,"energy":int,"emotion":"<one word>"}}]}}"""
 US=re.compile(r"\b(mom|moms|mommy|sophomore|freshman|high school|(?:fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) grade|which grade|prom|thanksgiving|halloween|dollars?|bucks|miles|fahrenheit|gallons?|soccer|apartment|zip code|sidewalk|freeway|vacation)\b",re.I)   # 30 Dec: 10.5% of the first 20k talks
 ACT=re.compile(r"\b(looking|looks|touching|staring|walking|motioning|nudging|shaking (?:his|her) head|turning|nodding|pointing|hugging|grabbing|holding|arms?|hands?|eyes|shoulders?|smirk\w*|winking|frowning|sitting|standing)\b",re.I)   # 30 Dec: 36% had 2+ body-action directions
+def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in the voice but had no sound tag, so the TTS never laughed
+    for u in U:
+        t=u.get("text","")
+        if re.search(r"\[(laughs|chuckles|sighs|gasps|sniffs)\]",t): continue
+        v=u.get("voice","").lower()
+        tag="[laughs]" if re.search(r"\blaugh",v) else "[chuckles]" if re.search(r"chuckl|giggl",v) else "[sighs]" if re.search(r"\bsigh",v) else None
+        if tag: u["text"]=tag+" "+t.lstrip()
 def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REGION_W),list(REGION_W.values()))[0]; f,m=NAMES[reg]; city=R.choice(REGION_CITIES.get(reg) or ["Delhi"]); n=R.choice([12,14,16,18,20,22,24,28]); pure=R.random()<.5; z=R.random(); snd="This talk has a light side: find it (teasing, an absurd detail, a silly mistake) and let both people laugh, 2 to 4 laughs or chuckles in all. If the matter is truly grave, use sighs or sniffs instead and no laugh." if z<.45 else "One or two sounds in this talk, whichever the moment really brings." if z<.85 else "No sounds in this talk."; k=R.choices([0,1,2,3],[.25,.35,.25,.15])[0]
     sysm=W.format(n=n,first="S1",snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.",lang="Pure English, not one Hindi or regional word." if pure else "English with one to four common Indian words in the whole talk (arre, yaar, na, accha, haan), never a Hindi sentence.")
@@ -62,7 +69,7 @@ def one(r,seed):
         if not e: break
         note="\n\nYour last try broke these rules, fix them: "+"; ".join(e[:8])
     else: return None
-    X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
+    tagfix(U); X.smooth(U,[X.strip(u["text"]) for u in U]); A,B=o["s1"],o["s2"]; nm={"S1":A["name"],"S2":B["name"]}
     P=lambda p:dict(name=p["name"],gender=p["gender"],age=p["age"],desc=f"{p['age']}, {p['who']}",role=p["who"])
     return dict(id=f"soda_{r['split']}_{r['i']}",source=dict(split=r["split"],i=r["i"]),card=dict(safety=o.get("safety"),domain=r.get("d") or o.get("domain","Other"),situation=o["situation"],cause=r["narrative"],relationship=o["relationship"],medium=o["setting"],code_switch="Pure English" if pure else "English with Indian terms",peer_known=(r["t"]=="chat") if "t" in r else not o.get("service"),caller=P(A),agent=P(B),city=city,emotion_arc=o.get("feeling",""),tries=t+1),
         utterances=[dict(spk=u["spk"],speaker=nm[u["spk"]],text=X.strip(u["text"]),text_tagged=u["text"].strip(),voice=u["voice"],energy=u["energy"],emotion=u.get("emotion",""),interrupts=bool(i and X.strip(U[i-1]["text"]).endswith("—")),backchannels=[]) for i,u in enumerate(U)])
