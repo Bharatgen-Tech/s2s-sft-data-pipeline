@@ -12,10 +12,11 @@ import json, os, subprocess, time, glob, re, collections, datetime
 H = "/nvme/dhruv.patil_text_data/multidomain_night"; CODE = H + "/code"; OUT = H + "/out_judged"; URLS = H + "/urls.txt"
 TAKEN = "/nvme/dhruv.patil_text_data/night/taken_by_other.txt"; START = "/fsx/speech_data/team_folders/dhruv.patil/BFSI_v3/scripts/night/start_gptoss_node.sh"
 DEADLINE = datetime.datetime(2027, 1, 3, 9, 0)            # IST; run stops earlier once every domain has TARGET_H passing hours
-TARGET_H = 2000
+TARGET_H = 1000
+FIRST_H = 1000
 SKIP = {"BFSI", "QnA education"}   # user 27 Dec: we already have these sets; keep what was made, generate no more
-OURS = ["10.20.205.50", "10.20.235.133"]
-NEVER = {"10.20.193.129", "10.20.196.218", "10.20.218.215", "10.20.222.235", "10.20.204.252", "10.20.198.82", "10.20.144.213", "10.20.229.109", "10.20.173.10", "10.20.183.3", "10.20.188.73", "10.20.197.208", "10.20.239.233"}   # this machine, no-go, vansh
+OURS = ["10.20.235.133"]   # 28 Dec 14:30: 205.50 (node-32) and 218.142 (node-34) became Qwen judges reading the model from /fsx
+NEVER = {"10.20.181.135", "10.20.193.129", "10.20.196.218", "10.20.218.215", "10.20.222.235", "10.20.204.252", "10.20.198.82", "10.20.144.213", "10.20.229.109", "10.20.173.10", "10.20.183.3", "10.20.188.73", "10.20.197.208", "10.20.239.233"}   # this machine, no-go, vansh
 NODES = [l.split("\t")[0] for l in open("/fsx/speech_data/team_folders/dhruv.patil/sft-data/docs/node_names.tsv").read().splitlines()[1:]]
 WORKERS = int(os.environ.get("WORKERS", "150"))
 DOMS = list(json.load(open(CODE + "/situations.json")))
@@ -38,12 +39,17 @@ def node_free(h):
     o = ssh(h, "nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; echo ---; docker ps --format '{{.Names}}'")
     if "---" not in o: return False
     mem, names = o.split("---", 1); m = [int(x) for x in mem.split() if x.strip().isdigit()]
-    return len(m) == 8 and max(m) < 1000
+    if not (len(m) == 8 and max(m) < 1000): return False
+    others = [l for l in sh(f"squeue -h -w ip-{h.replace('.', '-')} -o '%u'").split() if l != "dhruv.patil"]   # 27 Dec: GPUs idle but SLURM gave the node to someone -> not free
+    return not others
 def gen_running(d): return sh(f"pgrep -f '[g]en_dom.py {OUT}/{slug(d)} .*--domains'").strip() != ""
+WK = {}
+def running_workers(d):
+    m = re.search(r'--workers (\d+)', sh(f"pgrep -af '[g]en_dom.py {OUT}/{slug(d)} .*--domains'")); return int(m.group(1)) if m else 0
 def start_gen(d, k):
     os.makedirs(f"{OUT}/{slug(d)}", exist_ok=True)
-    sh(f"cd {CODE} && JTHINK=1 JMAX=24000 nohup python3 gen_dom.py {OUT}/{slug(d)} --url @{URLS} --domains {json.dumps(d)} --per 110000 --workers {WORKERS} "
-       f"--scenarios {H}/scenarios/{slug(d)}.jsonl --seed {1000 + k} --start {k * 10000000 + 7000000} --judge-url @{H}/judge_urls.txt --compose >> {H}/logs/{slug(d)}.log 2>&1 &")   # 27 Dec: one dialogue per scenario row; ids k*1e7+5e6+row
+    sh(f"cd {CODE} && JTHINK=1 JMAX=24000 JBUD=3000 CBUD=2000 CREM=1 TMIX=1 MOBILE=1 TURNX=1.5 JROUNDS=3 nohup python3 gen_dom.py {OUT}/{slug(d)} --url @{URLS} --domains {json.dumps(d)} --per 220000 --workers {WK.get(d, WORKERS)} "
+       f"--scenarios {H}/scenarios_v3/{slug(d)}.jsonl --seed {1000 + k} --start {k * 10000000 + 7000000} --judge-url @{H}/judge_urls.txt --compose >> {H}/logs/{slug(d)}.log 2>&1 &")   # 27 Dec: one dialogue per scenario row; ids k*1e7+5e6+row
 def progress():
     rows = []
     for d in DOMS:
@@ -62,7 +68,7 @@ while datetime.datetime.now() < DEADLINE:
     for h in OURS + state["started_nodes"]:
         if not any(f"//{h}:" in u for u in U) and h not in open(TAKEN).read() and not os.path.exists(H + "/hands_off") and node_free(h):
             log("gpt-oss down on", h, "and node free: starting"); log(sh(f"bash {START} {h}", 1500).strip()[-200:])
-    for h in NODES:
+    for h in []:   # 29 Dec: automatic node taking switched OFF (it queued judges on 14 nodes minutes before supreet's training started); nodes are only added by hand after a check
         if h in NEVER or h in hosts or h in state.get("judge_nodes", []) or h in open(TAKEN).read(): continue
         if node_free(h):
             with open(TAKEN, "a") as f: f.write(f"{h}   # dhruv.patil multi-domain overnight text run took it {time.strftime('%d %b %H:%M')}\n")
@@ -71,26 +77,36 @@ while datetime.datetime.now() < DEADLINE:
                 state.setdefault("judge_nodes", []).append(h); save(); log("free node", h, f"({free_gb} GB free) -> starting Qwen judge")
                 sh(f"nohup bash {H}/start_judge_node.sh {h} >> {H}/logs/judge_{h}.log 2>&1 &"); continue
             state["started_nodes"].append(h); save(); log("free node", h, "-> starting gpt-oss"); log(sh(f"bash {START} {h}", 1500).strip()[-200:])
-            sh(f"cd /fsx/speech_data/team_folders/dhruv.patil/sft-data/scripts/slurm && sbatch -w ip-{h.replace('.', '-')} hold_node.sbatch")
+            pass   # 29 Dec: user: no SLURM for our processes, docker only
     U = live_urls(OURS + state["started_nodes"])
     if U: open(URLS + ".tmp", "w").write(",".join(U)); os.replace(URLS + ".tmp", URLS)
     # 2. generators
-    want = 50   # 27 Dec: bounded by the 3 Qwen judge nodes (~384 concurrent seqs), not by gpt-oss          # workers per domain follow the number of live servers (48 servers -> 150)
-    if want != state.get("workers", WORKERS) and (want > 1.5 * state.get("workers", WORKERS) or want < state.get("workers", WORKERS) / 1.5):
-        sh(f"pkill -f '[g]en_dom.py {OUT}/[a-z_]* --url'"); time.sleep(10); log("servers", len(U), "-> workers/domain", want)
-    state["workers"] = WORKERS = want; save()
+    nj = len([u for u in open(H + "/judge_urls.txt").read().split(",") if u.strip()])
+    want = max(50, round(nj * (470 if os.path.exists(H + "/int4_ready") else 160) / 12 / 0.58))   # 27 Dec: ~160 seqs per FP8-KV judge (KV-bound); ~58% of a worker's time is on the judge          # workers per domain follow the number of live servers (48 servers -> 150)
+    if want != state.get("workers", WORKERS) and (want > 2.2 * state.get("workers", WORKERS) or want < state.get("workers", WORKERS) / 2.2):
+        sh(f"pkill -f '[g]en_dom.py {OUT}/[a-z_]* --url'"); time.sleep(10); state["workers"] = want; log("servers", len(U), "-> workers/domain", want)
+    state.setdefault("workers", want); WORKERS = state["workers"]; save()   # 29 Dec: borrowed nodes come and go; keep the worker count unless the need changes >2.2x (a restart costs ~20 min of output)
     R = progress(); done = {d for d, n, ok, h in R if h >= TARGET_H} | SKIP
+    # 30 Dec: first bring every domain to FIRST_H. Domains already there pause; the rest share all workers by how far behind they are (Retail alone would have needed 12 more hours)
+    need = {d: FIRST_H - h for d, n, ok, h in R if d not in done and h < FIRST_H}
+    if need:
+        done |= {d for d, n, ok, h in R if h >= FIRST_H}; tot = 12 * WORKERS; s = sum(max(v, 60) for v in need.values())
+        WK.clear(); WK.update({d: int(max(300, min(2400, tot * max(v, 60) / s))) for d, v in need.items()})
+        for d in need:   # restart a generator only when its share is far off, one per round
+            w = running_workers(d)
+            if w and not .5 < w / WK[d] < 2: sh(f"pkill -f '[g]en_dom.py {OUT}/{slug(d)} '"); log("new share", d, w, "->", WK[d]); time.sleep(3); break
+    else: WK.clear()
     for k, d in enumerate(DOMS):
         if d in done:
             if gen_running(d): sh(f"pkill -f '[g]en_dom.py {OUT}/{slug(d)} '"); log("target reached, stopped", d)
-        elif not gen_running(d) and U and os.path.exists(f"{H}/scenarios/{slug(d)}.jsonl"): start_gen(d, k); log("started generator", d)
+        elif not gen_running(d) and U and os.path.exists(f"{H}/scenarios_v3/{slug(d)}.jsonl"): start_gen(d, k); log("started generator", d)
     if len(done) == len(DOMS): log("all domains reached", TARGET_H, "h"); break
     # 3. repair pass every 90 min
     if False:   # 27 Dec: old gpt-oss repair disabled on the judged pool (it crashed on compose output and passed dialogues without the Qwen judge)
         for d in DOMS: sh(f"cd {CODE} && nohup python3 gen_dom.py {OUT}/{slug(d)} --url @{URLS} --repair --workers 20 >> {H}/logs/repair_{slug(d)}.log 2>&1 &")
         state["last_repair"] = time.time(); save(); log("repair pass started")
     log("servers", len(U), "| " + " | ".join(f"{d[:12]} {ok}/{n} {h:.0f}h" for d, n, ok, h in R), "| total", sum(r[2] for r in R), "passed", f"{sum(r[3] for r in R):.0f} h")
-    time.sleep(600)
+    time.sleep(240)
 # deadline
 log("deadline: stopping generators"); sh(f"pkill -f '[g]en_dom.py {OUT}/'"); time.sleep(20)
 for d in []: sh(f"cd {CODE} && timeout 2400 python3 gen_dom.py {OUT}/{slug(d)} --url @{URLS} --repair --workers 40 >> {H}/logs/repair_{slug(d)}.log 2>&1 &")
@@ -110,7 +126,7 @@ for _ in range(36):            # our 6 shared nodes: free each once nobody uses 
     for h in list(left):
         if busy(h) == 0 and (time.sleep(60) or busy(h) == 0): free(h); left.remove(h)
     if not left: break
-    time.sleep(600)
+    time.sleep(240)
 if left: log("still in use by the night chain, left up:", left)
 for d in DOMS: sh(f"cd {CODE} && python3 eval_duplex.py {OUT}/{slug(d)} > {H}/metrics_{slug(d)}.txt 2>&1", 1200)
 R = progress(); log("FINAL", " | ".join(f"{d} {ok}/{n} {h:.1f}h" for d, n, ok, h in R)); log("OVERNIGHT_DONE")

@@ -1,7 +1,18 @@
 """Final judge (27 Dec 2026): a stronger, different model (Qwen3.5-397B-A17B) reads the WHOLE dialogue like a listener and scores
 everything at once. Used by gen_dom.py as the last gate (judge(...) -> verdict, scores, per-turn issues with fixes), and standalone:
     python judge.py URLS_FILE DIR_OR_JSONL [N]      score N passing dialogues, print a summary (for testing / auditing a pool)"""
-import json, re, random, sys, urllib.request, time, glob, os, collections
+import threading, time
+import json, re, random, sys, urllib.request, time, glob, os, collections, threading, inspect
+TOK = threading.local()   # per-thread token ledger: TOK.log = [(stage, prompt_tokens, completion_tokens, seconds)]
+def _post(url, b, timeout, stage=None):
+    _bud = os.environ.get("JBUD" if stage == "judge" else "CBUD")   # 29 Dec: hard cap on reasoning tokens (server needs --reasoning-parser qwen3 --reasoning-config). Judge capped at 3000 agreed with two full judgings 122/160 each; the two full ones agree 120/160
+    if _bud and int(_bud) > 0:
+        _o = json.loads(b)
+        if (_o.get("chat_template_kwargs") or {}).get("enable_thinking"): _o["thinking_token_budget"] = int(_bud); b = json.dumps(_o).encode()
+    t0 = time.time(); r = json.load(urllib.request.urlopen(urllib.request.Request(url, b, {"Content-Type": "application/json"}), timeout=timeout)); u = r.get("usage") or {}
+    if not hasattr(TOK, "log"): TOK.log = []
+    TOK.log.append((stage or inspect.stack()[1].function, u.get("prompt_tokens", 0), u.get("completion_tokens", 0), round(time.time() - t0, 1)))
+    return r["choices"][0]["message"]["content"]
 
 JUDGE = """You are the final quality judge for a dataset of realistic Indian two-person conversations (Indian English, phone or in person),
 used to train a duplex speech model. Read the whole conversation as a careful Indian listener would and judge it strictly.
@@ -46,6 +57,20 @@ JUDGE += "\nRULES:\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file
 AXES = ["naturalness", "facts", "logic", "roles", "indian_realism", "emotion", "situation_fit"]
 
 _U = {"t": 0, "u": []}
+_LOAD = {}; _LOAD_T = [0.0]; _LOAD_LOCK = threading.Lock()
+def _pick(U):   # 28 Dec: least-loaded judge (running + waiting from vLLM metrics, refreshed every 15 s) instead of random; random queues left restarted/faster judges idle while others had 300 waiting
+    import urllib.request, re as _re
+    with _LOAD_LOCK:
+        if time.time() - _LOAD_T[0] > 15:
+            _LOAD_T[0] = time.time()
+            for u in U:
+                try:
+                    m = urllib.request.urlopen(u.split("/v1/")[0] + "/metrics", timeout=3).read().decode()
+                    _LOAD[u] = sum(float(x) for x in _re.findall(r"^vllm:num_requests_(?:running|waiting)\{[^}]*\} ([0-9.]+)", m, _re.M))
+                except Exception: _LOAD[u] = 1e9
+        c = sorted(U, key=lambda u: (_LOAD.get(u, 0), random.random()))[:2]
+        u = random.choice(c); _LOAD[u] = _LOAD.get(u, 0) + 1
+    return u
 def _urls(src):
     if not src.startswith("@"): return [u for u in src.split(",") if u.strip()]
     if time.time() - _U["t"] > 300:
@@ -69,11 +94,11 @@ def render(d):
 
 def judge(d, url_src, model="judge", timeout=600):
     extra = dict(chat_template_kwargs={"enable_thinking": os.environ.get("JTHINK") == "1"}) if "gpt-oss" not in model else dict(reasoning_effort="medium")
-    b = json.dumps(dict(model=model, messages=[{"role": "system", "content": JUDGE}, {"role": "user", "content": render(d)}], temperature=0.1, max_tokens=int(os.environ.get("JMAX", "6000")), **extra)).encode()
+    b = json.dumps(dict(model=model, messages=[{"role": "system", "content": JUDGE + ("\n\nThink efficiently: check the rules against the transcript in at most ~400 words of reasoning, then output the JSON." if os.environ.get("JBRIEF") == "1" else "")}, {"role": "user", "content": render(d)}], temperature=0.1, max_tokens=int(os.environ.get("JMAX", "6000")), **extra)).encode()
     for _ in range(3):
         try:
             U = _urls(url_src)
-            t = json.load(urllib.request.urlopen(urllib.request.Request(random.choice(U), b, {"Content-Type": "application/json"}), timeout=timeout))["choices"][0]["message"]["content"]
+            t = _post(_pick(U), b, timeout, "judge")
             t = t.split("</think>")[-1]; i = t.rfind('{"scores"'); i = i if i >= 0 else t.find("{")
             o = json.loads(t[i:t.rindex("}") + 1])
             sc = {k: float(o.get("scores", {}).get(k, 0)) for k in AXES}
@@ -85,7 +110,7 @@ def judge(d, url_src, model="judge", timeout=600):
     return dict(verdict="error", scores={}, issues=[], summary=err[:200])
 
 RW = """You rewrite ONE Indian conversation so it sounds like a real recording of these two people, fixing every listed problem.
-Keep: the same turns (you may add at most 2 short closing turns at the end so it ends naturally), the same speaker for each turn, each turn's emotion (show it in the words), the situation and the cause
+Keep: the same turns (you may add at most 2 short closing turns at the end so it ends naturally), each turn's length (a long turn stays long, a two-word turn stays two words, unless the length is the problem), the same speaker for each turn, each turn's emotion (show it in the words), the situation and the cause
 (adapted to these people), any digits/IDs already in the draft. Change anything else: wording, what is asked, what is known when.
 Rules: Indian English as these people really speak it (age, education, region, relationship); short spoken turns, fragments, small
 disfluencies where natural; nobody knows what they could not know yet; no repeats; a friend or relative is not an expert or agent;
@@ -96,9 +121,9 @@ LANG = {"Pure English": "pure English only: not a single Hindi or regional word 
 def rewrite(d, url_src, timeout=900):
     c = d["card"]; iss = (c.get("judge") or {}).get("issues") or []
     probs = "\n".join(f"- turn {i.get('turn')}: {i.get('issue')} -> {i.get('fix')}" for i in iss) or "- (none listed; make it natural)"
-    b = json.dumps(dict(model="judge", messages=[{"role": "system", "content": RW}, {"role": "user", "content": f"{render(d)}\n\nRelationship: {c.get('relationship', '')}\nMedium: {c.get('medium', 'phone')}\nLANGUAGE (must follow): {LANG.get(c.get('code_switch', ''), c.get('code_switch', ''))}\nNUMBERS: write every number, amount, date and digit in words (two hundred rupees, nine eight four five), never digits or symbols.\n\nPROBLEMS:\n{probs}"}],
+    b = json.dumps(dict(model="judge", messages=[{"role": "system", "content": RW}, {"role": "user", "content": f"{render(d)}\n\nRelationship: {c.get('relationship', '')}\nMedium: {c.get('medium', 'phone')}\nLANGUAGE (must follow): {LANG.get(c.get('code_switch', ''), c.get('code_switch', ''))}\nNUMBERS: write every number, amount, date and digit in words (two hundred rupees, nine eight four five), never digits or symbols.\nDO NOT USE: Thank you for calling; How may I help you; I understand; Have a good day; on the line; last four digits; I will wait for; May I have your (ask in other words).\n\nPROBLEMS:\n{probs}"}],
                         temperature=0.7, max_tokens=6000, chat_template_kwargs={"enable_thinking": False})).encode()
-    t = json.load(urllib.request.urlopen(urllib.request.Request(random.choice(_urls(url_src)), b, {"Content-Type": "application/json"}), timeout=timeout))["choices"][0]["message"]["content"]
+    t = _post(_pick(_urls(url_src)), b, timeout)
     T = json.loads(re.search(r"\{.*\}", t, re.S).group(0))["turns"]; n0 = len(d["utterances"])
     if not (n0 <= len(T) <= n0 + 2): return None
     U = json.loads(json.dumps(d["utterances"]))
@@ -150,7 +175,7 @@ def compose(card, beats, setting, url_src, timeout=1200):
             f"IDs the caller may give if asked: {json.dumps(c.get('ids', {}))}\n\nPLAN (turns):\n{plan}")
     b = json.dumps(dict(model="judge", messages=[{"role": "system", "content": COMPOSE}, {"role": "user", "content": user}], temperature=0.8, max_tokens=24000,
                         chat_template_kwargs={"enable_thinking": True})).encode()
-    t = json.load(urllib.request.urlopen(urllib.request.Request(random.choice(_urls(url_src)), b, {"Content-Type": "application/json"}), timeout=timeout))["choices"][0]["message"]["content"]
+    t = _post(_pick(_urls(url_src)), b, timeout)
     t = t.split("</think>")[-1]; i = t.rfind('{"turns"'); i = i if i >= 0 else t.find("{")
     T = json.loads(t[i:t.rindex("}") + 1])["turns"]
     names = {c["caller"]["name"].split()[0].lower(): "S1", c["agent"]["name"].split()[0].lower(): "S2"}
@@ -168,6 +193,29 @@ would actually happen in India. Then write it like real speech: contractions (it
 ("Since when?", "Yesterday only.") but never a telegraphic run like "Twins born. Name missing."; turn lengths vary; small natural
 disfluencies (um, uh, I mean, a restart) where they fit; sometimes a turn cut off with an em dash when the other cuts in.
 Feelings change only for a reason (what the other just said or did); most lines are ordinary; nobody snaps without cause.
+A longer call gets long through real content (a back-story, a misunderstanding cleared up, a side worry, the other person checking something,
+a small digression), never through a chain of one-line question-answer pairs; vary turn length, and let the caller sometimes talk for three or four sentences.
+Places must fit the scenario's state (a Gujarat farmer's village is in Gujarat); state facts must fit that state (Maharashtra's official language is Marathi).
+Nobody adds "ji" to their own name. The calmer speaker's emotion still moves with what they hear (concerned, surprised, amused, warm, firm), not "calm" on every line.
+Less-educated or rural speakers talk in simple FULL sentences with Indian English grammar ("Sir, the leaves are becoming yellow only", "I sprayed neem yesterday evening"),
+never clipped note-style fragments ("Leaves turning yellow patches." "Mostly new growth, sudden.").
+Advice and information lines with no customer account (Kisan Call Centre, citizen/info helplines, tele-medicine advice, legal aid advice) never "verify" the caller: no mobile number, ID or account checks; they just ask what is needed to give advice (crop, district, symptoms).
+If the other person already greeted you by name, do not introduce yourself again ("It's Abhishek") on a call between people who know each other; friends also speak in full casual sentences, not telegram fragments.
+Name a government scheme, programme, mission or portal ONLY if it is in the facts given or is a well-known national one (PM-KISAN, PMFBY, Kisan Credit Card, Ayushman Bharat, MIDH...). Never make up a scheme name: if unsure, describe it plainly ("the horticulture department gives a subsidy, ask at the KVK").
+If the agent asks for something (order ID, registered mobile, address, date), the caller answers it in the very next turn (numbers spoken naturally, e.g. "it is nine eight four one, two two..."), or says they do not have it and the agent offers another way (name + pin code, the SMS link). Never leave a request unanswered, and the agent does account-specific actions only after getting what it asked for.
+VERIFIED FACTS are background notes, not lines: use one only when the other person needs it, said the way this person would say it to them ("You can get a free lawyer from us, ma'am, if your income is low"), never read out word for word.
+On a phone call to a company, office or helpline the caller never starts with the problem: if the caller speaks first it is only a "Hello?" or a check that someone is there, and the problem comes after the other side has answered.
+"That is correct" is not an answer to a plan or a goodbye.
+Avoid stock lines that appear in every dataset: no "I understand", "Do not worry"/"Don't worry", "Take care", "Is there anything else",
+"Thank you for calling", "How may I help you" unless this exact moment truly needs it, and never more than once; show understanding through a concrete reply instead.
+Agents greet the way real Indian call centres do, and vary it ("Airtel, Priya here, bataiye", "Hello, Apollo pharmacy", "Yes, City Hospital front desk").
+Friends and family talk from feeling and half-knowledge ("I think", "someone told me", "no idea yaar"), never in official sentences
+("There is no fixed deadline", "Each institution sets its own...", "The helpline only forwards complaints").
+Experts answer like real Indian experts: a Kisan Call Centre expert names the standard chemical and the usual dose per litre or per acre,
+a doctor or pharmacist says the usual medicine class and when to come in, a lawyer names the exact forum or section; they add a sensible caution,
+but never hide behind "I cannot prescribe" or "follow the label" when a real expert would simply tell them. Use the agency's real name (Kisan Call Centre, not "Farmer Call Centre").
+A good agent sounds like a person, not a policy: when the caller is upset or in trouble, show it in words at least once ("Oh, that's bad",
+"I'm sorry, I know it's hard"), give one concrete next step they can do today, and never brush them off with "it is the protocol" or "as per guidelines".
 Use real Indian brand and company names where people would really say them (Airtel, Jio, SBI, HDFC, Flipkart, Swiggy, Apollo, IRCTC...);
 an agent names their own company in the greeting; what you say about a real brand must be plausible and not defamatory.
 Label each turn with the emotion its voice should carry (one word: neutral, warm, calm, curious, worried, anxious, frustrated, angry,
@@ -180,8 +228,66 @@ CUTS = {"caller cuts in once": "CUT-IN (must include): once, while S2 is mid-sen
         "agent cuts in to clarify": "CUT-IN (must include): once, while S1 is rambling or reading something wrong, S2 cuts in to clarify; S1's turn breaks off ending with an em dash (—).\n",
         "agent keeps talking over caller briefly": "CUT-IN (must include): once S1 starts to object while S2 is still talking; S2's turn breaks off ending with an em dash (—) and S1 jumps in.\n"}
 FEEL = {"Agriculture": "farmers' feelings are real and earthy: worry about rain, pests, prices or a loan; hope when advice makes sense; relief and pride at a good crop or a fair price; warmth, teasing and blessings between fellow farmers and family; frustration with middlemen or delays. Show it in plain words and village life, not speeches."}
+GREETS = ["<Company>, <Name> here.", "Hello, <Company>, <Name> speaking, bataiye.", "<Company> helpline, good morning.", "Haan ji, <Company>.",
+          "Hello, this is <Name> from <Company>.", "<Company>, yes, tell me.", "Good evening, <Company>, <Name>.", "Hello? <Company> support, <Name> on the line.",
+          "Namaste, <Company>, <Name> speaking.", "Yes, hello, <Company> customer desk."]
+def _cuts(c):   # 28 Dec: counts per side from the card (situation-dependent, 0-5)
+    a, b = c["cuts"].get("S1", 0), c["cuts"].get("S2", 0)
+    if not a + b: return "NO CUT-INS in this talk: people wait for each other to finish.\n"
+    w = lambda n: "once" if n == 1 else "twice" if n == 2 else f"{n} times"
+    s = []
+    if a: s.append(f"S1 cuts in on S2 {w(a)} (impatience, a correction, jumping ahead, excitement)")
+    if b: s.append(f"S2 cuts in on S1 {w(b)} (to clarify, stop a wrong step, or out of excitement)")
+    return ("CUT-INS (must include, spread over the talk, not in a row): " + "; ".join(s) +
+            ". Each time the interrupted turn breaks off mid-word or mid-sentence ending with an em dash (—) and the next turn reacts at once.\n")
+BANNED = ["I understand", "How may I help you", "How can I help you", "Thank you for calling", "Is there anything else", "Do not worry", "Don't worry", "Take care", "Sorry to hear that", "I apologize for the inconvenience", "Hello, is this", "Let me check the", "You will get a", "Thank you for your patience"]   # 28 Dec 13:00 audit: openings 13% "Hello, is this"
+def _style(c):
+    r = random.Random(c.get("caller", {}).get("name", "") + c.get("situation", ""))
+    _ALW = ("I understand", "Hello, is this", "Thank you for calling", "How may I help you", "on the line", "last four digits", "That is correct", "Is there anything else I can help you with", "Have a good day", "No, that is all"); b = list(_ALW) + r.sample([x for x in BANNED if x not in _ALW], 7)   # 29 Dec: "X support, Name on the line" 7% and "last four digits" 11% of service calls   # 28 Dec audit: these 4 in 10-20% of talks, always banned
+    g = "" if c.get("peer_known") else f"AGENT GREETING (adapt, in your own words; English unless the language setting allows Hindi): {r.choice(GREETS)}\n"
+    return g + f"DO NOT USE THESE PHRASES IN THIS TALK: {'; '.join(b)}.\n"
+
+ASK_MOBILE = ["Which number is this on?", "What is the mobile number, please?", "Tell me the number you used when you ordered.", "Can you give me the number linked to this?", "Okay, and your mobile number?", "Which phone number is the account under?", "Just tell me your ten digit number.", "Let me find it. What number did you register with?",
+              "Is it under this same number you are calling from? Please read it to me once.", "Number please, sir or ma'am?", "I will need your phone number to open this.", "What number should I search with?", "Give me the mobile number in your name.", "Under which mobile number did you book?", "Please say your phone number slowly, I am typing.", "Your contact number, please."]
+def _ask_mobile(c):   # 30 Dec: "your registered mobile number" was in 12% of talks an hour after the mobile fix
+    return random.Random("ask" + str(c.get("mobile")) + c["caller"]["name"]).choice(ASK_MOBILE)
+def _lenmap(c, nt):
+    """29 Dec: per-turn word targets drawn in code. Corpus turns were too even (75% were 4-11 words, 0.4% over 20, 97% of talks had 5+ similar turns in a row);
+    asking for "varied lengths" in the prompt changes nothing, models do not count over a whole talk. The writer repeats the target in "w" right before each text."""
+    r = random.Random(str(c.get("cause", "")) + c["caller"]["name"] + str(nt)); talk = c.get("caller_cap", 20) >= 30; brief = c.get("caller_cap", 20) <= 12; first = c.get("first_speaker", "S1") == "S1"
+    M = {}; body = list(range(3, nt - 1))   # 1-based turn numbers
+    for k in r.sample(body, min(len(body), max(2, round(nt * r.uniform(.10, .17) * (1.3 if talk else .8 if brief else 1))))):
+        if not (k - 1 in M or k + 1 in M): M[k] = "L"
+    for k in list(M):
+        if k + 1 < nt and r.random() < .55: M[k + 1] = "S"
+    for k in r.sample(body, min(len(body), round(nt * r.uniform(.14, .24)))):
+        if k not in M and not (M.get(k - 1) == "S" and M.get(k - 2) == "S"): M[k] = "S"
+    cuts = c.get("cuts") or {}; free = [k for k in body if k not in M and k + 1 <= nt - 1]; r.shuffle(free); C = []
+    for side in ["S1"] * cuts.get("S1", 0) + ["S2"] * cuts.get("S2", 0):   # the turn BEFORE the cutter's turn breaks off
+        for k in free:
+            nxt = "S1" if ((k + 1) % 2 == 1) == first else "S2"
+            if nxt == side and not any(abs(k - q) < 2 for q in C): C.append(k); break
+    um = sorted(r.sample([k for k in body if M.get(k) != "S"], min(r.randint(1, 4), sum(M.get(k) != "S" for k in body))))
+    f = lambda t: ", ".join(str(k) for k in sorted(k for k in M if M[k] == t)) or "none"
+    return ("\nRHYTHM MAP by turn number (real talk is uneven; keep these counts, but move a mark to a nearby turn whenever that reads more naturally):\n"
+            f"- SHORT turns, 1 to 4 words: {f('S')}. Each is a complete natural answer, check or reaction (\"Since Monday.\", \"Yes, that one.\", \"How much is it?\", \"Oh no.\"), never broken grammar like \"What is name?\" or \"Where went?\". Bad news (a death, an accident, a big loss) never gets a bare \"Yes, sir\" or \"Okay\"; react like a person first.\n"
+            f"- LONG turns, 20 to 40 words in two to four easy spoken sentences: {f('L')}. One person tells what happened, explains the steps or lets a worry out; no lecture, no list.\n"
+            f"- All other turns are free, 5 to 16 words, not all alike.\n"
+            + (f"- Turn{'s' if len(C) > 1 else ''} {', '.join(map(str, sorted(C)))} break{'' if len(C) > 1 else 's'} off mid-sentence with an em dash (—) and the other person cuts in at once; no other turn breaks off.\n" if C else "- No turn breaks off.\n")
+            + f"- A small um, uh or I mean sits in the middle of turn{'s' if len(um) > 1 else ''} {', '.join(map(str, um))}.\n"
+            "In the JSON put \"len\": \"S\", \"M\" or \"L\" in every turn just BEFORE its \"text\". Sense comes first: every line must follow from the last one, and nobody knows anything before it was said.")
+
 def compose2(card, sr, setting, url_src, timeout=1200):
+    for k in range(2):   # 28 Dec: retry once when the reasoning ran out of tokens and no JSON came back (1.6% of dialogues were lost)
+        try: return _compose2(card, sr, setting, url_src, timeout)
+        except (ValueError, KeyError) as x:
+            if k: raise
+
+def _compose2(card, sr, setting, url_src, timeout=1200):
     c = card; n = len(sr.get("plan") or []) or c.get("turns", 10)
+    _tx = float(os.environ.get("TURNX", "1"))
+    if os.environ.get("TMIX") == "1":   # 29 Dec: every talk was ~2 min. Mix of lengths; test on 160 cards: x1.5 12.3, x2.3 13.4, x3.2 16.0 approved words per 1k tokens, but x3.2 starts padding, so only 1 in 6
+        _q = random.Random("len" + str(c.get("cause", "")) + c["caller"]["name"]); _z = _q.random(); _tx = _q.uniform(1.1, 1.7) if _z < .42 else _q.uniform(1.9, 2.6) if _z < .84 else _q.uniform(2.8, 3.3)
     user = (f"Domain: {c['domain']}. Situation: {c['situation']}. What happened (adapt to these people): {c.get('cause', '')}\nSetting: {setting}\n"
             f"S1 {c['caller']['name']} ({c['caller']['gender']}, {c['caller'].get('desc', '')})\nS2 {c['agent']['name']} ({c['agent']['gender']}, {c['agent']['role']})\n"
             f"Relationship: {c.get('relationship', 'caller and service staff, strangers')}\nMedium: {c.get('medium', 'phone')}\n"
@@ -190,12 +296,17 @@ def compose2(card, sr, setting, url_src, timeout=1200):
             (f"FEELINGS: {FEEL[c['domain']]}\n" if c['domain'] in FEEL else "") +
             f"LANGUAGE (must follow): {LANG.get(c.get('code_switch', ''), c.get('code_switch', ''))}\nNUMBERS: every number, amount, date and digit in words.\n"
             + (f"ACCOUNT CHECK: the agent must open this caller's own record, so at a natural point the agent asks for ONE identifier and the caller gives it then (never before being asked): {json.dumps(c.get('ids', {}))}\n"
-               if c.get("ids") and "ending of the relevant" in c.get("verification", "") else "NO ID NUMBERS in this talk: nobody asks for or says any account, order, card, booking or ID number or its last digits.\n") +
-            CUTS.get(c.get("barge_in", "none"), "") +
-            f"SHAPE: {sr.get('pattern_name', '')}; S1 starts {sr.get('emotion_start', '')} and ends {sr.get('emotion_end', '')}; about {max(12, n)} to {max(12, n) + 8} turns (a full real conversation, not a summary); {c.get('first_speaker', 'S1')} speaks first.")
-    b = json.dumps(dict(model="judge", messages=[{"role": "system", "content": COMPOSE2}, {"role": "user", "content": user}], temperature=0.8, max_tokens=24000,
-                        chat_template_kwargs={"enable_thinking": True})).encode()
-    t = json.load(urllib.request.urlopen(urllib.request.Request(random.choice(_urls(url_src)), b, {"Content-Type": "application/json"}), timeout=timeout))["choices"][0]["message"]["content"]
+               if c.get("ids") and "ending of the relevant" in c.get("verification", "") else f"ACCOUNT CHECK: this is about the caller's own account or order. After hearing the problem (never in the greeting) the agent asks ONCE for the caller's mobile number, close to this wording: \"{_ask_mobile(c)}\" (not 'may I have your registered mobile number'); the caller says it only then: {c['mobile']}. Nobody asks for or says any other number, ID or reference number; the agent never reads out a ticket number (it comes by SMS).\n" if c.get("mobile") else "NO ID NUMBERS in this talk: nobody asks for or says any account, order, card, booking or ID number or its last digits.\n") +
+            (_cuts(c) if c.get("cuts") else CUTS.get(c.get("barge_in", "none"), "")) +
+            _style(c) +
+            f"SHAPE: {sr.get('pattern_name', '')}; S1 starts {sr.get('emotion_start', '')} and ends {sr.get('emotion_end', '')}; about {int(max(12, n) * _tx)} to {int((max(12, n) + 8) * _tx)} turns (a full real conversation, not a summary; every turn adds something, no filler assurances, and stop when the matter is done); {c.get('first_speaker', 'S1')} speaks first.")
+    if os.environ.get("CREM") == "1": user += _lenmap(c, int((max(12, n) + 4) * _tx))
+    if os.environ.get("CREM") == "1" and not c.get("mobile") and not (c.get("ids") and "ending of the relevant" in c.get("verification", "")):   # 29 Dec: 9% of capped drafts broke the "no ID needed" code check and cost a rewrite
+        user += "\nLast check: in this talk nobody asks for, reads out or promises any ID, account, order, booking, ticket, PNR, card or phone number. No warning about OTPs, passwords or sharing details unless fraud is what the talk is about."
+    if os.environ.get("CREM") == "1": user += "\nEach person's feeling shifts a little as the talk goes on (worried, then relieved or annoyed); not the same emotion on nearly every turn."
+    b = json.dumps(dict(model="judge", messages=[{"role": "system", "content": COMPOSE2 + ("\n\nThink efficiently: plan in at most ~300 words (who they are, what each knows, the arc, any fact to get right), then write." if os.environ.get("CBRIEF") == "1" else "")}, {"role": "user", "content": user}], temperature=0.8, max_tokens=24000,
+                        chat_template_kwargs={"enable_thinking": os.environ.get("CTHINK", "1") == "1"})).encode()
+    t = _post(_pick(_urls(url_src)), b, timeout)
     t = t.split("</think>")[-1]; i = t.rfind('{"turns"'); i = i if i >= 0 else t.find("{")
     T = json.loads(t[i:t.rindex("}") + 1])["turns"]
     names = {c["caller"]["name"].split()[0].lower(): "S1", c["agent"]["name"].split()[0].lower(): "S2"}; U = []
@@ -204,4 +315,16 @@ def compose2(card, sr, setting, url_src, timeout=1200):
         tx = str(x.get("text", "")).strip()
         U.append(dict(spk=s, speaker=c["caller"]["name"] if s == "S1" else c["agent"]["name"], text=tx, emotion=str(x.get("emotion", "neutral")).lower(),
                       interrupts=bool(U and U[-1]["text"].endswith("—")), problems=[], hold=None))
+    return _fix_swap(U, c)
+
+def _fix_swap(U, c):
+    """27 Dec: the writer sometimes labels the agent S1 (S1 must be the caller). Detect by self-introductions / a service greeting and swap."""
+    cf, af = c["caller"]["name"].split()[0], c["agent"]["name"].split()[0]
+    intro = lambda n: re.compile(rf"\b(this is|i am|i'm|my name is|it's|it is)\s+(dr\.?\s+|doctor\s+)?{re.escape(n)}\b|\b{re.escape(n)}\s+(here|speaking)\b", re.I)
+    greet = re.compile(r"how (can|may) i (help|assist)|thank you for calling|helpline|customer care|speaking\b", re.I)
+    bad = sum(bool(intro(af).search(u["text"])) for u in U if u["spk"] == "S1") + sum(bool(intro(cf).search(u["text"])) for u in U if u["spk"] == "S2")
+    good = sum(bool(intro(af).search(u["text"])) for u in U if u["spk"] == "S2") + sum(bool(intro(cf).search(u["text"])) for u in U if u["spk"] == "S1")
+    if not c.get("peer_known") and U and U[0]["spk"] == "S1" and greet.search(U[0]["text"]) and not good: bad += 1
+    if bad > good:
+        for u in U: u["spk"] = "S2" if u["spk"] == "S1" else "S1"; u["speaker"] = c["caller"]["name"] if u["spk"] == "S1" else c["agent"]["name"]
     return U

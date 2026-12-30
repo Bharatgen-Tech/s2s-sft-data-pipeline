@@ -31,6 +31,7 @@ for j, d in enumerate(pick):
     k = f"93{j:04d}{int(d['id'][-7:]):07d}"[:11]; c = d["card"]
     cn, an = c["caller"]["name"], c["agent"]["name"]; nm = {"S1": cn, "S2": an}
     v1 = age_voice(c["caller"]["gender"], c["caller"].get("age"), None) or pick_voice(c["caller"]["gender"], c["caller"].get("region", ""), None)
+    if not c.get("peer_known") and not re.search(r"doctor|advocate|lawyer|officer|principal|counsellor|secretary|manager|expert", c["agent"].get("role", ""), re.I) and (c["agent"].get("age") or 0) > 45: c["agent"]["age"] = None   # 28 Dec: no old voice for call-centre staff
     v2 = age_voice(c["agent"]["gender"], c["agent"].get("age"), v1["id"]) or pick_voice(c["agent"]["gender"], R.choice(list(REGION_ACC)), v1["id"])
     OLD = {cn: v1.get("old"), an: v2.get("old")}
     spk = {cn: dict(was="seeker", gender=c["caller"]["gender"], voice=v1["id"], wps=v1["wps"], accent=v1["acc"]),

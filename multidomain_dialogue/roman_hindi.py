@@ -1,0 +1,7 @@
+"""Share of romanised Hindi words in a talk (30 Dec). frac(U) -> 0..1. Over .25 = not an English talk; .08-.25 = heavy mixing."""
+import re
+HW=set("""hai hain hoon hun ho tha thi the thee hoga hogi honge nahi nahin nai kya kyun kyon kaise kab kahan kaun kaunsa kaunse kitna kitne kitni mera meri mere tera teri tere tum tumhe tumhara tumhari aap aapka aapki aapko aapke hum humein hame hamara hamari mujhe mujhko main mein ka ki ke ko se par pe aur ya lekin magar toh bhi hi wala wali wale raha rahi rahe karo karna karne karke karta karti karte kiya kiye kar gaya gayi gaye jaana jao aana aao aaya aayi aaye diya dena dedo dungi dunga lena lunga lungi liya abhi kal aaj phir fir bas bahut bohot thoda thodi zyada jyada accha achha acha theek thik sahi galat kuch koi sab woh wo yeh ye uska uski uske iska iski iske unka unki isliye agar jab tab tak bolo bola boli bol suno sun dekho dekh dekha batao bata samajh samjha pata chahiye sakta sakti sakte milta milega mil jayega jayegi jaldi paisa paise ghar kaam baat baar din raat subah shaam yahan wahan idhar udhar apna apni apne matlab waise kyunki wahi yahi ruko chalo""".split())
+AMB={"the","main","ho","hi","to","par","so","sun","bas","tab","din","ya","se","me","bola","kiya","jab","ko","hun"}   # also English words, names or brands: count only next to clear Hindi
+def frac(U):
+    w=[x for u in U for x in re.findall(r"[a-z']+",u["text"].lower())]; c=sum(x in HW and x not in AMB for x in w); a=sum(x in AMB and x in HW for x in w)
+    return (c+(a if c>.12*max(1,len(w)) else 0))/max(1,len(w))

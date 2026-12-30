@@ -6,8 +6,10 @@
 - writes watch_report.md (latest) and appends alerts to watch_alerts.log
 Usage: nohup python3 watch.py > ../logs/watch.out 2>&1 &"""
 import json, glob, os, time, subprocess, collections, re
+OK_SHARED = {"10.20.204.252", "10.20.176.23"}   # node-31: user OK alongside Vansh job (node-27 lost to vritika SLURM job 28 Dec 14:20)
 H = "/nvme/dhruv.patil_text_data/multidomain_night"; OUT = H + "/out_judged"; JU = H + "/judge_urls.txt"; HOSTS = H + "/judge_hosts.txt"
-EVERY = 1200
+EVERY = 300   # 28 Dec: 5 min, under the 10-min idle release of running holds
+WIN = 1200   # stats window stays 20 min
 def sh(c, t=60):
     try: return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t).stdout
     except Exception: return ""
@@ -18,18 +20,35 @@ while True:
     t0 = time.time(); A = []; R = [f"# Watchdog report {ts()}"]
     # judges
     hosts = set(re.findall(r"//([\d.]+):8200", open(JU).read())) | set(open(HOSTS).read().split() if os.path.exists(HOSTS) else [])
-    st = json.load(open(H + "/state.json")); hosts |= set(st.get("judge_nodes", []))
-    open(HOSTS, "w").write("\n".join(sorted(hosts)))
+    st = json.load(open(H + "/state.json")); pass   # 29 Dec: state.json judge_nodes brought back nodes we had left; judge_hosts.txt is the only list
+    # 28 Dec: drop nodes now held by another user's SLURM job (our hold ended) or listed as taken; never restart a judge there
+    other = set()   # 29 Dec: ask SLURM per node; the old node-list parse missed jobs on two or more nodes ("ip-10-20-[179-184,181-135]") and our judge sat on supreet's training for an hour
+    for _h in sorted(hosts):
+        _o = [l for l in sh(f"squeue -h -w ip-{_h.replace('.', '-')} -t R -o %u", 30).split() if l != "dhruv.patil"]
+        if _o: other.add(_h)
+    taken = set()   # taken_by_other.txt also lists OUR nodes (it guards the old night chain), so it is not used here
+    other -= OK_SHARED; taken -= OK_SHARED
+    for h in sorted(hosts & (other | taken)):
+        sh(f"ssh -n -o BatchMode=yes -o ConnectTimeout=8 {h} 'docker rm -f dhruv.patil-judge'", 60); A.append(f"judge on {h}: node now has another user's job -> our judge removed, node released")
+        u = [x for x in open(JU).read().strip().split(",") if x and f"//{h}:" not in x]; open(JU, "w").write(",".join(u))
+    hosts -= other | taken
+    hosts -= globals().get("GONE", set())
+    open(HOSTS, "w").write("\n".join(sorted(hosts)) + "\n")
     up = []
     for h in sorted(hosts):
         if alive(h): up.append(h); dead_since.pop(h, None); continue
         dead_since.setdefault(h, t0)
         cs = sh(f"ssh -n -o BatchMode=yes -o ConnectTimeout=8 {h} 'docker ps -a --filter name=dhruv.patil-judge --format {{{{.Status}}}}'", 30).strip()
-        if cs.startswith("Exited"): sh(f"ssh -n -o BatchMode=yes -o ConnectTimeout=8 {h} 'docker start dhruv.patil-judge'", 60); A.append(f"judge on {h} had exited -> restarted")
+        if cs.startswith("Exited"):   # 29 Dec: docker restarts crashes itself (unless-stopped), so "Exited" = a person stopped it. The node is borrowed: leave, never start it again
+            sh(f"ssh -n -o BatchMode=yes -o ConnectTimeout=8 {h} 'docker rm -f dhruv.patil-judge'", 60); gone = globals().setdefault("GONE", set()); gone.add(h); open(H + "/hand_removed.txt", "a").write(f"{h} {int(time.time())}\n")
+            open("/nvme/dhruv.patil_text_data/night/taken_by_other.txt", "a").write(f"{h}   # someone stopped our judge by hand {time.strftime('%d %b %H:%M')}; do not retake\n"); A.append(f"judge on {h} was stopped by someone -> we left the node")
         elif not cs and "dl-qwen" not in sh(f"ssh -n -o BatchMode=yes -o ConnectTimeout=8 {h} 'docker ps --format {{{{.Names}}}}'", 30): A.append(f"judge on {h}: no container and not downloading")
     cur = [u for u in open(JU).read().strip().split(",") if u]
     keep = [u for u in cur if re.search(r"//([\d.]+):", u).group(1) in up or time.time() - dead_since.get(re.search(r"//([\d.]+):", u).group(1), time.time()) < 1800]
+    drain = open(H + "/draining.txt").read().split() if os.path.exists(H + "/draining.txt") else []
+    keep = [u for u in keep if re.search(r"//([\d.]+):", u).group(1) not in drain]
     for h in up:
+        if h in drain: continue
         if not any(f"//{h}:" in u for u in keep): keep.append(f"http://{h}:8200/v1/chat/completions"); A.append(f"judge {h} healthy -> added")
     if keep and keep != cur: open(JU + ".tmp", "w").write(",".join(keep)); os.replace(JU + ".tmp", JU)
     for u in cur:
@@ -52,7 +71,7 @@ while True:
     # data in the window
     W = collections.Counter(); P = collections.Counter(); hrs = 0; why = collections.Counter(); bad = 0; dom = collections.Counter(); domp = collections.Counter()
     for f in glob.glob(OUT + "/*/*.json"):
-        if os.path.getmtime(f) < t0 - EVERY: continue
+        if os.path.getmtime(f) < t0 - WIN: continue
         try: d = json.load(open(f))
         except Exception: continue
         k = "chat" if d["card"].get("peer_known") else "service"; W[k] += 1; dom[d["card"]["domain"]] += 1
@@ -66,15 +85,15 @@ while True:
             for i in (d["card"].get("judge") or {}).get("issues") or []:
                 if str(i.get("severity")).lower() == "major": why["judge " + str(i.get("rule"))] += 1
     nw, np_ = sum(W.values()), sum(P.values())
-    R.append(f"last {EVERY//60} min: written {nw} (service {W['service']*100//max(1,nw)}%), passed {np_} ({np_*100//max(1,nw)}%; service {P['service']*100//max(1,np_)}% of passes), {hrs:.1f} h -> {hrs*86400/EVERY:.0f} h/day")
+    R.append(f"last {WIN//60} min: written {nw} (service {W['service']*100//max(1,nw)}%), passed {np_} ({np_*100//max(1,nw)}%; service {P['service']*100//max(1,np_)}% of passes), {hrs:.1f} h -> {hrs*86400/WIN:.0f} h/day")
     R.append(f"crashes {errs} of {lines} generator results: {ec.most_common(3)}")
     R.append(f"top failure reasons: {why.most_common(8)}")
     R.append(f"per domain passed: {dict(domp)}")
     if bad: A.append(f"{bad} passes without a judge pass -> set to fail")
     if lines and errs / lines > .05: A.append(f"crash rate {errs*100//lines}% ({ec.most_common(2)})")
     if nw > 50 and np_ / nw < .15: A.append(f"pass rate low: {np_*100//nw}%")
-    if np_ > 30 and P["service"] / np_ < .35: A.append(f"service calls only {P['service']*100//np_}% of passes (target ~60%)")
-    if nw > 50 and hrs * 86400 / EVERY < 200: A.append(f"rate low: {hrs*86400/EVERY:.0f} h/day")
+    if np_ > 30 and P["service"] / np_ < .35: A.append(f"service calls only {P['service']*100//np_}% of passes (overall target ~53% from per-domain SVC_T)")
+    if nw > 50 and hrs * 86400 / WIN < 200: A.append(f"rate low: {hrs*86400/WIN:.0f} h/day")
     for d0 in sorted(dom):
         if dom[d0] > 20 and domp[d0] / dom[d0] < .1: A.append(f"{d0}: pass {domp[d0]}/{dom[d0]}")
     tot = sum(1 for f in glob.glob(OUT + "/*/*.json"))

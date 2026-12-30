@@ -178,8 +178,18 @@ DIRECTOR = """You plan ONE realistic Indian phone or in-person conversation for 
 - If interaction_type is "negotiation": the caller bargains (asks for a waiver, discount, refund, credit, better plan, or threatens to switch); the agent offers what policy allows, makes a counter-offer, or holds firm; at least two rounds of offer and counter-offer.
 - "beats": the planned turns in order, exactly TURNS items, alternating speakers (S1 = caller, S2 = agent; first speaker as in the card). Each beat: {"spk": "S1"|"S2", "goal": what this turn does, in a few words}. Put the twist, context switch, abstention and outcome where they fit; the caller's problem comes out over several turns, not in the first line. The last beat ends the talk as the OUTCOME says.
 Return ONLY JSON: {"agent_role": str, "setting": str, "facts": [str], "caller_card": str, "agent_card": str, "beats": [{"spk": str, "goal": str}]}"""
+_REL = [(re.compile(r"never ask for OTP", re.I), re.compile(r"\b(otp|pin|password|cvv|fraud|scam|cheat|hack|phish|apk|fake|unauthori[sz]ed|sim swap|kyc)", re.I)),
+        (re.compile(r"Real official channels", re.I), re.compile(r"\b(fake|fraud|scam|official|genuine|whatsapp (?:message|forward|number|link)|suspicious|agent asking|middleman|tout|bribe)", re.I)),
+        (re.compile(r"^Cyber fraud", re.I), re.compile(r"\b(cyber|fraud|scam|hack|phish|digital arrest|stolen money|money (?:lost|gone|debited)|apk|upi)", re.I)),
+        (re.compile(r"^Emergency numbers", re.I), re.compile(r"\b(emergency|ambulance|accident|unconscious|collapsed|bleeding|fire|chest pain|breathless|suicid|snake|drown|attack)", re.I))]
+_STOPF = set("about after again their there these those which while would could should other every where when with from this that have been more than only into over also under call calls caller asks ask asking help india indian online person people family customer agent service number within without because before".split())
+def rel_facts(card, dom):   # 30 Dec: all four general notes went into EVERY talk; a third of News chats warned about WhatsApp numbers, 6.7% of talks about OTPs. Only notes that match the situation now
+    s = f"{card.get('situation', '')} {card.get('cause', '')}"; w = {x[:6] for x in re.findall(r"[a-z]{4,}", s.lower()) if x not in _STOPF}
+    out = [f for f in VET["ALL"] if any(p.search(f) and q.search(s) for p, q in _REL)]
+    sc = sorted(((len(w & {x[:6] for x in re.findall(r"[a-z]{4,}", f.lower()) if x not in _STOPF}), i, f) for i, f in enumerate(VET.get(dom, []))), key=lambda t: (-t[0], t[1]))
+    return out + [f for n_, i, f in sc if n_ > 0][:4]
 def direct(card):
-    card = dict(card, VETTED_FACTS=VET["ALL"] + VET.get(card["domain"], []))
+    card = dict(card, VETTED_FACTS=rel_facts(card, card["domain"]))
     return jchat([{"role": "system", "content": DIRECTOR + "\nTake facts from VETTED_FACTS where they fit (reword them simply); add others only if they are general, stable procedure you are sure of."}, {"role": "user", "content": json.dumps(card, ensure_ascii=False)}], effort="medium", temp=0.9, max_tokens=6000)
 
 # ---------------- 3. turn writer (sees only its own card) ----------------
@@ -202,15 +212,44 @@ def style_for(role, card):
     return f"{card['agent_style']}; professional; says {hon} to the caller only sometimes, never every turn; brief, spoken, no scripts like 'Is there anything else'"
 
 BANNED = re.compile(r"\b(jio|airtel|vodafone|bsnl|sbi|hdfc|icici|axis bank|kotak|lic|apollo|fortis|aiims|paytm|phonepe|google pay|amazon|flipkart|zomato|swiggy)\b", re.I)
+from scheme_check import bad_schemes   # 28 Dec
+_ND = r"(?:zero|double|triple|one|two|three|four|five|six|seven|eight|nine)"
+_RUN = re.compile(rf"\b{_ND}(?:[\s,-]+{_ND}){{3,}}\b", re.I)
+_ASK = re.compile(r"\b(?:which|what|your|the|this same|ten digit) (?:\w+ ){0,3}number\b|\bnumber,? please\b|\b(mobile|phone|registered|contact) number\b|\bnumber (?:you|registered|linked)|\b(order|booking|consumer|application) (?:number|id)\b|\bnumber\b[^.?!]*\?", re.I)
+def new_mobile(r):   # realistic, never sequential or repeated; kept in card["mobile"] so it can be found and masked later
+    while True:
+        d = r.choice("6789") + "".join(r.choice("0123456789") for _ in range(9))
+        if len(set(d)) >= 6 and not re.search(r"(\d)\1\1|0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321", d): return " ".join(_DW[c] for c in d)
+def fix_mobile(U, card):   # 29 Dec: an account call may ask for the registered mobile once; whatever digits the writer invents become this caller's number, also when read back
+    m = card.get("mobile")
+    if not m: return
+    seen = {}; w = m.split()
+    for i, u in enumerate(U):
+        asked = u["spk"] == "S1" and any(_ASK.search(x["text"]) for x in U[max(0, i - 2):i] if x["spk"] == "S2")
+        def sub(k):
+            s = re.sub(r"[\s,-]+", " ", k.group(0).lower()); n = len(s.split())
+            if s in seen: return seen[s]
+            if asked and n >= 8: seen[s] = m; seen[" ".join(s.split()[-4:])] = " ".join(w[-4:]); return m
+            if asked and n == 4: seen[s] = " ".join(w[-4:]); return seen[s]
+            return k.group(0)
+        u["text"] = _RUN.sub(sub, u["text"])
+_DW = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine"}
+_HL = ["1930", "14555", "1098", "112", "108", "104", "102", "100", "101", "181", "1091", "1915", "14416", "139", "15100", "1064", "14567", "1947", "1551", "1950", "1906", "1912", "1033", "14447", "14461", "14434", "155260", "14566", "1800114477", "18001801551", "1962", "14599"]   # national helplines: cyber 1930, PM-JAY 14555, NALSA 15100, KCC 1551, UIDAI 1947, consumer 1915, Tele-MANAS 14416 ...
+HL_RE = re.compile(r"\b(?:" + "|".join(sorted((" ".join(_DW[c] for c in h) for h in _HL), key=len, reverse=True)) + r")\b(?! (?:zero|one|two|three|four|five|six|seven|eight|nine)\b)", re.I)
 def rule_errors(t, spk, card, U):
+    t = HL_RE.sub("the helpline", t)   # 29 Dec: "One nine three zero. Got it." was failed as an unasked ID
+    if card.get("mobile"):   # this caller's own number: allowed for the caller right after being asked, and for the agent reading it back afterwards
+        _m = card["mobile"]; _l = " ".join(_m.split()[-4:])
+        if (spk == "S1" and any(_ASK.search(x["text"]) for x in U[-2:] if x["spk"] == "S2")) or (spk == "S2" and any(_l in x["text"].lower() for x in U if x["spk"] == "S1")): t = t.replace(_m, "my number").replace(_l, "my number")
     e = []; w = re.findall(r"[a-z']+", t.lower())
+    for _b in bad_schemes(t): e.append(f"invented scheme name '{_b}': no such official scheme. Use a real named one from the facts, or say it plainly (the horticulture department subsidy, ask at the KVK / block office)")
     if re.search(r"\b(end|ending|ends|ticket|reference|number|id)\b[^.?!]{0,25}\b(thousand|hundred)\b", t, re.I): e.append("IDs, number endings and ticket numbers are said digit by digit ('ending two six three six'), never as 'two thousand…'")
     mine = [set(zip(*[re.findall(r"[a-z']+", u["text"].lower())[k:] for k in range(4)])) for u in U if u["spk"] == spk]
     g4 = set(zip(*[w[k:] for k in range(4)]))
     if g4 and any(len(g4 & m) >= 3 for m in mine): e.append("you are repeating what you already said; say something new or react to the last line")
     if spk == "S1" and re.match(rf"\s*{re.escape(card['caller']['name'].split()[0])}\s*[,.!]", t): e.append("do not start with your bare name; if you give your name, say it naturally ('Hi, this is …', 'I'm …'), or give it only when asked")
     cf = card["caller"]["name"].split()[0]
-    if spk == "S2" and re.search(rf"\b{re.escape(cf)}\b", t) and not any(re.search(rf"\b{re.escape(cf)}\b", u["text"]) for u in U if u["spk"] == "S1") and not card.get("peer_known", False):
+    if spk == "S2" and re.search(rf"\b{re.escape(cf)}\b", t) and not any(re.search(rf"\b{re.escape(cf)}\b", u["text"]) for u in U if u["spk"] == "S1") and not card.get("peer_known", False) and not card.get("opening", "").startswith("agent calls"):   # 27 Dec: on a call-back the agent knows the name
         e.append(f"you do not know the caller's name yet: they have not said it; do not use '{cf}' until they say it (use sir/ma'am or no name)")
     if spk == "S2" and re.search(r"\b(your|the) (full )?name\b[^.?!]{0,30}\b(verif|confirm|records?)\b|\bname for verification\b", t, re.I) and any(re.search(rf"\b{re.escape(cf)}\b", u["text"]) for u in U if u["spk"] == "S2"):
         e.append("you already used the caller's name; do not ask for their name now")
@@ -235,7 +274,7 @@ def rule_errors(t, spk, card, U):
                 if len(_w & _v) / len(_w) > .6: e.append("you already said nearly this; move on or say something new"); break
     if card.get("peer_known") and spk == "S2" and re.search(r"\b(step by step|kindly|assist you|much appreciated|for your (convenience|reference))\b", t, re.I):
         e.append("you are a friend/relative, not an agent: no service words (kindly, assist, much appreciated, step by step)")
-    if spk == "S1" and re.search(r"\b(last four|ending (in |with )?|ends (in|with))\b|\b(zero|one|two|three|four|five|six|seven|eight|nine)( (zero|double|triple|one|two|three|four|five|six|seven|eight|nine)){3,}", t, re.I):
+    if spk == "S1" and re.search(r"\blast four\b|\b(?:ending|ends)(?: in| with)? (?:zero|double|one|two|three|four|five|six|seven|eight|nine) (?:zero|double|one|two|three|four|five|six|seven|eight|nine)\b|\b(zero|one|two|three|four|five|six|seven|eight|nine)( (zero|double|triple|one|two|three|four|five|six|seven|eight|nine)){3,}", t, re.I):
         _prev = [x["text"] for x in U if x["spk"] == "S2"][-1:]
         if not _prev or not re.search(r"\b(number|digits|id|reference|registration|aadhaar|account|pnr|booking|order|consumer|ticket|card|verify|verification|confirm)\b", _prev[0], re.I):
             e.append("nobody asked for a number: do not say any ID, account or order digits")
@@ -369,6 +408,8 @@ def place_backchannels(U, card):
     mins = sum(est_dur(u["text"], 2.9) for u in U) / 60; want = round(per_min * mins)
     slots = [(i, m.end()) for i, u in enumerate(U) if i >= 1 and not u.get("hold") and len(u["text"].split()) >= (5 if u["spk"] == "S1" else 6) for m in re.finditer(r"[.?!,—](\s)", u["text"])
              if len(u["text"][:m.end()].split()) >= (3 if u["spk"] == "S1" else 4) and len(u["text"][m.end():].split()) >= (2 if u["spk"] == "S1" else 3)]
+    slots += [(i, m.start() + 1) for i, u in enumerate(U) if i >= 1 and not u.get("hold") and len(u["text"].split()) >= 11 for m in re.finditer(r"(?<=[a-z])\s(?=(?:and|but|because|so|since|otherwise) [a-z])", u["text"])
+              if len(u["text"][:m.start()].split()) >= 5 and len(u["text"][m.start():].split()) >= 4 and not re.search(r"\b(?:um|uh|and|but|so|because|or|the|a|to|of|even|as|just)$", u["text"][:m.start()], re.I)]   # 30 Dec: long run-on turns have few commas; people say "hmm" at the clause joins (3.0 -> 2.0 per min since the rhythm change)
     slots += [x for x in slots if U[x[0]]["spk"] == "S1"]   # the agent listens out loud more while the caller explains
     slots = list(dict.fromkeys(slots)) if R.random() < .3 else slots
     for u in U: u["backchannels"] = []
@@ -460,17 +501,23 @@ def age_range(role):
     return None
 IN_PERSON = r"in person|over (lunch|tea|chai|dinner|breakfast)|lunch break|at the (shop|counter|desk|clinic|office|market|temple|canteen|gate|stall|mandi)|meeting|visit|walk|canteen|class|staff ?room|at home|kitchen|sitting together|face to face|across the"
 
+MIX = collections.Counter()
+SVC_T = {"News & current affairs": 0.1, "Entertainment & sports": 0.12, "Food & cooking": 0.25, "Daily life & household": 0.35, "Legal": 0.75, "Healthcare": 0.75, "Retail & e-commerce": 0.65, "Telecom": 0.65, "Travel & hospitality": 0.65}   # 28 Dec 13:50: fewer service calls where they pass 15-18%, more where 35-55%; overall share ~53%
+SVC_ROLE = r"customer care|care agent|helpline|help desk|helpdesk|officer|clerk|executive|support agent|call centre|call center|front desk|receptionist|pharmacist|doctor|nurse|counsellor at|advocate|lawyer|agent\b|engineer|technician|store (executive|staff|manager)|shopkeeper|seller|dealer|mechanic|teacher at|principal|warden|conductor|delivery partner"
+PEER_WORD = r"\b(friends?|family member|family|neighbours?|cousins?|colleagues?|relatives?|sisters?|brothers?|siblings?|mother|father|parents?|grandparents?|grandmother|grandfather|son|daughter|uncle|aunt|spouse|wife|husband|in-laws?|partner|fianc[eé]e?|girlfriend|boyfriend|classmates?|roommates?|flatmates?)\b"   # 28 Dec: + siblings/parents/in-laws etc
 def one(job):
     n, dom = job; t0 = time.time()
-    if os.path.exists(f"{a.out}/dom1_{n:07d}.json"): return json.load(open(f"{a.out}/dom1_{n:07d}.json"))
+    if os.path.exists(f"{a.out}/dom1_{n:07d}.json"): return dict(json.load(open(f"{a.out}/dom1_{n:07d}.json")), _old=True)
     SR = SC[(n - a.start) % len(SC)] if SC else None
-    if SR and SR.get("peer") and (zlib.crc32(str(n).encode()) % 100) < 80: return None   # 27 Dec: service passes 21% vs chat 44% -> skip 80% of chat rows so passes land ~60/40
     if SR:
         sit = SIT_BY[dom].get(SR["situation"]) or [SR["situation"], SR["emotion_start"].title(), SR["emotion_end"].title()]
+        if len(sit) < 5 and re.search(r"\s[–—-]\s|\w[–—]\w", SR.get("who") or "") and "->" not in SR["who"]:   # 29 Dec: situations_v3 rows name who talks to whom; it was dropped here and a random office answered (86% of Legal service calls went to the DLSA)
+            sit = list(sit[:3]) + [SR["who"], SR.get("conv_type") or ""]
         rp = random.Random(SR["persona_seed"])
         _w = sit[3] if len(sit) >= 5 else (SR.get("who") or "")
         _side = [x.strip() for x in re.split(r"\s*[–—-]\s*|\s+to\s+|/", _w, maxsplit=1)] if _w else [""]
         _ar = age_range(_side[0]) or (age_range(_w) if re.search(r"friends|classmates|colleagues|hostel mates|batchmates", _w, re.I) else None)
+        if not _ar: _ar = age_range(re.split(r"[,;(]| who | tries | asks | wants | gets ", SR["situation"])[0])   # 27 Dec: "Student tries a discount code" got a 45-year-old caller: the situation's subject sets the age too
         for _ in range(300):
             p = rp.choice(P)
             if _ar and not (_ar[0] <= int(p["age"]) <= _ar[1]) and not (_ar[1] < 18 and int(p["age"]) <= 20): continue
@@ -483,7 +530,7 @@ def one(job):
     cname, reg = name_for(dict(p, _agri=dom == "Agriculture")); g = "female" if p["sex"] == "Female" else "male"
     pname = p["persona"].split(",")[0].strip()
     for k in ("persona",): p = dict(p, persona=p[k].replace(pname, cname).replace(pname.split()[0], cname))
-    ag = R.choice(AGENT[dom]); agg = (SR or {}).get("other_gender") or R.choice(["female", "male"]); aname, _ = name_for({"state": p["state"] if dom == "Agriculture" else R.choice(list(STATE_REGION)), "cultural_background": "", "sex": agg.title(), "zone": "Rural" if dom == "Agriculture" and re.search(r"farmer|family|neighbour|villager", ag, re.I) else "", "age": p["age"], "occupation": "farmer" if dom == "Agriculture" else ""})
+    ag = R.choice(AGENT[dom]); agg = (SR or {}).get("other_gender") or R.choice(["female", "male"]); aname, _ = name_for({"state": p["state"] if dom == "Agriculture" or R.random() < 0.75 else R.choice(list(STATE_REGION)), "cultural_background": "", "sex": agg.title(), "zone": "Rural" if dom == "Agriculture" and re.search(r"farmer|family|neighbour|villager", ag, re.I) else "", "age": p["age"], "occupation": "farmer" if dom == "Agriculture" else ""})
     lo, hi, _ = LENGTH[(lb := R.choices(list(LENGTH), weights=[v[2] for v in LENGTH.values()])[0])]
     if SR: lo = hi = SR["turns"]
     arc = sit[1:3] if len(sit) > 2 else sit[1:] * 2
@@ -523,11 +570,27 @@ def one(job):
         card["relationship"] = card.get("relationship", "") + (" S2 is NOT an expert or official: reacts, asks, shares own experience or what they heard, gives an opinion or at most one practical tip;"
                                                                " never step-by-step procedures, helpline numbers, official statements or promises; no customer-service words (assist, kindly, appreciate, clear steps, sorted).")
     card["medium"] = "in person" if re.search(IN_PERSON, (card["situation"] + " " + ct), re.I) else "phone"
-    if (SR["peer"] if SR else (card["interaction_type"] == "open chit-chat" or ag in PEER)):   # 27 Dec: scenario rows decide; PEER grew from peer rows and turned service rows into chats
+    if card["medium"] == "phone" and SR and SR["peer"] and re.search(PEER_WORD, ag, re.I) and not re.search(r"\bcall|phone|text|message|whatsapp|online|abroad|another city|away\b", card["situation"], re.I) and R.random() < 0.2:
+        card["medium"] = "in person"   # 27 Dec: in-person talk was 3% of the pool (target ~10% of chats); friends/family/neighbours often talk face to face
+    if ((SR["peer"] and not re.search(SVC_ROLE, ag, re.I)) or bool(re.search(PEER_WORD, ag, re.I)) or bool(re.search(PEER_WORD + r"|\b(friends|flatmates|batchmates|classmates|hostel mates|colleagues|cousins|debate)\b", card["situation"], re.I))) if SR else (card["interaction_type"] == "open chit-chat" or ag in PEER):   # 27 Dec: scenario row decides, but a who-row naming friends/family stays a chat
         card["peer_known"] = True
         card["verification"] = "none: this question needs no account access"; card["opening"] = (("they are already talking in person; starts mid-topic" if R.random() < .5 else "they meet in person; a quick greeting, then straight to the topic") if card.get("medium") == "in person" else pick({k: v for k, v in PEER_OPEN.items() if "in person" not in k}))
         card["first_speaker"] = "S1"   # the person with the news/problem (the scenario's caller) opens; on a phone the other picks up and already knows who it is (saved number / voice)
+    if not card.get("peer_known") and "know each other" in card.get("relationship", ""): card.pop("relationship")
+    if not card.get("peer_known") and not re.search(r"doctor|advocate|lawyer|officer|principal|counsellor|secretary|manager|expert", ag, re.I) and (card["agent"].get("age") or 99) > 45:
+        card["agent"]["age"] = R.randint(22, 42)   # 28 Dec: call-centre / front-desk staff are young; ages copied from the caller (chat logic) gave 60+ helpline agents   # 28 Dec: service call must not carry a friends/family relationship text
+    _t = SVC_T.get(dom, 0.7); _n = MIX["chat"] + MIX["svc"]   # 28 Dec: per-domain service share (chat-like domains are mostly everyday talk); overall ~58% service
+    if SR and _n >= 5 and ((card.get("peer_known") and MIX["chat"] > (1 - _t) * _n) or (not card.get("peer_known") and MIX["svc"] > _t * _n)) and (abs((MIX["chat"] / _n) - (1 - _t)) > 0.08 or zlib.crc32(f"mix{n}".encode()) % 100 < 85): return None   # 28 Dec: far over target -> skip all (no restart bursts); slightly over -> 85%   # 28 Dec: skip 85%, not all (an all-or-nothing skip starved News once its service rows were used)   # 28 Dec: skip AFTER the card decides chat vs service; balances passes ~60/40
     if card["turns"] < 4: card["barge_in"] = "none"
+    # 28 Dec: cut-ins vary with the situation (was a flat none/once/twice -> every domain 74%, never 3+)
+    _hot = re.search(r"angry|furious|frustrat|irritat|impatient|annoyed|upset|heated|excited|panic|desperate|argu", " ".join(str(card.get(k, "")) for k in ("emotion_arc", "caller_behaviour", "situation")), re.I)
+    _calm = (card["caller"].get("age") or 0) >= 60 or re.search(r"calm|polite|patient|relieved|grateful|content", str(card.get("emotion_arc", "")), re.I)
+    _d = {0: .05, 1: .2, 2: .3, 3: .25, 4: .15, 5: .05} if _hot else {0: .45, 1: .4, 2: .15} if _calm else {0: .2, 1: .35, 2: .3, 3: .15}
+    _n = 0 if card["turns"] < 4 else R.choices(list(_d), list(_d.values()))[0]
+    _ca = sum(R.random() < (.5 if card.get("peer_known") else .72) for _ in range(_n))   # how many by the caller (S1); rest by S2
+    card["cuts"] = {"S1": _ca, "S2": _n - _ca}
+    _w = lambda n: "once" if n == 1 else "twice" if n == 2 else f"{n} times"
+    card["barge_in"] = "none" if not _n else ", ".join(x for x in ((f"caller cuts in {_w(_ca)}" if _ca else ""), (f"{'the other person' if card.get('peer_known') else 'agent'} cuts in {_w(_n - _ca)}" if _n - _ca else "")) if x)
     cb = card["caller_behaviour"]
     card["disfluency_rate"] = {"speaks in half sentences, corrects self": .45, "confused, needs things repeated": .35, "angry, escalates": .25, "over-explains the background": .25}.get(cb, .18)
     card["caller_cap"] = {"cooperative and brief": 12, "impatient, in a hurry": 12, "over-explains the background": 32, "digressive, adds one short side story tied to the problem, then comes back to it": 30}.get(cb, 20)
@@ -549,11 +612,11 @@ def one(job):
                   FACT_RULE="Every fact, rule, scheme, number or procedure in the setting and facts must be true in India today (use REAL_INDIAN_FACTS and ordinary knowledge); never invent one; if unsure, keep it general.")
                   | (dict(S2_ACTS_IN_ORDER=[x["act"] for x in SR["plan"] if x["spk"] == "S2"], S1_EMOTIONS_IN_ORDER=[x["emotion"] for x in SR["plan"] if x["spk"] == "S1"],
                           NOTE="Plan the beats so S2's turns do these acts in this order and S1's feelings follow them; the twist comes from the cause.") if SR else {}))
-    ag = plan.get("agent_role") or ag; plan["vetted"] = VET["ALL"] + VET.get(dom, [])
-    if (card["interaction_type"] == "open chit-chat") != (ag in PEER):
-        opts = [x for x in AGENT[dom] if (x in PEER) == (card["interaction_type"] == "open chit-chat")]
-        if opts: ag = R.choice(opts)
-        else: card["interaction_type"] = "multi-turn QnA"
+    ag0 = ag; ag = plan.get("agent_role") or ag; plan["vetted"] = rel_facts(card, dom)
+    pk = bool(card.get("peer_known"))   # 28 Dec: keep the planner's fitting role; only undo it if it contradicts chat vs service (was: random domain role -> "railway helpline for a hotel booking")
+    if (pk and re.search(SVC_ROLE, ag, re.I) and not re.search(PEER_WORD, ag, re.I)) or (not pk and re.search(PEER_WORD, ag, re.I) and not re.search(SVC_ROLE, ag, re.I)): ag = ag0
+    if pk and re.search(SVC_ROLE, ag, re.I) and not re.search(PEER_WORD, ag, re.I):   # 28 Dec: a chat situation must not keep a support agent
+        m = re.search(PEER_WORD, card["situation"], re.I); ag = m.group(1) if m else R.choice([x for x in AGENT[dom] if re.search(PEER_WORD, x, re.I)] or ["friend"])
     card["agent"].update(role=ag, desc=f"{ag}, {agg}")
     B = plan["beats"][:card["turns"] + 2]
     for k, b in enumerate(B):  # force alternation from the first speaker
@@ -586,16 +649,24 @@ def one(job):
     U, log = [], []
     if a.compose:   # 27 Dec: Qwen writes the whole talk with reasoning (turn-by-turn gpt-oss drafts failed the judge ~100%)
         import judge as J
+        if os.environ.get("MOBILE") == "1" and not card.get("peer_known") and card.get("medium") != "in person" and not card.get("verification", "none").startswith("none") and dom in ("Telecom", "Retail & e-commerce", "Travel & hospitality", "Government services", "Healthcare", "Education", "Food & cooking", "Entertainment & sports"):
+            _mr = random.Random(f"mob{n}")
+            if _mr.random() < .7: card["mobile"] = new_mobile(_mr); card["verification"] = "agent asks once for the registered mobile number, after hearing the problem"
         card["_facts"] = list(plan.get("facts") or []) + list(plan.get("vetted") or [])
+        if card.get("peer_known"):   # 29 Dec: this note went into every talk, primed ID questions and made friends warn each other about passwords (7% of chats)
+            card["_facts"] = [x for x in card["_facts"] if not re.search(r"never ask for .{0,30}(OTP|Aadhaar)|last four digits", str(x), re.I)]
+        J.TOK.log = []
         U = J.compose2(card, SR or {}, plan["setting"], a.judge_url)
         card.pop("_facts", None)
         for u in U: u["text"] = words(u["text"])
         for k in range(1, len(U)):   # mark cut-ins the writer wrote (turn ends with a dash)
             if U[k - 1]["text"].rstrip().endswith(("—", "--")): U[k - 1]["cut_off"] = True; U[k]["interrupts"] = True
-        want = {"caller cuts in once": ("S2", 1), "caller cuts in twice": ("S2", 2), "agent cuts in to clarify": ("S1", 1), "agent keeps talking over caller briefly": ("S2", 1)}.get(card["barge_in"])
-        if want and sum(u["interrupts"] for u in U) < want[1]:   # fallback: cut a long turn of the speaker who gets interrupted
-            cand = [k for k in range(1, len(U) - 2) if U[k]["spk"] == want[0] and not U[k].get("cut_off") and not U[k + 1]["interrupts"] and len(U[k]["text"].split()) >= 9 and U[k + 1]["spk"] != want[0]]
-            for k in R.sample(cand, min(len(cand), want[1] - sum(u["interrupts"] for u in U))):
+        for _who, _need in (card.get("cuts") or {}).items():   # fallback per side: cut a long turn of the other speaker
+            _have = sum(1 for u in U if u.get("interrupts") and u["spk"] == _who)
+            if _have >= _need: continue
+            _vic = "S2" if _who == "S1" else "S1"
+            cand = [k for k in range(1, len(U) - 2) if U[k]["spk"] == _vic and not U[k].get("cut_off") and not U[k + 1].get("interrupts") and len(U[k]["text"].split()) >= 9 and U[k + 1]["spk"] == _who]
+            for k in R.sample(cand, min(len(cand), _need - _have)):
                 c = cut_line(U[k]["text"])
                 if c: U[k]["text"] = c; U[k]["cut_off"] = True; U[k + 1]["interrupts"] = True
         B = [dict(spk=u["spk"], emo=u["emotion"]) for u in U]
@@ -619,20 +690,32 @@ def one(job):
     jres = None
     if a.judge_url:   # 27 Dec: Qwen3.5-397B rewrites the whole talk, then judges it (with reasoning); up to 2 rounds; pass = no major issue
         import judge as J
-        for jr in range(2):
+        HARD = re.compile(r"must be in ENGLISH|invented scheme name|nobody asked for a number|no ID number at all|phone or helpline number|caller's name yet|agent's name unless|only said to friends and family|never ask who this is|face to face|cute metaphors|placeholder or sequential")
+        for jr in range(int(os.environ.get("JROUNDS", "2"))):
             try:
                 U2 = J.rewrite(dict(card=dict(card, judge=jres), utterances=U), a.judge_url) if not (a.compose and jr == 0) else None
                 if U2:
                     for u in U2: u["text"] = words(u["text"])
                     U = U2; B = B + [dict(spk=u["spk"]) for u in U[len(B):]]
-                jres = J.judge(dict(card=card, utterances=U), a.judge_url)
+                fix_mobile(U, card)
+                _hr0 = [(i, e) for i, u in enumerate(U) for e in rule_errors(u["text"], u["spk"], card, U[:i]) if HARD.search(e)]   # 28 Dec: free code check BEFORE the judge; a hard-rule break goes straight to rewrite (saves a ~12k-token judge call)
+                from roman_hindi import frac as _rh
+                if not _hr0 and _rh(U) > .15: _hr0 = [(i, "this talk must be in ENGLISH: this turn is Hindi in Roman letters; say it in simple Indian English, at most one common Indian word (haan, achha, ji, na) in the whole talk") for i, u in enumerate(U) if _rh([u]) > .2][:8] or [(0, "this talk must be in ENGLISH, not Hindi in Roman letters")]   # 30 Dec: 1.4% of the pool was romanised Hindi
+                if _hr0: jres = dict(verdict="fail", scores={}, issues=[dict(turn=i, rule="hard", axis="rules", severity="major", quote=U[i]["text"][:80], issue=e, fix="rewrite this turn to obey the rule") for i, e in _hr0[:8]] + [dict(turn=i - 1, rule="hard", axis="rules", severity="major", quote=U[i - 1]["text"][:80], issue="this turn asks for a number that the talk does not need, which forces the wrong answer after it", fix="ask for something else that moves the matter on (the place, since when, what happened, the date) and change the answer in the next turn to match, with no digits of any ID or phone") for i, e in _hr0[:8] if i > 0 and re.search(r"no ID number|phone or helpline|placeholder or seq", e) and re.search(r"number|digits|\bID\b|reference|registered", U[i - 1]["text"], re.I)][:3], summary="hard rules (code check before judge)")
+                else: jres = J.judge(dict(card=card, utterances=U), a.judge_url)
             except Exception as x: jres = dict(verdict="error", scores={}, issues=[], summary=repr(x)[:150])
-            if jres["verdict"] == "pass": break
-        HARD = re.compile(r"nobody asked for a number|no ID number at all|phone or helpline number|caller's name yet|agent's name unless|only said to friends and family|never ask who this is|face to face|cute metaphors|placeholder or sequential")
+            if jres["verdict"] == "pass":
+                hr = [(i, e) for i, u in enumerate(U) for e in rule_errors(u["text"], u["spk"], card, U[:i]) if HARD.search(e)]
+                _ci = [k for k in range(1, len(U)) if U[k - 1]["text"].rstrip().endswith(("—", "--"))]; _cp = sum((card.get("cuts") or {}).values())   # 28 Dec: writer overshot (8 written vs 5 planned)
+                if card.get("cuts") is not None and len(_ci) > _cp + 2: hr.append((_ci[-1], f"too many cut-ins: {len(_ci)} turns break off with a dash but the plan has {_cp}; keep at most {_cp}, let the others finish their sentences"))
+                if not hr or jr == int(os.environ.get("JROUNDS", "2")) - 1: break
+                jres = dict(jres, verdict="fail", issues=[dict(turn=i, rule="hard", axis="rules", severity="major", quote=U[i]["text"][:80], issue=e, fix="rewrite this turn to obey the rule") for i, e in hr[:6]])   # 27 Dec: 17% of judge passes died on code rules -> fix them instead
         left_rules = [h for i, u in enumerate(U) if (h := [e for e in rule_errors(u["text"], u["spk"], card, U[:i]) if HARD.search(e)])]   # compose mode: only hard rules block; style is the judge's job
         rev = [] if jres["verdict"] == "pass" else [dict(type="judge", issue=jres.get("summary", ""), scores=jres.get("scores"))]
         card["left_rules"] = left_rules
+    if jres.get("verdict") == "error": raise RuntimeError("judge unreachable: " + str(jres.get("summary"))[:80])   # 28 Dec: no file -> row is redone on the next pass instead of being saved as a false fail
     card["judge"] = jres
+    if a.judge_url: card["judge_round"] = jr; card["tokens"] = list(getattr(J.TOK, "log", [])); J.TOK.log = []   # 27 Dec: per-stage token ledger for speed work
     place_backchannels(U, card); timeline = build_timeline(U, card)
     return finish(n, card, causes, plan, U, timeline, rev, rounds, left_rules, log, t0, cname, aname, ag)
 
@@ -652,7 +735,14 @@ def review_fix(card, plan, U, B, dom, cname, aname, max_rounds=3):
     except Exception as x: rev = [dict(type="review_failed", issue=repr(x)[:120])]
     return rev, rounds
 
+_QM = re.compile(r"((?:^|[.!?]\s+)(?:(?:can|could|may|will|would|is|are|was|were|have|has|should|shall|does)\s+|(?:do|did)\s+(?!it\b|this\b|that\b|so\b)(?:i|you|he|she|it|we|they|there|this|that|my|your|his|her|our|their|anyone|someone|anybody)\b|(?:what|which|when|where|why|who)\s+(?:is|are|was|were|do|does|did|can|could|will|would|should|if|about|else|next|happened|time|number|kind|type)\b|how\s+(?:much|many|long|far|old|is|are|was|do|does|did|can|could|will|to)\b)[^.!?—]{0,120})\.(?=\s|$)", re.I)
+def fix_qmarks(t):   # 28 Dec: 2.3% of turns were questions ending in "." (also makes Drama 3 voice them flat)
+    return _QM.sub(lambda m: m.group(1) + "?", t)
+
 def finish(n, card, causes, plan, U, timeline, rev, rounds, left_rules, log, t0, cname, aname, ag):
+    import repair_pass as RP
+    for u in U: u["text"] = RP.qmarks(u["text"])   # 29 Dec: fix_qmarks turned "Have a nice day." into a question
+    import emotion_fix; emotion_fix.fix_emotions(U)   # 29 Dec: sad news sounds sad, the first reply concerned
     sysprompt = (f"You are {aname}, {ag}. You are speaking with {cname}, {card['caller']['desc'].split('.')[0]}. Situation: {plan['setting']} "
                  f"Behave as a {card['agent_style']} {ag.split(' on ')[0]}; speak Indian English ({card['code_switch'].lower()}).")
     d = dict(id=f"dom1_{n:07d}", card=card, cause_candidates=causes, plan=plan, system_prompt=sysprompt, utterances=U, timeline=timeline, est_seconds=round(max(e["end"] for e in timeline), 1), review=rev, review_rounds=rounds, status="pass" if not rev and not left_rules else "fail", rule_log=log, secs=round(time.time() - t0))
@@ -677,6 +767,12 @@ if a.repair:
 SIT_ORDER = {d: R.sample(v, len(v)) for d, v in SIT.items()}
 SC = [json.loads(l) for l in open(a.scenarios)] if a.scenarios else None   # scenario step rows (generate_scenarios.py): one dialogue per row
 SIT_BY = {d: {x[0]: x for x in v} for d, v in SIT.items()}
+for _f in glob.glob(a.out + "/dom1_*.json"):   # 28 Dec: seed the 60/40 balance from the pool already written (each restart revisited skipped chat rows with an empty counter)
+    try:
+        _d = json.load(open(_f))
+        if _d.get("status") == "pass": MIX["chat" if _d["card"].get("peer_known") else "svc"] += 1
+    except Exception: pass
+print(json.dumps(dict(seed_mix=dict(MIX))), flush=True)
 jobs = [(a.start + k * 100000 + j, dom) for k, dom in enumerate(a.domains.split(",")) for j in range(a.per)]
 with ThreadPoolExecutor(a.workers) as ex:
     def safe(j):
@@ -684,5 +780,6 @@ with ThreadPoolExecutor(a.workers) as ex:
         except Exception as x: import traceback; return dict(err=repr(x)[:200], tb=traceback.format_exc()[-600:], job=j)
     for d in ex.map(safe, jobs):
         if d is None: continue
+        if d.get("status") == "pass" and not d.get("_old"): MIX["chat" if d["card"].get("peer_known") else "svc"] += 1   # 27 Dec: balance PASSES ~60/40 (service calls pass about half as often)
         if "err" in d: print(json.dumps(d), flush=True); continue
         c = d["card"]; print(json.dumps(dict(id=d["id"], dom=c["domain"], sit=c["situation"], turns=len(d["utterances"]), status=d["status"], review=[r.get("type") for r in d["review"]], secs=d["secs"]), ensure_ascii=False), flush=True)
