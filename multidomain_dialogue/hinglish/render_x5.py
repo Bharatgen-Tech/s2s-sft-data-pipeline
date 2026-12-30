@@ -59,6 +59,7 @@ def tts(sp, text, emo, bc=False):
     d, _, en = (emo or "natural").partition("|"); en = int(en or 3)   # d = acting direction written per line, en = energy 1-5
     text = re.sub(r"\s*,\s*(na|yaar|ji)\b", r" \1", text)   # 30 Dec: the comma made 'na' sound like its own sentence; the transcript keeps it
     body = re.sub(r"\b([Bb])as\b", lambda m: m.group(1) + "us", say(text))
+    body = re.sub(r"(?<![\u0900-\u097F])([\u0900-\u097F]+(?:ने|ना)) \1(?= (?:का|के|की|को|में|से|लिए)(?![\u0900-\u097F]))", r"\1… \1", body)   # 30 Dec ear test: 'गाने गाने का' (songs / to sing) needs a light pause; doubles like हाँ हाँ untouched
     EN = {1: "very quiet, low energy", 2: "soft, low energy", 3: "", 4: "high energy, animated, big rises and falls in pitch", 5: "very high energy, loud, excited"}[max(1, min(5, en))]   # 30 Dec: energy was parsed but never sent
     t = f"[{d}, {EN + ', ' if EN else ''}{'a short, natural reaction while listening' if bc else ACC}] {body}"
     b = json.dumps({"model": "fishaudio/drama-3", "input": t, "voice": "default", "ref_audio": ref[sp][0], "ref_text": ref[sp][1], "response_format": "wav", "max_new_tokens": 1000}).encode()
