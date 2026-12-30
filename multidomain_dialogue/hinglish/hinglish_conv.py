@@ -16,7 +16,7 @@ W="""You turn one short line and its reply from an everyday Hinglish chat into O
 - Language: {lang}. Write every line in DEVANAGARI script. English words are written in Devanagari too (फ़ोन, ऑफ़िस, सॉरी). No Latin letters at all. Numbers in words, no digits.
 - Spoken, not written: reactions first (अरे!, हाय!, अच्छा?, हम्म, क्या?!), repeated words, half sentences, teasing between close people. No textbook or shuddh Hindi between friends (not अत्यंत, कृपया, धन्यवाद), no speeches, no advice-column lines, no thanking in every turn, never name your own feeling.
 - SPOKEN, NOT TRANSLATED (linguist review, 30 Dec): think in Hindi the way these two would say it aloud; never compose in English and translate. Spoken word order: the main point first, extra bits added after the verb; tag questions (ना?, है ना?, नहीं क्या?); repeating a verb for weight. No written connectors (जैसे…वैसे, जो…वो, जिससे, तथा, एवं, कि-clauses), only one पर or लेकिन in a sentence.
-- PUNCTUATE EVERY PHRASE: put a mark ( , ? ! ; । — ) at the end of every phrase, where a person pauses. Never more than nine words without a mark. Punctuation marks the pauses INSIDE a turn: keep long turns long and full of real content (a story, a reason, a worry, a detail only these two know), with commas between their phrases. Never chop the talk into tiny empty lines like "मैं तो सोच रही हूँ।" / "क्या सोच रही हो अब?"; every line moves the talk forward.
+- PUNCTUATE EVERY PHRASE: put a mark ( , ? ! ; । — ) at the end of every phrase, where a person pauses. A mark where a person takes a breath, usually every eight to twelve words; never a comma inside a phrase (the voice actor stops at every comma, so a comma every three words sounds like a list of sentences). Punctuation marks the pauses INSIDE a turn: keep long turns long and full of real content (a story, a reason, a worry, a detail only these two know), with commas between their phrases. Never chop the talk into tiny empty lines like "मैं तो सोच रही हूँ।" / "क्या सोच रही हो अब?"; every line moves the talk forward.
 - Written-translated → spoken (from the linguist):
   "बिल्कुल वैसे जैसे हमने उस बार ओबेरोई में देखा था।" → "हाँ यार! हमने उस बार ओबेरोई में देखा था ना बिल्कुल वैसे।"
   "क्या? रॉयल? मतलब सबको जोधपुरी और लहंगा पहनना पड़ेगा?" → "रॉयल थीम? मतलब सबको जोधपुरी पहनना पड़ेगा, या फिर लहंगा पहनना पड़ेगा?"
@@ -41,7 +41,7 @@ RUN=lambda u: max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip
 NOP=lambda x: re.sub(r"[,?!।;—…:.\s]+"," ",x).strip()
 def repunct(U,idx):
     L=[U[i]["text"] for i in idx]
-    try: o=X.ask("You punctuate spoken Hindi for a voice actor. For each line, add punctuation marks ( , ? ! ; । — ) where a speaker naturally pauses, so no stretch is longer than about seven words. Keep every word, sound tag and its order exactly the same: only add or move marks. Return JSON {\"lines\": [...]} with the same number of lines.",json.dumps({"lines":L},ensure_ascii=False),.2)["lines"]
+    try: o=X.ask("You punctuate spoken Hindi for a voice actor. For each line, put punctuation marks ( , ? ! ; । — ) only at the real phrase ends where a speaker takes a breath, usually every eight to twelve words. Never put a comma inside a phrase: not between जो/जब/अगर and its verb, not before a postposition, not between a noun and its verb. Remove commas that sit inside a phrase. The voice actor stops at every comma, so fewer is better. Keep every word, sound tag and its order exactly the same: only add or move marks. Return JSON {\"lines\": [...]} with the same number of lines.",json.dumps({"lines":L},ensure_ascii=False),.2)["lines"]
     except Exception: FAIL.update(["repunct error"]); return
     ok=0
     for i,a,b in zip(idx,L,o):
@@ -69,9 +69,11 @@ def one(r,seed):
             if not DEV.search(s): e.append(f"turn {i}: no Hindi words")
         a=[i for i,u in enumerate(U) if ACT.search(u.get("voice",""))]
         w=[len(X.strip(u.get("text","")).split()) for u in U]
-        lp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>9]
+        lp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>12]
         hp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>14]
-        if lp: soft.append("punctuate every phrase end: turns "+", ".join(map(str,lp[:8]))+" have more than nine words without a mark")   # 30 Dec linguist: 20% of turns had 11+ unpunctuated words
+        cm=[i for i,u in enumerate(U) if len(X.strip(u.get("text","")).split())>=10 and X.strip(u.get("text","")).count(",")>len(X.strip(u.get("text","")).split())/6]
+        if cm: lp=sorted(set(lp+cm)); soft.append("too many commas inside phrases in turns "+", ".join(map(str,cm[:8]))+": keep only the breath points")   # 30 Dec ear test: comma every 3-4 words = sentence-like stops
+        if lp: soft.append("punctuate every phrase end: turns "+", ".join(map(str,lp[:8]))+" have more than twelve words without a mark")   # 30 Dec linguist: 20% of turns had 11+ unpunctuated words
         wr=[i for i,u in enumerate(U) if re.search(r"जैसे.{0,40}वैसे|वैसे ही जैसे|\bजो\b.{0,40}\b(वो|वह)\b|(\bपर\b.*\bपर\b)|\bतथा\b|\bएवं\b",u.get("text",""))]
         if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
         if sum(x>=16 for x in w)<2: soft.append("add two to four longer turns of sixteen to forty words where someone tells a story or explains a worry, with commas between phrases")
