@@ -116,7 +116,7 @@ for i, (u, o) in enumerate(zip(S["utterances"], O)):
     sent = " / ".join(t for _, t in parts); d = len(w) / SR
     if i == 0: st = 0.0
     else: st = max(end_prev + (o["start_time"] - O[i - 1]["end_time"]), tl[-1]["start"] + 0.5)
-    tl.append(dict(kind="turn", speaker=u["sp"], start=round(st, 3), end=round(st + d, 3), text=sent, interrupt=bool(u.get("interrupt")), wav=w))
+    tl.append(dict(kind="turn", speaker=u["sp"], start=round(st, 3), end=round(st + d, 3), text=u["text"], direction=(u.get("emo") or "").partition("|")[0], energy=int((u.get("emo") or "|3").partition("|")[2] or 3), tts_input=sent, interrupt=bool(u.get("interrupt")), wav=w))   # 31 Dec: clean transcript; TTS prompt kept separately
     P = [(a, b) for a, b in pauses(w) if 0.15 * d < a < 0.92 * d]; used = []
     cw = lambda z: [v.lower().strip(",.!?;:…—-\"'") for v in re.sub(r"\[[^\]]*\]", "", z).split()]
     words = cw(u["text"])
