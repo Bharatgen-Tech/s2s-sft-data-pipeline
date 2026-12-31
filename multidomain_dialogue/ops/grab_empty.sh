@@ -5,6 +5,6 @@
 H=/nvme/dhruv.patil_text_data/multidomain_night
 while [ ! -f $H/grab_off ]; do
   for ip in $(bash $H/empty_nodes.sh 4); do pgrep -f "start_int4_node.sh $ip$" >/dev/null && continue
-    t=$(grep "^$ip " $H/hand_removed.txt 2>/dev/null | tail -1 | cut -d" " -f2); [ -n "$t" ] && [ $(( $(date +%s) - t )) -lt 43200 ] && continue   # someone removed us by hand: stay away 12 h
+    t=$(grep "^$ip " $H/hand_removed.txt 2>/dev/null | tail -1 | cut -d" " -f2); [ -n "$t" ] && [ $(( $(date +%s) - t )) -lt 3600 ] && continue   # someone removed us by hand: stay away 1 h (user 30 Dec: "why 12 hours, keep checking every hour")
     echo "$(date '+%d %b %H:%M') empty: $ip -> starting"; nohup bash $H/start_int4_node.sh $ip >> $H/logs/int4_$ip.log 2>&1 &
   done; sleep 300; done

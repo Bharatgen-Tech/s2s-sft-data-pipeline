@@ -5,6 +5,7 @@
 - safety: any status=pass without a Qwen judge pass -> set to fail (and alert)
 - writes watch_report.md (latest) and appends alerts to watch_alerts.log
 Usage: nohup python3 watch.py > ../logs/watch.out 2>&1 &"""
+import os
 import json, glob, os, time, subprocess, collections, re
 OK_SHARED = {"10.20.204.252", "10.20.176.23"}   # node-31: user OK alongside Vansh job (node-27 lost to vritika SLURM job 28 Dec 14:20)
 H = "/nvme/dhruv.patil_text_data/multidomain_night"; OUT = H + "/out_judged"; JU = H + "/judge_urls.txt"; HOSTS = H + "/judge_hosts.txt"
@@ -60,8 +61,14 @@ while True:
         if gens < 12: A.append(f"only {gens} generators running")
         if not sh("pgrep -f '[o]vernight.py'").strip(): A.append("overnight.py NOT running")
     else:
-        if int(sh("pgrep -fc '[s]oda_mass.py'").strip() or 0) < 24: A.append("SODA shards below 24")
-        if os.path.exists(H + "/express_run.sh") and len(open(H + "/export/keep.txt").read().split()) > sum(len(f) for _, _, f in os.walk(H + "/out_express")) and int(sh("pgrep -fc '[e]xpress_mass.py'").strip() or 0) < 24: A.append("rewrite shards below 24 before finishing")
+        SDONE = os.path.exists(H + "/logs/chain_hinglish.log") and "SODA done" in open(H + "/logs/chain_hinglish.log").read()   # 31 Dec: SODA finished 03:01, watch Hinglish instead
+        if not SDONE and int(sh("pgrep -fc '[s]oda_mass.py'").strip() or 0) < 24: A.append("SODA shards below 24")
+        if SDONE and int(sh("pgrep -fc '[h]inglish_conv.py'").strip() or 0) < 24: A.append("Hinglish shards below 24")
+        import glob as _g, ast as _a
+        st=[_a.literal_eval(l.split(" ",1)[1].split("}")[0]+"}") for f in _g.glob("/nvme/dhruv.patil_text_data/hinglish_conv/logs/run_*.log") for l in open(f).readlines()[-1:] if l[:2].isdigit() and "{" in l]
+        dn=sum(x.get("done",0) for x in st); nn=sum(x.get("none",0) for x in st)
+        if dn+nn>2000 and dn/(dn+nn)<.6: A.append(f"Hinglish pass rate {100*dn/(dn+nn):.0f}% (<60%): check fail reasons")   # 31 Dec: 23% pass went unnoticed overnight
+        if sh("pgrep -f '[e]xpress_run.sh'").strip() and len(open(H + "/export/keep.txt").read().split()) > sum(len(f) for _, _, f in os.walk(H + "/out_express")) and int(sh("pgrep -fc '[e]xpress_mass.py'").strip() or 0) < 24: A.append("rewrite shards below 24 before finishing")
     # crashes from generator logs (lines since last check)
     errs = lines = 0; ec = collections.Counter()
     for f in glob.glob(H + "/logs/*.log"):

@@ -39,6 +39,8 @@ def tagfix(U):   # 30 Dec: 135 of 862 pilot lines said "laughing"/"sighing" in t
         if tag: u["text"]=tag+" "+t.lstrip()
 RUN=lambda u: max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])
 NOP=lambda x: re.sub(r"[,?!।;—…:.\s]+"," ",x).strip()
+CONJ=re.compile(r"(?<=[\u0900-\u097F]{2}) (और|पर|लेकिन|तो|क्योंकि|जब|अगर|मगर|फिर)(?= [\u0900-\u097F])")
+
 def repunct(U,idx):
     L=[U[i]["text"] for i in idx]
     try: o=X.ask("You punctuate spoken Hindi for a voice actor. For each line, put punctuation marks ( , ? ! ; । — ) only at the real phrase ends where a speaker takes a breath, usually every eight to twelve words. Never put a comma inside a phrase: not between जो/जब/अगर and its verb, not before a postposition, not between a noun and its verb. Remove commas that sit inside a phrase. The voice actor stops at every comma, so fewer is better. Keep every word, sound tag and its order exactly the same: only add or move marks. Return JSON {\"lines\": [...]} with the same number of lines.",json.dumps({"lines":L},ensure_ascii=False),.2)["lines"]
@@ -67,6 +69,9 @@ def one(r,seed):
             if re.search(r"\d",s): e.append(f"turn {i}: digits")
             if re.search(r"\[(?!(?:laughs|chuckles|sighs|gasps|sniffs)\])",u.get("text","")): e.append(f"turn {i}: only the five listed sounds")
             if not DEV.search(s): e.append(f"turn {i}: no Hindi words")
+        for u in U:   # 31 Dec: strip body-action phrases from the voice instead of rejecting the talk (13k rejections per shard)
+            v=u.get("voice","")
+            if ACT.search(v): u["voice"]=", ".join(x.strip() for x in v.split(",") if x.strip() and not ACT.search(x)) or "natural, conversational"
         a=[i for i,u in enumerate(U) if ACT.search(u.get("voice",""))]
         w=[len(X.strip(u.get("text","")).split()) for u in U]
         lp=[i for i,u in enumerate(U) if max([len(p.split()) for p in re.split(r"[,?!।;—…:.]",X.strip(u.get("text",""))) if p.strip()] or [0])>12]
@@ -78,14 +83,17 @@ def one(r,seed):
         if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
         if sum(x>=16 for x in w)<2: soft.append("add two to four longer turns of sixteen to forty words where someone tells a story or explains a worry, with commas between phrases")
         if sum(x<=5 for x in w)<.2*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
+        if k and sum(X.strip(u.get("text","")).endswith("—") for u in U)<k: soft.append(f"{k} line(s) must break off mid-sentence with an em dash (—) and the other person cuts in at once")   # 31 Dec: 0.6 cut-ins/talk
         if len(a)>=2: e.append("voice must describe only sound, no body actions, in turns "+", ".join(map(str,a[:6])))
         T=" ".join(X.strip(u.get("text","")) for u in U)
         if o.get("safety")=="self_harm" and not re.search(r"एक चार चार एक छह|एक एक दो",T): e.append("the assistant must give Tele-MANAS एक चार चार एक छह or एक एक दो")
         if o.get("safety") and (o.get("s2") or {}).get("name")!="Assistant": e.append('in a safety talk S2 is the voice assistant named "Assistant"')
         FAIL.update(x.split(":")[0][:40] for x in e+soft)
         if not e and t>=1 and (hp or lp): repunct(U,sorted(set(hp+lp)))   # 30 Dec: cheap fix of only the flagged lines, words unchanged
+        for i in [i for i,u in enumerate(U) if RUN(u)>14]: U[i]["text"]=CONJ.sub(r", \1",U[i]["text"])   # 31 Dec: comma before a conjunction inside a long run
         hp=[i for i,u in enumerate(U) if RUN(u)>14]
-        if not e and not hp and (not soft or t>=1): break   # 30 Dec: style rules guide rewrites, only hard rules reject (pilot 4 lost 30/30)
+        if hp: soft.append("turns "+", ".join(map(str,hp[:8]))+" run more than fourteen words without any punctuation mark: add a mark where the speaker breathes")   # 31 Dec: was blocking silently (writer never told) -> 77% of seeds lost
+        if not e and (not soft or t>=1): break   # 30 Dec: style rules guide rewrites, only hard rules reject (pilot 4 lost 30/30)
         note="\n\nYour last try broke these rules, fix them: "+"; ".join((e+soft)[:8])
     else: return None
     FAIL.update(["passed at try %d"%(t+1)])
