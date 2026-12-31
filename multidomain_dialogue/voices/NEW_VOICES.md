@@ -1,7 +1,7 @@
 # New voice pool (voices_v2): how it was built
 
 Built 30–31 Dec 2026 for cloning with Fish Drama 3 in the duplex renders.
-From 31 Dec, renders use **only these new voices**. The old pool (Svarah, SIES, IndicTIMIT; `insurance_gen/voice_registry.jsonl`) is not used. The user decided this after listening to both pools.
+**Status: not final.** The samples are with the linguist for review, and no render starts before their verdict. Renders will not use the old pool: The old pool (Svarah, SIES, IndicTIMIT; `insurance_gen/voice_registry.jsonl`) is not used. The user decided this after listening to both pools.
 
 ## Files
 
