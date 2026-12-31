@@ -2,7 +2,7 @@
 # start_int4_node.sh HOST : 4-bit Qwen judge on a FREE node, docker only. Refuses busy nodes (checked before download and before start),
 # then guards the node: every 60 s, if another user's SLURM job runs there, our judge is removed and the node dropped from the run. 29 Dec
 h=$1; H=/nvme/dhruv.patil_text_data/multidomain_night; O="-n -o BatchMode=yes -o ConnectTimeout=10"; MD=/opt/dlami/nvme/dhruv.patil/models; N=Qwen3.5-397B-A17B-GPTQ-Int4
-other(){ squeue -h -w ip-${h//./-} -t R,CF -o %u 2>/dev/null | grep -v "^dhruv.patil$" | head -1; }
+other(){ squeue -h -w ip-${h//./-} -t R,CF -o "%u %j" 2>/dev/null | grep -v "^dhruv.patil " | grep -vE "^root bash$|^vansh.pundir vansh.pundir-eval-cron$" | head -1; }   # 31 Dec user: vansh eval-cron on node 31 uses no GPU, ok to share
 busy(){ u=$(other); m=$(ssh $O $h 'nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | sort -n | tail -1'); [ -n "$u" ] || [ "${m:-99999}" -gt 1000 ]; }
 edit(){ flock $H/.urls.lock python3 - "$1" "$h" <<'P'
 import sys; op,h=sys.argv[1:]; H="/nvme/dhruv.patil_text_data/multidomain_night/"

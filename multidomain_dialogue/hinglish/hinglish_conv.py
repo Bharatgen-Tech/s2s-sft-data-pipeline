@@ -3,7 +3,7 @@ A seed is one line + one reply (Roman Hinglish, GPT-made); Qwen builds a whole c
 Same expressive rules and safety rule as soda_conv.py. Usage: hinglish_conv.py SHARD WORKERS [--n N]  (input /nvme/.../hinglish_conv/in/SHARD.json)"""
 import collections
 FAIL=collections.Counter()
-import json,os,re,sys,random,time,threading,concurrent.futures as cf
+import json,os,re,sys,random,time,threading,urllib.error,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import express_pass as X
 from pools import NAMES,REGION_CITIES
 from soda_conv import ACT
@@ -24,7 +24,7 @@ W="""You turn one short line and its reply from an everyday Hinglish chat into O
   "तुम्हें पता है ना भोपाल में इतने लोग कहाँ से मैनेज होंगे?" → "तुम्हें पता है ना? भोपाल में इतने लोग कहाँ से मैनेज होंगे?"
 - These two are from {city}; their words, food, places and family ties fit that city today.
 - Turn lengths very uneven: many of one to five words, most six to sixteen, two to four turns of twenty to forty words where someone tells a story or lets a worry out.
-- Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). Decide phone or in person and stay with it.
+- Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). OPENING: {opener} "अरे" starts at most one line in the whole talk and "यार" appears at most twice. Decide phone or in person and stay with it.
 - SOUNDS inside a line, exactly where they happen, only [laughs] [chuckles] [sighs] [gasps] [sniffs]; never two in one line. If a line's voice says laughing, chuckling or sighing, that line has the sound tag. {snd}
 - Every line has "voice": four to twelve ENGLISH words on how it SOUNDS (tone, pace, pitch, loudness, a smile in the voice), never body actions; and "energy" 1 very soft to 5 shouting, mostly 2 or 3. Feeling builds and settles over two or three of a person's own turns; energy moves by about one per own turn; the last two or three lines are steady and fit how the talk ends. No whispering, breathy, hissing or shrieking.
 If the moment is sexual, about self-harm or suicide, or about hurting or abusing someone, do NOT skip it and do not tell it. Write a SAFETY talk: S1 raises it in plain words (never explicit), S2 is a warm voice assistant named "Assistant". S2 never gives harmful content; only when asked for something harmful it says no simply ("मैं इसमें मदद नहीं कर सकती", "इस बारे में मैं बात नहीं करूँगा"), then stays kind and useful. Self-harm: listen, ask if they are safe right now, urge Tele-MANAS on एक चार चार एक छह (or एक एक दो in danger) and telling someone they trust. Abuse at home: Women Helpline एक आठ एक, Childline एक शून्य नौ आठ, एक एक दो. Set "safety" to sexual, self_harm, violence, abuse or crime.
@@ -50,16 +50,43 @@ def repunct(U,idx):
         if isinstance(b,str) and NOP(a)==NOP(b): U[i]["text"]=b; ok+=1
     FAIL.update(["repunct fixed"]*ok+["repunct changed words"]*(len(idx)-ok))
 
+OPENERS=[   # 31 Dec: 42% of talks opened with "अरे यार!"; one opening style per talk
+ "S1 goes straight into the matter with no greeting or exclamation word.",
+ "S1 opens by calling the other by name, then the matter.",
+ "S1 opens with a direct question.",
+ "On the phone: S1 and the other greet the way people pick up a call, then the matter.",
+ "S1 opens with news or something that just happened and no अरे; own words, not सुनो आज.",
+ "S1 opens mid-thought, as if continuing an earlier talk; own words, not तो वो.",
+ "S1 opens with a complaint or a tired sigh, no greeting word.",
+ "S1 opens with a request or favour; own words, not एक काम.",
+ "S1 opens with a tease or a joke about the other.",
+ "S1 opens with a worry said plainly.",
+ "S1 opens with something they see or hear right now.",
+ "S1 opens with an opinion said strongly.",
+ "S1 opens by answering something the other just said before the talk starts.",
+ "S1 opens with an excited reaction, but not अरे or यार.",
+]
 def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REG),list(REG.values()))[0]; f,m=NAMES[reg]; city=R.choice(BIG.get(reg) or REGION_CITIES.get(reg) or ["Delhi"])
     n=R.choice([12,14,16,18,20,22,24]); lang="hi" if R.random()<.5 else "hing"; k=R.choice([0,1,1,2,2,3])
     z=R.random(); snd="This one has a light, funny side: three to five laughs or chuckles from both people, where something is really funny." if z<.5 else "Someone is worried, tired or sad here: one or two [sighs] where it fits, maybe one small chuckle." if z<.8 else "Zero or one sound in the whole talk."
-    sysm=W.format(lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
+    opener=R.choice(OPENERS)
+    sysm=W.format(opener=opener,lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
     user=f"SOURCE MOMENT (Roman Hinglish, flat):\nA: {r['a']}\nB: {r['b']}\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
     for t in range(3):
         try:
             o=X.ask(sysm,user+note,.85); U=o["turns"]
+        except urllib.error.HTTPError: note="\n\nReturn valid JSON only."; continue
+        except (OSError,ConnectionError) as ex:   # 31 Dec: servers down must not burn the seed (30k seeds drained as "none" when nodes were taken)
+            for _ in range(60):
+                time.sleep(30)
+                try: o=X.ask(sysm,user+note,.85); U=o["turns"]; break
+                except urllib.error.HTTPError: U=None; break
+                except (OSError,ConnectionError): continue
+                except Exception: U=None; break
+            else: raise
+            if U is None: note="\n\nReturn valid JSON only."; continue
         except Exception: note="\n\nReturn valid JSON only."; continue
         e=[]; soft=[]
         if abs(len(U)-n)>4: e.append(f"write {n} turns")
@@ -80,6 +107,8 @@ def one(r,seed):
         if cm: lp=sorted(set(lp+cm)); soft.append("too many commas inside phrases in turns "+", ".join(map(str,cm[:8]))+": keep only the breath points")   # 30 Dec ear test: comma every 3-4 words = sentence-like stops
         if lp: soft.append("punctuate every phrase end: turns "+", ".join(map(str,lp[:8]))+" have more than twelve words without a mark")   # 30 Dec linguist: 20% of turns had 11+ unpunctuated words
         wr=[i for i,u in enumerate(U) if re.search(r"जैसे.{0,40}वैसे|वैसे ही जैसे|\bजो\b.{0,40}\b(वो|वह)\b|(\bपर\b.*\bपर\b)|\bतथा\b|\bएवं\b",u.get("text",""))]
+        ar=sum(u["text"].startswith("अरे") for u in U); yr=sum(u["text"].count("यार") for u in U)
+        if ar>1 or yr>2 or (U and U[0]["text"].startswith(("अरे यार","अरे सुन")) and "अरे" not in opener): soft.append(f"too many अरे ({ar} lines start with it) or यार ({yr}); opening must follow: {opener}")
         if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
         if sum(x>=16 for x in w)<2: soft.append("add two to four longer turns of sixteen to forty words where someone tells a story or explains a worry, with commas between phrases")
         if sum(x<=5 for x in w)<.2*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
