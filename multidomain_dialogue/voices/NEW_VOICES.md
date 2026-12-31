@@ -1,7 +1,7 @@
 # New voice pool (voices_v2): how it was built
 
 Built 30–31 Dec 2026 for cloning with Fish Drama 3 in the duplex renders.
-**Status: not final.** The samples are with the linguist for review, and no render starts before their verdict. Renders will not use the old pool: The old pool (Svarah, SIES, IndicTIMIT; `insurance_gen/voice_registry.jsonl`) is not used. The user decided this after listening to both pools.
+**Status (31 Dec, afternoon):** the linguist liked the new voices, and the pool was widened to **1,312 voices** (v3, below). Renders will not use the old pool. Renders will not use the old pool: The old pool (Svarah, SIES, IndicTIMIT; `insurance_gen/voice_registry.jsonl`) is not used. The user decided this after listening to both pools.
 
 ## Files
 
@@ -120,3 +120,25 @@ react       = pitch_up_st + 0.5 * louder_db
 | `render.py` | comparison samples (ref / en / hi / hing) for the listening page |
 
 The scripts use paths as they were mounted in the docker container: `/d/...` is the session scratch folder. Change the paths before running them again.
+
+## v3: widening to 1,312 voices (31 Dec)
+
+1. **Clean clip per speaker** (`tools/pool.py`). The IndicVoices-R metadata parquet (`DATA2/parquet_files/extra/indicvoices-r_final.parquet`, 664,699 clips) gives a speaker id, gender, age group, state, district, SNR, CER and UTMOS for every clip. We kept clips that are 4–12 s long, with CER at most 0.05, SNR at least 30 dB and a transcript of 50–170 characters. For each speaker we took the clip with the highest UTMOS + NISQA/2. That left 10,029 speakers in 22 languages.
+2. **Candidates:** 1,901 of them, the best by that score, split evenly by gender within each language. Hindi belt first: every Hindi speaker (382), Urdu 250, Maithili 200, Dogri 100. Then for regional Indian accents: Punjabi, Marathi and Bengali 150 each; Tamil, Telugu, Kannada and Malayalam 80 each; Odia 60; Assamese and Nepali 40 each; Konkani 30; Gujarati 29.
+3. **Reaction test** (`tools/react3.py`). Same sentence, directions and score as v2. It ran on the local Drama 3 at about 150 voices a minute, with 0 errors. The median score was 6.4.
+4. **Kept 1,248.** Rules:
+   - react ≥ 5;
+   - the calm-render F0 must not contradict the metadata gender (male above 200 Hz or female below 150 Hz is dropped);
+   - both renders must be 2–9 s long, which catches garbled or run-on clones.
+5. **Registry v3** = 64 (v2) + 1,248 = **1,312** voices, with 820 male and 492 female:
+   - ages: 18–30: 541, 30–45: 403, 45–60: 196, 60+: 109;
+   - 18 states;
+   - `accent` = the speaker's language, which gives regional flavour when they speak English or Hindi.
+6. **Samples:** one voice per language and gender, 31 in all, in the same reference / English / Hindi / Hinglish format. They are in the rubric page's voice comparison, in the group "IndicVoices-R wide pool, 31 Dec".
+
+**Files:**
+- `voices/voice_registry_v3.jsonl`
+- `voices/voice_list_v3.tsv`, a spreadsheet view
+- fsx `voices_v2/{voice_registry_v3.jsonl, voice_list_v3.tsv, react3.jsonl}`
+
+**Still to do:** female voices are fewer (37%), because more female clones failed the F0 check. If the balance matters, test more female candidates. No Hindi-delivery or ASR check has been run yet.

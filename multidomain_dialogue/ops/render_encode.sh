@@ -9,7 +9,7 @@
 # -> done marker -> delete the bucket's audio from shm. Rerun = resume: done buckets are skipped, rendered talks are not re-rendered.
 set -u; SET=$1; SC=$2; ROOT=$3; B=${4:-2000}; LANG=${5:-en}
 H=/nvme/dhruv.patil_text_data/multidomain_night; SHM=/dev/shm/dhruv.patil/$SET; mkdir -p $SHM/done
-REG=${REG:-/fsx/speech_data/team_folders/dhruv.patil/sft-data/voices_v2/voice_registry_new_only.jsonl}   # 31 Dec user: new voices only, never the old pool; RENDER=${RENDER:-$H/code/render_x5.py}
+REG=${REG:-/fsx/speech_data/team_folders/dhruv.patil/sft-data/voices_v2/voice_registry_v3.jsonl}   # 31 Dec user: new voices only (v3 = 1,312 IndicVoices-R/Rasa/online), never the old pool; RENDER=${RENDER:-$H/code/render_x5.py}
 HP=/fsx/speech_data/team_folders/hansika-intern; DEP=/opt/dlami/nvme/hansika-shard-deps; FF=$(ls $DEP/imageio_ffmpeg/binaries/ffmpeg-* | head -1)
 ls $SC/*.json | sort > $SHM/all.txt; N=$(wc -l < $SHM/all.txt); NB=$(( (N+B-1)/B ))
 for b in $(seq 0 $((NB-1))); do bt=$(printf "b%04d" $b); [ -f $SHM/done/$bt ] && continue
