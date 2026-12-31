@@ -59,9 +59,23 @@ def smooth(U,texts):
             u["voice"]=", ".join(ph) or {2:"quiet, slower, steady",3:"plain, steady pace",4:"upset, a little louder"}.get(e,"upset, louder")
         u["energy"]=e; last[u["spk"]]=e
     return U
+import threading as _th
+_INF={}; _LK=_th.Lock()
+def _lb_post(b):   # 30 Dec: send to the server with the fewest of our requests in flight (random routing left 3,952 queued on the slow shared node 176.23)
+    cap=int(os.environ.get("LB_CAP","0"))   # 31 Dec: per-process cap per server; with many threads, load grows by itself as nodes join the list
+    while True:
+        us=J._urls(URL)
+        with _LK:
+            u=min(us,key=lambda x:(_INF.get(x,0),random.random()))
+            if not cap or _INF.get(u,0)<cap: _INF[u]=_INF.get(u,0)+1; break
+        time.sleep(0.5)
+    try: return J._post(u,b,600)
+    finally:
+        with _LK: _INF[u]-=1
+
 def ask(sys_,user,temp):
     b=json.dumps(dict(model="judge",messages=[{"role":"system","content":sys_},{"role":"user","content":user}],temperature=temp,max_tokens=5000,chat_template_kwargs={"enable_thinking":False})).encode()
-    t=J._post(random.choice(J._urls(URL)),b,600)   # 30 Dec: random node, not least-loaded (24 processes chased the same node)
+    t=_lb_post(b)   # 30 Dec: random node, not least-loaded (24 processes chased the same node)
     return json.loads(t[t.index("{"):t.rindex("}")+1])
 def errs(old,new,pure):
     e=[]
