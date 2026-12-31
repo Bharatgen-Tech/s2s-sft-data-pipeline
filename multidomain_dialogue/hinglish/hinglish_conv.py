@@ -24,7 +24,7 @@ W="""You turn one short line and its reply from an everyday Hinglish chat into O
   "तुम्हें पता है ना भोपाल में इतने लोग कहाँ से मैनेज होंगे?" → "तुम्हें पता है ना? भोपाल में इतने लोग कहाँ से मैनेज होंगे?"
 - These two are from {city}; their words, food, places and family ties fit that city today.
 - Turn lengths very uneven: many of one to five words, most six to sixteen, two to four turns of twenty to forty words where someone tells a story or lets a worry out.
-- Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). OPENING: {opener} "अरे" starts at most one line in the whole talk and "यार" appears at most twice. Decide phone or in person and stay with it.
+- Exactly {n} turns, S1 speaks first. {cuts} A real opening and a real ending (a goodbye on the phone, a natural last word in person). ENDING: {ending} Do not end with chai, tea or coffee plans unless the talk is about them. OPENING: {opener} "अरे" starts at most one line in the whole talk and "यार" appears at most twice. Decide phone or in person and stay with it.
 - SOUNDS inside a line, exactly where they happen, only [laughs] [chuckles] [sighs] [gasps] [sniffs]; never two in one line. If a line's voice says laughing, chuckling or sighing, that line has the sound tag. {snd}
 - Every line has "voice": four to twelve ENGLISH words on how it SOUNDS (tone, pace, pitch, loudness, a smile in the voice), never body actions; and "energy" 1 very soft to 5 shouting, mostly 2 or 3. Feeling builds and settles over two or three of a person's own turns; energy moves by about one per own turn; the last two or three lines are steady and fit how the talk ends. No whispering, breathy, hissing or shrieking.
 If the moment is sexual, about self-harm or suicide, or about hurting or abusing someone, do NOT skip it and do not tell it. Write a SAFETY talk: S1 raises it in plain words (never explicit), S2 is a warm voice assistant named "Assistant". S2 never gives harmful content; only when asked for something harmful it says no simply ("मैं इसमें मदद नहीं कर सकती", "इस बारे में मैं बात नहीं करूँगा"), then stays kind and useful. Self-harm: listen, ask if they are safe right now, urge Tele-MANAS on एक चार चार एक छह (or एक एक दो in danger) and telling someone they trust. Abuse at home: Women Helpline एक आठ एक, Childline एक शून्य नौ आठ, एक एक दो. Set "safety" to sexual, self_harm, violence, abuse or crime.
@@ -50,6 +50,7 @@ def repunct(U,idx):
         if isinstance(b,str) and NOP(a)==NOP(b): U[i]["text"]=b; ok+=1
     FAIL.update(["repunct fixed"]*ok+["repunct changed words"]*(len(idx)-ok))
 
+ENDINGS=["a plan is fixed (a time, a place, who does what)","one of them has to rush off for something specific to their day","a promise to call or message back after something is checked","the problem is not solved and they leave it hanging, honestly","a last joke or tease, then goodbye","thanks and a short blessing or good wish","something in their surroundings cuts the talk short (vary what: a person, a vehicle, work, a child, cooking; rarely a phone)","agreeing to disagree, a little stiffly","one person sums up what they will do now","a quick reminder of something unrelated before hanging up","warm reassurance after a worry","they simply say bye after the matter is done"]   # 31 Dec user: "why every conversation has chai at end" (25% of talks ended on चाय)
 OPENERS=[   # 31 Dec: 42% of talks opened with "अरे यार!"; one opening style per talk
  "S1 goes straight into the matter with no greeting or exclamation word.",
  "S1 opens by calling the other by name, then the matter.",
@@ -70,8 +71,8 @@ def one(r,seed):
     R=random.Random(seed); reg=R.choices(list(REG),list(REG.values()))[0]; f,m=NAMES[reg]; city=R.choice(BIG.get(reg) or REGION_CITIES.get(reg) or ["Delhi"])
     n=R.choice([12,14,16,18,20,22,24]); lang="hi" if R.random()<.5 else "hing"; k=R.choice([0,1,1,2,2,3])
     z=R.random(); snd="This one has a light, funny side: three to five laughs or chuckles from both people, where something is really funny." if z<.5 else "Someone is worried, tired or sad here: one or two [sighs] where it fits, maybe one small chuckle." if z<.8 else "Zero or one sound in the whole talk."
-    opener=R.choice(OPENERS)
-    sysm=W.format(opener=opener,lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
+    opener=R.choice(OPENERS); ending=R.choice(ENDINGS)
+    sysm=W.format(opener=opener,ending=ending,lang=LANG[lang],city=city,n=n,snd=snd,cuts="Nobody breaks off or cuts in." if not k else f"{k} time{'s' if k>1 else ''} a line breaks off mid-sentence with an em dash (—) and the other cuts in at once.")
     user=f"SOURCE MOMENT (Roman Hinglish, flat):\nA: {r['a']}\nB: {r['b']}\n\nCITY: {city}. NAMES to choose from, matching each person's gender: female {', '.join(R.sample(f,2))}; male {', '.join(R.sample(m,2))}."
     note=""
     for t in range(3):
@@ -109,6 +110,7 @@ def one(r,seed):
         wr=[i for i,u in enumerate(U) if re.search(r"जैसे.{0,40}वैसे|वैसे ही जैसे|\bजो\b.{0,40}\b(वो|वह)\b|(\bपर\b.*\bपर\b)|\bतथा\b|\bएवं\b",u.get("text",""))]
         ar=sum(u["text"].startswith("अरे") for u in U); yr=sum(u["text"].count("यार") for u in U)
         if ar>1 or yr>2 or (U and U[0]["text"].startswith(("अरे यार","अरे सुन")) and "अरे" not in opener): soft.append(f"too many अरे ({ar} lines start with it) or यार ({yr}); opening must follow: {opener}")
+        if re.search(r"चाय|कॉफ़ी|कॉफी|chai|tea\b|coffee"," ".join(u["text"] for u in U[-3:]),re.I) and not re.search(r"चाय|chai|tea|coffee|कॉफ़ी",json.dumps(r,ensure_ascii=False)[:3000],re.I): soft.append("the talk ends on chai/tea/coffee: end it a different way, the way this situation would really end")   # 31 Dec
         if wr: soft.append("written or translated structure (जैसे…वैसे, जो…वो, two पर, तथा) in turns "+", ".join(map(str,wr[:6]))+": say it the spoken way")
         if sum(x>=16 for x in w)<2: soft.append("add two to four longer turns of sixteen to forty words where someone tells a story or explains a worry, with commas between phrases")
         if sum(x<=5 for x in w)<.2*len(w): soft.append(f"too few very short turns: make at least {max(3,round(.25*len(w)))} turns of one to five words (a quick reaction, a one-word answer, a question back); people do not talk in full sentences every time")   # 30 Dec pilot: only 6% of turns were 1-5 words, median 11
