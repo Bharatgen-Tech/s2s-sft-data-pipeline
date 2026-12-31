@@ -11,7 +11,18 @@ set -u; SET=$1; SC=$2; ROOT=$3; B=${4:-2000}; LANG=${5:-en}
 H=/nvme/dhruv.patil_text_data/multidomain_night; SHM=/dev/shm/dhruv.patil/$SET; mkdir -p $SHM/done
 REG=${REG:-/fsx/speech_data/team_folders/dhruv.patil/sft-data/voices_v2/voice_registry_v4.jsonl}   # 31 Dec: v4 = 536 lively voices (best of 3 clips per speaker), never the old pool; RENDER=${RENDER:-$H/code/render_x5.py}
 HP=/fsx/speech_data/team_folders/hansika-intern; DEP=/opt/dlami/nvme/hansika-shard-deps; FF=$(ls $DEP/imageio_ffmpeg/binaries/ffmpeg-* | head -1)
-ls $SC/*.json | sort > $SHM/all.txt; N=$(wc -l < $SHM/all.txt); NB=$(( (N+B-1)/B ))
+# 31 Dec: EVAL_500h is held out. Drop every talk whose script name or "id" is in heldout_ids.txt (all sets, all future renders).
+HELD=${HELD:-/fsx/speech_data/team_folders/dhruv.patil/sft-data/eval500/heldout_ids.txt}
+ls $SC/*.json | sort | python3 -c "
+import sys,json,os
+H={l.rstrip('\n').split('\t')[-1] for l in open('$HELD')}; n=0
+for f in sys.stdin.read().split():
+    k=os.path.basename(f)[:-5]
+    try: i=json.load(open(f)).get('id')
+    except Exception: i=None
+    if k in H or i in H: n+=1; continue
+    print(f)
+print('held-out eval talks dropped:',n,file=sys.stderr)" > $SHM/all.txt; N=$(wc -l < $SHM/all.txt); NB=$(( (N+B-1)/B ))
 for b in $(seq 0 $((NB-1))); do bt=$(printf "b%04d" $b); [ -f $SHM/done/$bt ] && continue
   S=$SHM/$bt/src; mkdir -p $S
   sed -n "$((b*B+1)),$(((b+1)*B))p" $SHM/all.txt | xargs -P ${RENDER_PAR:-4} -I{} bash -c 'k=$(basename {} .json); [ -f '$S'/$k/timeline.json ] && exit 0
