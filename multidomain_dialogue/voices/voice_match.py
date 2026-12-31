@@ -1,6 +1,6 @@
 # 31 Dec: pick a voice for a persona from registry v3 by gender, age group, home state (-> language/accent), rural/urban; never reuse within a talk; least-used first
 import json,re,random,collections
-REG="/fsx/speech_data/team_folders/dhruv.patil/sft-data/voices_v2/voice_registry_v3.jsonl"
+REG=__import__("os").environ.get("VREG","/fsx/speech_data/team_folders/dhruv.patil/sft-data/voices_v2/voice_registry_v3.jsonl")
 STATE_LANG={"uttar pradesh":["hindi","urdu"],"bihar":["maithili","hindi"],"jharkhand":["hindi","maithili"],"madhya pradesh":["hindi"],"rajasthan":["hindi"],"delhi":["hindi","punjabi","urdu"],"haryana":["hindi","punjabi"],"uttarakhand":["hindi"],"chhattisgarh":["hindi"],"himachal pradesh":["hindi","dogri"],
  "punjab":["punjabi"],"jammu":["dogri"],"kashmir":["dogri","urdu"],"maharashtra":["marathi"],"goa":["konkani","marathi"],"gujarat":["gujarati"],"west bengal":["bengali"],"odisha":["odia"],"assam":["assamese"],"sikkim":["nepali"],
  "tamil nadu":["tamil"],"kerala":["malayalam"],"karnataka":["kannada"],"andhra pradesh":["telugu"],"telangana":["telugu","urdu"]}

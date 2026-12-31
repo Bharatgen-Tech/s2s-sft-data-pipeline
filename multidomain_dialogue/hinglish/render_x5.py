@@ -59,8 +59,12 @@ def tts(sp, text, emo, bc=False):
     d, _, en = (emo or "natural").partition("|"); en = int(en or 3)   # d = acting direction written per line, en = energy 1-5
     text = re.sub(r"\s*,\s*(na|yaar|ji)\b", r" \1", text)   # 30 Dec: the comma made 'na' sound like its own sentence; the transcript keeps it
     body = re.sub(r"\b([Bb])as\b", lambda m: m.group(1) + "us", say(text))
-    body = re.sub(r"(?<![\u0900-\u097F])([\u0900-\u097F]+(?:ने|ना)) \1(?= (?:का|के|की|को|में|से|लिए)(?![\u0900-\u097F]))", r"\1… \1", body)   # 30 Dec ear test: 'गाने गाने का' (songs / to sing) needs a light pause; doubles like हाँ हाँ untouched
-    EN = {1: "very quiet, low energy", 2: "soft, low energy", 3: "lively, natural conversational ups and downs in pitch", 4: "high energy, animated, big rises and falls in pitch", 5: "very high energy, loud, excited"}[max(1, min(5, en))]   # 30 Dec: energy was parsed but never sent
+    NEG = re.search(r"worr|sad|anxious|upset|tired|disappoint|hurt|scared|afraid|nervous|tense|grief|griev|low\b|guilt|asham|lonely|regret|tight|bad news|heavy|hopeless|helpless|crying|tearful|shaken|panic|desperate|exhaust|defeated|sorrow|ache|pain", d, re.I)
+    ANG = re.search(r"angr|annoy|frustrat|irritat|furious|fed up|impatient|indignant|sharp|stern|outrag", d, re.I)
+    if NEG: EN = {1: "very quiet, heavy, slow", 2: "subdued, heavy, a little slower", 3: "troubled, tense, real worry in the voice", 4: "distressed, emotional, voice strained", 5: "very upset, emotional, voice breaking"}[max(1, min(5, en))]   # 31 Dec user: "worried" + energy 3 said "lively" and killed the sadness
+    elif ANG: EN = {1: "quietly annoyed", 2: "cold, clipped, annoyed", 3: "irritated, sharp, pressing", 4: "angry, raised voice, forceful", 5: "very angry, loud, forceful"}[max(1, min(5, en))]
+    else:
+        EN = {1: "quiet, gentle, natural conversational pace", 2: "calm, relaxed, warm, natural conversational pace, awake", 3: "lively, natural conversational ups and downs in pitch", 4: "high energy, animated, big rises and falls in pitch", 5: "very high energy, loud, excited"}[max(1, min(5, en))]   # 30 Dec: energy was parsed but never sent
     t = f"[{d}, {EN + ', ' if EN else ''}{'a short, natural reaction while listening' if bc else ACC}] {body}"
     b = json.dumps({"model": "fishaudio/drama-3", "input": t, "voice": "default", "ref_audio": ref[sp][0], "ref_text": ref[sp][1], "response_format": "wav", "max_new_tokens": 1000}).encode()
     w, sr = sf.read(io.BytesIO(urllib.request.urlopen(urllib.request.Request(url + "/v1/audio/speech", b, {"Content-Type": "application/json"}), timeout=600).read()))
